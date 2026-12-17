@@ -27,8 +27,9 @@
 ![Tasky showing a project as a universe of workflows and tasks](docs/screenshot.jpg)
 
 > **Try it in one minute.** Download `tasky-v1.0.0.html` from the
-> [latest release](https://github.com/FelipeVelasquezQ/tasky-ai/releases/latest), open it in your browser and click
-> **Drop handoff**. No account, no install: your data stays in your browser.
+> [latest release](https://github.com/FelipeVelasquezQ/tasky-ai/releases/latest) and open it in your browser, then drop
+> in [`examples/sample.tasky.md`](examples/sample.tasky.md) (the project in the screenshot). No account, no install:
+> your data stays in your browser.
 
 ## Why it exists
 
