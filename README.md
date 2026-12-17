@@ -26,6 +26,10 @@
 
 ![Tasky showing a project as a universe of workflows and tasks](docs/screenshot.jpg)
 
+> **Try it in one minute.** Download `tasky-v1.0.0.html` from the
+> [latest release](https://github.com/FelipeVelasquezQ/tasky-ai/releases/latest), open it in your browser and click
+> **Drop handoff**. No account, no install: your data stays in your browser.
+
 ## Why it exists
 
 Task boards show lists, not the shape of a project. Tasky draws every workflow as a galaxy and every task as a planet,
