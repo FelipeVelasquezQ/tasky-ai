@@ -1,10 +1,15 @@
-# Publishes a GitHub release when a version tag (v1.2.3) is pushed: runs the lint and every test first, then attaches
-# the Personal-mode app as a single HTML file (it runs from disk, no install) and its SHA-256 checksum.
+# Releases a version: runs the lint and every test, then attaches the Personal-mode app as a single HTML file (it runs
+# from disk, no install) and its SHA-256 checksum. It starts either when a version tag (v1.2.3) is pushed, or when a
+# release is published from the GitHub web page; both paths end with the same files on the release.
 name: Release
 on:
   push:
     tags:
       - 'v*.*.*'
+  release:
+    types: [published]
+concurrency:
+  group: release-${{ github.ref }}
 permissions:
   contents: write
 jobs:
@@ -38,7 +43,12 @@ jobs:
           mkdir dist
           cp src/index.html "dist/tasky-${GITHUB_REF_NAME}.html"
           cd dist && sha256sum * > SHA256SUMS.txt
-      - name: Create the release
+      - name: Create the release, or add the files to the one published from the web page
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "${GITHUB_REF_NAME}" dist/* --title "Tasky ${GITHUB_REF_NAME}" --generate-notes --verify-tag
+        run: |
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" dist/* --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" dist/* --title "Tasky ${GITHUB_REF_NAME}" --generate-notes --verify-tag
+          fi
