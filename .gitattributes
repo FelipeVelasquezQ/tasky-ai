@@ -1,0 +1,5 @@
+# LF everywhere, so the lint and the shell scripts behave the same on Windows checkouts.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.jpg binary

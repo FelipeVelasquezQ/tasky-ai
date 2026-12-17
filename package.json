@@ -1,0 +1,19 @@
+{
+  "name": "tasky",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A visual project tracker where every workflow is a galaxy, every task a planet, and Claude Code agents show up live on the task they work on.",
+  "license": "MIT",
+  "author": "FelipeVelasquezQ",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node bridge/start.mjs",
+    "lint": "node scripts/lint.mjs",
+    "test": "node --test",
+    "test:db": "bash tests/db/run.sh",
+    "build": "node scripts/build-web.mjs"
+  }
+}
