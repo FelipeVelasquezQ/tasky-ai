@@ -1,0 +1,51 @@
+# Builds the Team-mode site from main and publishes web/ to the deploy branch, which the static host serves.
+# Run it by hand (Actions → Build and deploy → Run workflow) after applying any new migrations, so the live app never
+# calls database functions that do not exist yet. It stops if the lint or the tests fail.
+#
+# The deployment's public settings come from repository variables (Settings → Secrets and variables → Actions →
+# Variables): TASKY_SUPABASE_URL, TASKY_SUPABASE_ANON_KEY (the public anon/publishable key, never the secret one)
+# and TASKY_APP_URL.
+name: Build and deploy
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/lint.mjs
+      - run: node --test
+      - name: Write the deployment settings
+        env:
+          TASKY_SUPABASE_URL: ${{ vars.TASKY_SUPABASE_URL }}
+          TASKY_SUPABASE_ANON_KEY: ${{ vars.TASKY_SUPABASE_ANON_KEY }}
+          TASKY_APP_URL: ${{ vars.TASKY_APP_URL }}
+        run: |
+          node -e "
+            const e = process.env;
+            for (const k of ['TASKY_SUPABASE_URL', 'TASKY_SUPABASE_ANON_KEY', 'TASKY_APP_URL']) if (!e[k]) { console.error('Missing repository variable ' + k); process.exit(1); }
+            const cfg = { supabaseUrl: e.TASKY_SUPABASE_URL, supabaseAnonKey: e.TASKY_SUPABASE_ANON_KEY, appUrl: e.TASKY_APP_URL, maxFileMB: 25, bridgePort: 4317 };
+            require('fs').writeFileSync('config/tasky-config.json', JSON.stringify(cfg, null, 2) + '\n');
+          "
+      - run: node scripts/build-web.mjs
+      - name: Publish web/ to the deploy branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd web
+          git init -q -b deploy
+          # The commit is signed as whoever ran the workflow, with their GitHub noreply address.
+          git config user.name "${GITHUB_ACTOR}"
+          git config user.email "${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Deploy ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" deploy

@@ -1,0 +1,44 @@
+# Publishes a GitHub release when a version tag (v1.2.3) is pushed: runs the lint and every test first, then attaches
+# the Personal-mode app as a single HTML file (it runs from disk, no install) and its SHA-256 checksum.
+name: Release
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/lint.mjs
+      - run: node --test
+      - run: bash tests/db/run.sh
+      - name: Check the tag matches package.json
+        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - name: Build the release files
+        run: |
+          mkdir dist
+          cp src/index.html "dist/tasky-${GITHUB_REF_NAME}.html"
+          cd dist && sha256sum * > SHA256SUMS.txt
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${GITHUB_REF_NAME}" dist/* --title "Tasky ${GITHUB_REF_NAME}" --generate-notes --verify-tag
