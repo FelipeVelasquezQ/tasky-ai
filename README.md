@@ -1,22 +1,47 @@
-# Tasky
+<p align="center">
+  <img src="assets/icons/icon-192.png" width="96" alt="Tasky logo">
+</p>
 
-[![CI](https://github.com/FelipeVelasquezQ/tasky-ai/actions/workflows/test.yml/badge.svg)](https://github.com/FelipeVelasquezQ/tasky-ai/actions/workflows/test.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Node.js 20+](https://img.shields.io/badge/node-%E2%89%A520-339933.svg)
+<h1 align="center">Tasky</h1>
 
-**Your team's work, as a universe.**
+<p align="center">
+  <b>Your team's work, as a universe.</b><br>
+  A visual project tracker where Claude Code agents show up live on the task they are working on.
+</p>
 
-Tasky is a visual project tracker. Every workflow is a galaxy, every task is a planet, and every teammate is a ship
-that flies to the task they pick up. You open it and see right away who is on what, what is free and what is done.
+<p align="center">
+  <a href="https://github.com/FelipeVelasquezQ/tasky-ai/actions/workflows/test.yml"><img src="https://github.com/FelipeVelasquezQ/tasky-ai/actions/workflows/test.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/FelipeVelasquezQ/tasky-ai/releases/latest"><img src="https://img.shields.io/github/v/release/FelipeVelasquezQ/tasky-ai" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20+">
+  <a href="https://tasky.live"><img src="https://img.shields.io/badge/live-tasky.live-FFD43B.svg" alt="Website: tasky.live"></a>
+</p>
 
-Every task has clear steps and a "Done when" sentence before anyone can take it, so each person stays focused and new
-teammates can jump in fast. Claude Code agents show up live on the planet they are working on.
-
-Live at **[tasky.live](https://tasky.live)**.
+<p align="center">
+  <a href="https://tasky.live">Website</a> ·
+  <a href="https://github.com/FelipeVelasquezQ/tasky-ai/releases/latest">Download</a> ·
+  <a href="#-quick-start">Quick start</a> ·
+  <a href="#architecture">Architecture</a>
+</p>
 
 ![Tasky showing a project as a universe of workflows and tasks](docs/screenshot.jpg)
 
-## Quick start
+## Why it exists
+
+Task boards show lists, not the shape of a project. Tasky draws every workflow as a galaxy and every task as a planet,
+so you see who is on what, what is free and what is done at a glance. Every task has clear steps and a "Done when"
+sentence before anyone can take it, so people stay focused and new teammates can jump in fast.
+
+## ✨ Features
+
+- 🪐 **A universe, not a board**: workflows are galaxies, tasks are planets, teammates are ships that fly to their task.
+- 🤖 **Live Claude Code agents**: each session lands on the planet it works on, through a bridge on your own computer.
+- 📄 **Plans as files**: write the plan in a `.tasky.md` handoff, drop it in, and export it back without losing anything.
+- 🧭 **Five views, one dataset**: Universe, Orbit, Garden, Now and List, plus your own custom view.
+- 🔒 **Security in the database**: roles (team lead, member, viewer) enforced by row-level security, not by the UI.
+- ⚡ **One HTML file**: no framework, no build step, no install; it runs straight from disk.
+
+## 🚀 Quick start
 
 **Try it without installing anything.** Download `tasky-<version>.html` from the
 [latest release](https://github.com/FelipeVelasquezQ/tasky-ai/releases/latest) and open it in your browser. This is
@@ -47,6 +72,9 @@ Each Claude Code session now appears in the Agents panel and lands on the task i
 Team mode is the same app backed by your own [Supabase](https://supabase.com) project: accounts, roles (team lead,
 member, viewer), shared tasks, files, chat and live presence.
 
+<details>
+<summary>Set up Team mode on your own Supabase project</summary>
+
 1. Create a Supabase project. In the SQL Editor, run every file in `db/migrations/` in order, then
    `NOTIFY pgrst, 'reload schema';`.
 2. Create the team once: `select * from private.bootstrap_team('My team', 'you@example.com');`. It returns the
@@ -62,6 +90,8 @@ member, viewer), shared tasks, files, chat and live presence.
 The **Build and deploy** workflow does steps 4 and 5 in GitHub Actions from the repository variables
 `TASKY_SUPABASE_URL`, `TASKY_SUPABASE_ANON_KEY` and `TASKY_APP_URL`, and publishes `web/` to the `deploy` branch.
 
+</details>
+
 ## Tests
 
 ```bash
@@ -76,6 +106,8 @@ row-level security is exercised for real. CI runs the lint and the bridge tests 
 22, and the database tests on PostgreSQL 16.
 
 ## Architecture
+
+The app runs in the browser; the bridge and Supabase are optional and each adds one capability.
 
 ```mermaid
 flowchart LR
@@ -123,6 +155,16 @@ flowchart LR
   checked by the database, so a modified client cannot inflate them.
 - **Tests prove the fix.** Each security or rules fix comes with a test that fails on the previous code.
 
+## Tech stack
+
+Vanilla JavaScript and HTML5 Canvas · Node.js 20+ (standard library only) · Supabase: PostgreSQL with row-level
+security, Auth, Storage, Realtime and an edge function · GitHub Actions.
+
+## Project status
+
+Version 1.0.0, running live at [tasky.live](https://tasky.live). Development continues on the `dev` branch through
+reviewed pull requests.
+
 ## How this project was built
 
 Tasky is built with [Claude Code](https://claude.com/claude-code) under my direction. I define the scope and approve
@@ -139,3 +181,5 @@ opening a public issue.
 
 [MIT](LICENSE) © 2026 FelipeVelasquezQ. Third-party components and their licenses are listed in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+<p align="center">Built by <a href="https://github.com/FelipeVelasquezQ">FelipeVelasquezQ</a></p>
