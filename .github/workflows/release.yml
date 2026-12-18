@@ -1,5 +1,5 @@
 # Releases a version: runs the lint and every test, then attaches the Personal-mode app as a single HTML file (it runs
-# from disk, no install) and its SHA-256 checksum. It starts either when a version tag (v1.2.3) is pushed, or when a
+# from disk, no install), a sample handoff to drop into it, and their SHA-256 checksums. It starts either when a version tag (v1.2.3) is pushed, or when a
 # release is published from the GitHub web page; both paths end with the same files on the release.
 name: Release
 on:
@@ -42,6 +42,7 @@ jobs:
         run: |
           mkdir dist
           cp src/index.html "dist/tasky-${GITHUB_REF_NAME}.html"
+          cp examples/sample.tasky.md dist/
           cd dist && sha256sum * > SHA256SUMS.txt
       - name: Create the release, or add the files to the one published from the web page
         env:
