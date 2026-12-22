@@ -3,5 +3,6 @@
   "supabaseAnonKey": "sb_publishable_your_public_key",
   "appUrl": "https://tasky.example.com",
   "maxFileMB": 25,
-  "bridgePort": 4317
+  "bridgePort": 4317,
+  "demo": true
 }

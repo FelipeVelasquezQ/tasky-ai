@@ -29,11 +29,12 @@ jobs:
           TASKY_SUPABASE_URL: ${{ vars.TASKY_SUPABASE_URL }}
           TASKY_SUPABASE_ANON_KEY: ${{ vars.TASKY_SUPABASE_ANON_KEY }}
           TASKY_APP_URL: ${{ vars.TASKY_APP_URL }}
+          TASKY_DEMO: ${{ vars.TASKY_DEMO }}
         run: |
           node -e "
             const e = process.env;
             for (const k of ['TASKY_SUPABASE_URL', 'TASKY_SUPABASE_ANON_KEY', 'TASKY_APP_URL']) if (!e[k]) { console.error('Missing repository variable ' + k); process.exit(1); }
-            const cfg = { supabaseUrl: e.TASKY_SUPABASE_URL, supabaseAnonKey: e.TASKY_SUPABASE_ANON_KEY, appUrl: e.TASKY_APP_URL, maxFileMB: 25, bridgePort: 4317 };
+            const cfg = { supabaseUrl: e.TASKY_SUPABASE_URL, supabaseAnonKey: e.TASKY_SUPABASE_ANON_KEY, appUrl: e.TASKY_APP_URL, maxFileMB: 25, bridgePort: 4317, demo: e.TASKY_DEMO !== 'false' };
             require('fs').writeFileSync('config/tasky-config.json', JSON.stringify(cfg, null, 2) + '\n');
           "
       - run: node scripts/build-web.mjs
