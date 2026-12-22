@@ -24,9 +24,9 @@
   <a href="#architecture">Architecture</a>
 </p>
 
-![Tasky in 36 seconds: workflows are galaxies, tasks are planets, AI agents are satellites; an agent asks for review under Waiting on you and its galaxy fills up](docs/demo.webp)
+![Tasky in 37 seconds: a team universe with ships and AI agents, the Orbit and Garden views, a task card, agents joining live, Waiting on you, then the team lead, member and viewer roles and a report](docs/demo.webp)
 
-<sub>Three Claude Code sessions, simulated through the real hooks and agent commands, on the demo project.</sub>
+<sub>Team mode with a made-up team and synthetic data. Viewers see only shapes and progress, never task text.</sub>
 
 > **Try it in one minute.** Open the [live demo](https://tasky.live/demo/#demo): no account, no install, and your data
 > stays in your browser. Offline, download `tasky-<version>.html` from the
