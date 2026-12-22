@@ -8383,11 +8383,11 @@ const Bridge = (() => {
   const fetchInit = (init = {}, protocol = typeof location !== 'undefined' ? location.protocol : '') => (protocol === 'https:' && LOOPBACK_OK ? { ...init, targetAddressSpace: 'loopback' } : init);
   const localInit = (init) => fetchInit(init);
 
-  // A bridge started for another app address refuses the X-Tasky preflight, so the poll just fails. A plain GET still
-  // gets its readable 403 (the origin check comes first), so the panel can say "does not accept this address" instead
-  // of "off". Without the header the bridge does nothing for that request.
+  // A bridge started for another app address refuses the X-Tasky preflight, so the poll just fails. A HEAD needs no
+  // preflight and gets a readable 403 there, so the panel can say "does not accept this address" instead of "off".
+  // HEAD, not GET: an older bridge treats any GET /agents as a poll and would hand over the agents' pending actions.
   async function refusedOrGone() {
-    try { const r = await fetch(url(), localInit({ cache: 'no-store', signal: AbortSignal.timeout(1500) })); return r.status === 403 ? 'refused' : 'unreachable'; }
+    try { const r = await fetch(url(), localInit({ method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(1500) })); return r.status === 403 ? 'refused' : 'unreachable'; }
     catch { return 'unreachable'; }
   }
   let pollSeq = 0;

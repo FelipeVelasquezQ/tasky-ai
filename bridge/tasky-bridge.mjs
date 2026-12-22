@@ -5,6 +5,8 @@
 // Routes:
 //   POST /hook          body: the hook summary (hook_event_name, session_id, cwd; tool and file for tools;
 //                       notification; agent_type; and on SessionStart the Claude Code process). See bridge/tasky-hook.mjs.
+//   HEAD /agents        → 204 for the app's origins, 403 (readable) for any other; changes nothing (the app's probe
+//                       when its poll fails, to tell "refused" from "off")
 //   GET  /agents        with the header X-Tasky: 1 → { agents: [{ session, transcript, source, cwd, state, last, started, canEnd, pid, gone, activity }],
 //                         bridge: { version, started, hooks, lastHook, lastEvent } }  (bridge: for the Agents panel diagnostics)
 //                       state: working | waiting | ended. activity: { line { kind, file?, count? }, since, waiting
@@ -365,6 +367,8 @@ const server = http.createServer(async (req, res) => {
     try { res.writeHead(200, { 'Content-Type': 'image/x-icon', 'Cache-Control': 'max-age=86400' }); return res.end(readFileSync(ICON)); }
     catch { return send(res, 404, { error: 'not found' }); }
   }
+  // The app's probe after a failed poll: same origin answer as GET /agents, but it never touches the agents' actions.
+  if (req.method === 'HEAD' && url.pathname === '/agents') return send(res, allowedOrigin(origin) ? 204 : 403, null, origin || '*');
   if (req.method === 'GET' && url.pathname === '/agents') {
     // Another origin gets nothing, but it can read the refusal, so the app can say "the bridge does not accept this
     // address" instead of a plain "off". It reveals no sessions or folders.
