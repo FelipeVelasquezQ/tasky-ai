@@ -39,7 +39,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'vendor'), { recursive: true });
 
 let html = readFileSync(join(ROOT, 'src/index.html'), 'utf8');
-if (demo) { mkdirSync(join(out, 'demo')); writeFileSync(join(out, 'demo/index.html'), html); }
+if (demo) { mkdirSync(join(out, 'demo')); writeFileSync(join(out, 'demo/index.html'), html.replace(/<meta charset="utf-8">/i, '$&\n<meta name="tasky-demo" content="1">')); }
 if (!/<meta charset="utf-8">/i.test(html)) fail('src/index.html changed shape: <meta charset="utf-8"> not found');
 const config = { supabaseUrl: url, supabaseAnonKey: key, appUrl, maxFileMB, bridgePort, storageLimitMB, demo };
 // The published version changes when the app or its config changes. The open app compares it with version.json and,

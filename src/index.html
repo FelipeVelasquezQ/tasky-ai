@@ -4545,7 +4545,8 @@ const Shell = (() => {
     if (r.warnings.length) s += '\n  ' + r.warnings.length + (r.warnings.length === 1 ? ' warning' : ' warnings') + ':\n  · ' + r.warnings.join('\n  · ');
     return s;
   }
-  const loadDemo = () => importTexts([{ name: 'sample.tasky.md', text: Handoff.SAMPLE }]);
+  // asNew: an archived project with the same name must stay untouched.
+  const loadDemo = () => { const r = Actions.importHandoff(Handoff.SAMPLE, { asNew: true }); focus = null; notify(summarize('sample.tasky.md', r)); render(); };
   function importTexts(items) {
     // Only the team lead imports handoffs. Everyone else is told what to do instead.
     if (typeof Team !== 'undefined' && Team.on() && Team.role() !== 'owner') { notify(T().team.noHandoff); return []; }
@@ -9279,7 +9280,12 @@ const Bridge = (() => {
 
   // Any change (a link, the toggle, the template, a task) reaches the bridge right away if the text changes.
   let ctxTimer = null;
-  function start() { poll(); Store.subscribe(() => { clearTimeout(ctxTimer); ctxTimer = setTimeout(() => pushContext(), 300); }); }
+  // The hosted demo shares the team site's origin, which the bridge trusts: it must not take agent commands or
+  // replace the folder context meant for the open Team app.
+  function start() {
+    if (document.querySelector('meta[name="tasky-demo"]')) return;
+    poll(); Store.subscribe(() => { clearTimeout(ctxTimer); ctxTimer = setTimeout(() => pushContext(), 300); });
+  }
   return { start, poll, end, quit, badge, servedByBridge, pushContext, contextFor, runAction, fetchInit, isOn: () => on, diag: () => diag, port, seen, flushTime, promptGuessOf, confirmPrompt, dropPromptGuess: (id) => promptGuess.delete(id), promptLinked: (id) => promptLinked.has(id) };
 })();
 
