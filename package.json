@@ -1,6 +1,6 @@
 {
   "name": "tasky",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "A visual project tracker where every workflow is a galaxy, every task a planet, and Claude Code agents show up live on the task they work on.",
   "license": "MIT",

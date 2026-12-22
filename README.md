@@ -24,7 +24,7 @@
   <a href="#architecture">Architecture</a>
 </p>
 
-![Three Claude Code sessions take tasks in the Tasky universe; one asks for a review and appears under Waiting on you](docs/demo.webp)
+![Tasky in 36 seconds: workflows are galaxies, tasks are planets, AI agents are satellites; an agent asks for review under Waiting on you and its galaxy fills up](docs/demo.webp)
 
 <sub>Three Claude Code sessions, simulated through the real hooks and agent commands, on the demo project.</sub>
 
@@ -50,10 +50,9 @@ sentence before anyone can take it, so people stay focused and new teammates can
 
 ## 🚀 Quick start
 
-**Try it without installing anything.** Download `tasky-<version>.html` from the
-[latest release](https://github.com/FelipeVelasquezQ/tasky-ai/releases/latest) and open it in your browser. This is
-Personal mode: your projects stay in this browser, with no account. Click **Try the demo project** to look around,
-**Drop handoff** to load a `.tasky.md` file, or **Template for your agent** to get the format.
+**Try it without installing anything:** the live demo or the release file, as above. This is Personal mode: your
+projects stay in this browser, with no account. Click **Drop handoff** to load a `.tasky.md` file, or **Template for
+your agent** to get the format.
 
 **From source.** Clone the repo and open the app:
 
@@ -149,7 +148,7 @@ flowchart LR
 | `bridge/` | The local bridge, the Claude Code hooks, the `tasky.mjs` agent commands and the launcher. |
 | `db/migrations/` | The schema, one numbered SQL file per change, applied in order. |
 | `supabase/functions/tasky-email/` | The edge function that sends the team emails. |
-| `scripts/` | `build-web.mjs` (the Team-mode site) and `lint.mjs`. |
+| `scripts/` | `build-web.mjs` (the Team-mode site), `setup-sql.mjs` (the one-file database setup) and `lint.mjs`. |
 | `tests/` | Bridge tests (`node:test`) and database tests (SQL on a local PostgreSQL). |
 
 ## Engineering notes
@@ -163,7 +162,8 @@ flowchart LR
   own origins (never `null` or `file://`, which any website can send). The app's state-changing requests carry a custom
   header, which forces a CORS preflight; hook and agent-command requests must arrive with no `Origin` at all, which a
   browser never does. Hooks send ids, tool kinds and project-relative paths, never prompts, commands or file contents.
-- **Migrations are append-only and idempotent.** Each one is safe to run on a live project and safe to run twice.
+- **Migrations are append-only.** New ones are safe to run on a live project and safe to run twice; the first ones are
+  not, so a new project runs the setup file once.
   `tasky_schema()` reports which ones are missing, so the app tells the team lead exactly what to apply.
 - **Counters follow the server clock.** Time spent in the app and by agents, duel reaction times and rewards are
   checked by the database, so a modified client cannot inflate them.
@@ -176,7 +176,7 @@ security, Auth, Storage, Realtime and an edge function · GitHub Actions.
 
 ## Project status
 
-Version 1.0.0, running live at [tasky.live](https://tasky.live). Development continues on the `dev` branch through
+Version 1.1.0, running live at [tasky.live](https://tasky.live). Development continues on the `dev` branch through
 reviewed pull requests.
 
 ## How this project was built

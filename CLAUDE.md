@@ -15,7 +15,7 @@ task they are working on.
 | `src/index.html` | The whole app, one file. |
 | `src/vendor/supabase.js` | Supabase client, vendored. The only third-party code. |
 | `bridge/` | Local bridge for Claude Code: the server (`tasky-bridge.mjs`), the hooks (`install-hooks.mjs`, `tasky-hook.mjs`), the agent commands (`tasky.mjs`) and the launcher (`start.mjs`). Optional: without it the app works in manual mode. |
-| `scripts/` | `build-web.mjs` builds the deployable site into `web/`; `lint.mjs` is the lint. |
+| `scripts/` | `build-web.mjs` builds the deployable site into `web/`; `setup-sql.mjs` joins the migrations into one setup file; `lint.mjs` is the lint. |
 | `config/tasky-config.example.json` | Template for the Team-mode settings. The real `config/tasky-config.json` is not committed. |
 | `assets/icons/` | App icons, favicons, the email mark and the link-preview image. |
 | `db/migrations/` | Supabase schema, one numbered SQL file per change, applied in order. |
