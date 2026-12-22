@@ -24,7 +24,7 @@
   <a href="#architecture">Architecture</a>
 </p>
 
-![Three Claude Code sessions take tasks in the Tasky universe; one asks for a review and appears under Waiting on you](docs/demo.webp)
+![Tasky in 36 seconds: workflows are galaxies, tasks are planets, AI agents are satellites; an agent asks for review under Waiting on you and its galaxy fills up](docs/demo.webp)
 
 <sub>Three Claude Code sessions, simulated through the real hooks and agent commands, on the demo project.</sub>
 
