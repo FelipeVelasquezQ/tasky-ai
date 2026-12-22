@@ -4,7 +4,7 @@
 #
 # The deployment's public settings come from repository variables (Settings → Secrets and variables → Actions →
 # Variables): TASKY_SUPABASE_URL, TASKY_SUPABASE_ANON_KEY (the public anon/publishable key, never the secret one)
-# and TASKY_APP_URL.
+# and TASKY_APP_URL. Optional: TASKY_DEMO set to false leaves the account-free demo out of the site.
 name: Build and deploy
 on:
   workflow_dispatch:

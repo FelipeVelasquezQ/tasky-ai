@@ -1,4 +1,4 @@
-// Tasky email templates. Dependency-free JavaScript, used by the edge function (Deno, index.ts) and by tests (Node).
+// Tasky email templates. Dependency-free JavaScript, used by the edge function (Deno, index.ts).
 // Each email only carries its recipient's own data (the team lead's summary is about their own team).
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

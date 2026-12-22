@@ -1094,7 +1094,7 @@ updated: 2026-10-08
   <nav class="a11y" id="a11y" aria-label="Galaxies and planets"></nav>
 </div>
 <script>
-  // The engine of the approved design: a sky with nebulae, a Milky Way band, distant galaxies,
+  // The engine: a sky with nebulae, a Milky Way band, distant galaxies,
   // twinkling stars, a giant ringed planet, a shooting star and a vignette, with different colors per universe;
   // galaxies get two rings with more than 10 tasks; planets by status, glowing in the color of whoever holds them;
   // a lock on blocked ones; the price up close; ships that fly in arcs with a trail, with a camera that follows them;
@@ -1280,7 +1280,7 @@ updated: 2026-10-08
   const mix = (h, to, a) => { const p = hex(h), q = hex(to); return 'rgb(' + Math.round(p[0] + (q[0] - p[0]) * a) + ',' + Math.round(p[1] + (q[1] - p[1]) * a) + ',' + Math.round(p[2] + (q[2] - p[2]) * a) + ')'; };
   const rgba = (h, a) => { const p = hex(h); return 'rgba(' + p[0] + ',' + p[1] + ',' + p[2] + ',' + a + ')'; };
   const font = (px) => '700 ' + Math.round(px) + 'px Fredoka, system-ui, sans-serif';
-  // A universe is "warm" (like Front in the design) or "cold" (like Back): it changes the sky.
+  // A universe is "warm" or "cold": it changes the sky.
   const warmOf = (u) => !!u && (/front/i.test(u) || (!/back|main/i.test(u) && [...u].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 2 === 1));
   // The sky, fixed per universe (its own seed): stars, the band, cloudy nebulae with dark streaks, bright
   // stars, the giant planet and distant galaxies.
@@ -1343,7 +1343,6 @@ updated: 2026-10-08
     const W = cv.clientWidth, H = cv.clientHeight;
     if (!W || !H) return;
     lastT = t;
-    // Frames per second: below 40, fewer nebulae and less dust (before anything else).
     perf.frames++; if (!perf.since) perf.since = t;
     if (t - perf.since >= 2) { perf.fps = perf.frames / (t - perf.since); perf.frames = 0; perf.since = t; if (perf.fps < 40) perf.quality = 'low'; else if (perf.fps > 55 && perf.quality === 'low' && drawn > 600) perf.quality = 'high'; }
     const low = perf.quality === 'low';
@@ -1397,9 +1396,7 @@ updated: 2026-10-08
     for (const n of K.gal) { const p = sk(n, 0.7); if (!p || p[0] < -40 || p[1] < -40 || p[0] > W + 40 || p[1] > H + 40) continue; g.save(); g.translate(p[0], p[1]); g.rotate(n[4]); g.scale(1, n[5]); const gr = g.createRadialGradient(0, 0, 0, 0, 0, n[3]); gr.addColorStop(0, 'rgba(255,250,235,0.75)'); gr.addColorStop(0.25, rgba(n[6], 0.35)); gr.addColorStop(1, rgba(n[6], 0)); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, n[3], 0, TAU); g.fill(); g.restore(); }
     for (const s0 of K.stars) { const p = sk(s0, 0.8); if (!p || p[0] < 0 || p[1] < 0 || p[0] > W || p[1] > H) continue; const a = s0[3] * (reduce ? 0.85 : 0.7 + 0.3 * Math.sin(t * 1.3 + s0[4])); g.fillStyle = (s0[5] > 0.93 ? 'rgba(255,226,190,' : s0[5] < 0.08 ? 'rgba(190,214,255,' : 'rgba(236,232,255,') + a.toFixed(2) + ')'; if (s0[5] > 0.985) { g.beginPath(); g.arc(p[0], p[1], 1.6, 0, TAU); g.fill(); g.fillRect(p[0] - 5, p[1] - 0.4, 10, 0.8); g.fillRect(p[0] - 0.4, p[1] - 5, 0.8, 10); } else { const z = s0[3] > 0.8 ? 1.7 : 1; g.fillRect(p[0], p[1], z, z); } }
     for (const b of K.bright) { const p = sk(b, 0.8); if (!p || p[0] < -20 || p[1] < -20 || p[0] > W + 20 || p[1] > H + 20) continue; const R = b[3] * (reduce ? 1 : 0.85 + 0.15 * Math.sin(t * 1.7 + b[5])); const gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], R); gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.2, rgba(b[4], 0.55)); gr.addColorStop(1, rgba(b[4], 0)); g.fillStyle = gr; g.beginPath(); g.arc(p[0], p[1], R, 0, TAU); g.fill(); g.fillStyle = rgba(b[4], 0.5); g.fillRect(p[0] - R * 1.6, p[1] - 0.5, R * 3.2, 1); g.fillRect(p[0] - 0.5, p[1] - R * 1.6, 1, R * 3.2); }
-    // A shooting star now and then
     if (!reduce) { const n = Math.floor(t / 8), ph = (t - n * 8) / 0.8; if (ph < 1) { const fr = (v) => { const x = Math.sin(v * 12.9898) * 43758.5453; return x - Math.floor(x); }; const x0 = W * (0.15 + 0.6 * fr(n + 1)), y0 = H * (0.08 + 0.4 * fr(n + 7)); const x1 = x0 + 300 * ph, y1 = y0 + 130 * ph; const lg = g.createLinearGradient(x1 - 90, y1 - 39, x1, y1); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(255,255,255,' + (0.9 * Math.sin(ph * 3.1416)).toFixed(2) + ')'); g.strokeStyle = lg; g.lineWidth = 1.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x1 - 90, y1 - 39); g.lineTo(x1, y1); g.stroke(); } }
-    // Vignette
     { const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.72); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.6)'); g.fillStyle = vg; g.fillRect(0, 0, W, H); }
     if (!M) { hits = []; return; }
     const items = [], hitsNow = [], labels = [], obstacles = [];
@@ -1414,16 +1411,13 @@ updated: 2026-10-08
       // One dust disc per galaxy, rebuilt when its size changes (keyed by id, so old discs never pile up).
       if (!dust[w.id] || dust[w.id].key !== key) dust[w.id] = Object.assign(Array.from({ length: 110 }, () => [w.ro * (0.2 + 1.7 * drnd()), drnd() * TAU, (drnd() - 0.5) * 16, 0.2 + drnd() * 0.55]), { key });
       const wa = (w.locked ? 0.4 : 1) * (w.dim ? 0.35 : 1);
-      // Galaxy nebula
       items.push({ z: ps[3] + 2000, f: () => { const R = w.ro * 2.8 * ps[2]; const gr = g.createRadialGradient(ps[0], ps[1], 0, ps[0], ps[1], R); gr.addColorStop(0, rgba(w.c, 0.24 * wa)); gr.addColorStop(0.5, rgba(w.c, 0.07 * wa)); gr.addColorStop(1, rgba(w.c, 0)); g.fillStyle = gr; g.beginPath(); g.arc(ps[0], ps[1], R, 0, TAU); g.fill(); } });
-      // Dust disc
       for (let di = 0; di < dustN; di++) {
         const d0 = dust[w.id][di];
         const a = d0[1] + (reduce ? 0 : t * 0.03 * (w.speed > 0 ? 1 : -1)) + d0[0] * 0.012;
         const q = pr(disc(w, Math.cos(a) * d0[0], d0[2], Math.sin(a) * d0[0])); if (!q) continue;
         items.push({ z: q[3], f: () => { g.fillStyle = rgba(w.c, d0[3] * wa * Math.min(1, q[2] * 1.6)); const z = Math.max(1, 1.5 * q[2]); g.fillRect(q[0], q[1], z, z); } });
       }
-      // One or two rings
       for (const rr of (w.two ? [w.ro * 0.6, w.ro] : [w.ro])) items.push({ z: ps[3] + 1, f: () => { g.strokeStyle = rgba(w.c, 0.3 * wa); g.lineWidth = 1; g.beginPath(); let first = true; for (let i = 0; i <= 72; i++) { const a = (i / 72) * TAU; const q = pr(disc(w, Math.cos(a) * rr, 0, Math.sin(a) * rr)); if (!q) { first = true; continue; } if (first) { g.moveTo(q[0], q[1]); first = false; } else g.lineTo(q[0], q[1]); } g.stroke(); } });
       const rs = Math.max(4, 22 * ps[2]);
       const selW = sel && sel.kind === 'workflow' && sel.id === w.id;
@@ -2224,7 +2218,7 @@ const Store = (() => {
     bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
   };
   const agentPath = (icon) => AGENT_ICONS[icon] || AGENT_ICONS.circle;
-  // Agent status: Working (responding) or Waiting (session open, idle). There is no Offline any more:
+  // Agent status: Working (responding) or Waiting (session open, idle). There is no Offline state:
   // a bridge agent whose session closes goes "away" (hidden) and Tasky recognizes it when it comes back.
   const AGENT_STATUSES = ['working', 'waiting'];
   const blank = () => ({ version: 2, settings: { layoutId: 'universe', helpSeen: false, projectId: null }, projects: [], workflows: [], tasks: [], progress: [], agents: [], layouts: [], history: [], files: [], messages: [], notifications: [], trash: [] });
@@ -3242,7 +3236,6 @@ const Actions = (() => {
     });
   }
 
-  // Copies a project with its workflows, tasks and history.
   function duplicateProject(projectId, { by = 'you' } = {}) {
     if (!allowed('editProjects')) return deny('editProjects');
     return run((s) => {
@@ -5161,7 +5154,7 @@ const Shell = (() => {
   }
 
   // ---- "Waiting on you" inbox (top of the left sidebar) ----
-  // ---- The "Your wallet" card (Member) or "<Project> budget" card (Owner) ----
+  // ---- The "Your wallet" card (member) or "<Project> budget" card (team lead) ----
   const MATS = [['crystal', 'Crystal'], ['iron', 'Iron'], ['gold', 'Gold']];
   const matChips = (m, { all = false, key = '' } = {}) => el('div', { className: 'mats', data: key ? { key } : {} },
     ...MATS.filter(([k]) => all || m[k]).map(([k, name]) => el('span', { className: 'mat mat-' + k }, el('i', { ariaHidden: 'true' }), el('span', { textContent: (m[k] || 0) + ' ' + name }))));
@@ -5310,7 +5303,7 @@ const Shell = (() => {
   }
 
   // "Waiting on you": one item at a time, arrows on the sides and "2 of 6". The rows are the inbox's
-  // (same keys): Owner: submissions to review, needs-you, cash outs, waiting agents (and suggestions).
+  // (same keys): team lead: submissions to review, needs-you, cash outs, waiting agents (and suggestions).
   // Member: what the team lead asked them to review, their tasks in progress and waiting agents.
   function waitNodes() {
     const nodes = [];
@@ -7001,7 +6994,6 @@ const Shell = (() => {
       el('p', {}, el('b', { textContent: 'Email: ' }), Team.myEmail()), el('p', {}, el('b', { textContent: 'Role: ' }), ROLE[me.role] + ' · ' + T().team.roleText[me.role]),
       el('p', {}, el('b', { textContent: 'Team: ' }), (Team.team() || {}).name || ''));
     if (typeof Ships !== 'undefined') root.append(Ships.picker(me));
-    // Emails
     if (!Team.isVisitor()) {
       const E = T().emails, box = el('section', { className: 'emails', data: { key: 'emails' } }, el('h3', { textContent: E.title }));
       root.append(box);
@@ -7375,7 +7367,7 @@ const Shell = (() => {
     const p = Store.current();
     Team.setFocus(p ? { project: p.id, kind: focus ? focus.kind : 'project', id: focus ? focus.id : null, universe: currentUniverse() } : null);
   }
-  // Pointing (cursor or focus) no longer changes the card: only clicks inside the map do.
+  // Pointing (cursor or focus) does not change the card: only clicks inside the map do.
   function peek() {}
   function taskClicked(id) {
     const p = Store.current();
@@ -7499,13 +7491,12 @@ const Shell = (() => {
     const last = lastStep.get(key);
     if (!last || last.step !== step) lastStep.set(key, { step, prev: last ? last.step : null, at: last ? Date.now() : 0 });
     const ls = lastStep.get(key), moved = !!ls.at && Date.now() - ls.at < 700, prev = ls.prev;
-    // A status line (as before: tests and screen readers read it)
+    // A status line, because tests and screen readers read it
     let line = t.assignee ? (mine ? R.yours : R.takenBy(who)) : lock ? 'after ' + lock.after : R.nobody;
     if (t.status === 'review') line = R.delivered(who, owner ? 'you' : lead);
     if (t.status === 'done') line = reward ? R.paid : R.finished;
     box.append(el('div', { className: 'dstatus', data: { key: 'd-status' } }, el('b', { textContent: lock && t.status !== 'done' ? 'Locked' : R.status[t.status] || t.status }), ' · ' + line));
     agentBlock(box, p, t);
-    // The step bar
     const bar = el('div', { className: 'pbar', role: 'list', ariaLabel: 'Steps of this task', data: { key: 'path-bar' } });
     PATH.forEach((name, i) => bar.append(el('span', { className: 'ps s' + (i + 1) + (i + 1 < step ? ' done' : i + 1 === step ? ' now' : ''), role: 'listitem', ariaCurrent: i + 1 === step ? 'step' : null, data: { key: 'path|' + (i + 1) } }, name, el('i'))));
     box.append(bar);
@@ -7716,7 +7707,7 @@ const Shell = (() => {
     link.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addLink(); } });
     box.append(zone, el('div', { className: 'flinkrow' }, link, btn('Add link', addLink, { className: 'dbtn small', data: { key: 'flink-go' } })), input);
   }
-  // Status, assignee, and the task lifecycle buttons (as in the design). The server checks
+  // Status, assignee, and the task lifecycle buttons. The server checks
   // each one on its own. (Used by a signed-in Viewer's card; everyone else gets taskPath.)
   function teamTaskActions(box, p, t) {
     const R = T().cycle, me = Team.myId(), owner = Team.role() === 'owner', reward = Store.rewardOf(t), lock = Store.lockOf(p.id, t);
@@ -7772,7 +7763,7 @@ const Shell = (() => {
   // A task's price, lock and "Done when" (Team mode). The team lead edits the price.
   function priceBlock(box, p, t) {
     const reward = Team.role() === 'viewer' ? 0 : Store.rewardOf(t), lock = Store.lockOf(p.id, t);
-    // As in the design: the price large at the top right; below it, the materials and the lock.
+    // The price large at the top right; below it, the materials and the lock.
     const head = box.querySelector('.dhead');
     if (head && reward) head.append(el('span', { className: 'dhprice', ariaHidden: 'true', textContent: '$' + reward }));
     if (reward) box.append(el('p', { className: 'dprice', data: { key: 'd-price' }, textContent: '$' + reward + (t.status === 'done' ? ' · paid' : ' · when approved') }), matChips(forPrice(reward), { key: 'd-mats' }));
@@ -8450,7 +8441,7 @@ const Agents = (() => {
     return t ? { p, t } : null;
   };
 
-  // Status button: Working (with spinner), Waiting or Offline. One click changes it for manual agents.
+  // Status button: Working (with spinner) or Waiting. One click changes it for manual agents.
   function statusButton(a) {
     const label = Help.TEXT.agentStatus[a.status] || a.status;
     const b = btn('', () => Actions.cycleAgentStatus(a.id), { className: 'aswitch ' + a.status, ariaLabel: a.name + ' is ' + label + (a.source === 'bridge' ? '' : '. Click to change'), data: { key: 'agent-sw|' + a.id, status: a.status } });
@@ -8976,7 +8967,8 @@ const AgentCmd = (() => {
 })();
 
 /* ==================== Bridge ==================== */
-// Bridge to Claude Code: if bridge/tasky-bridge.mjs answers, every 3 s fetch sessions and pass them to Actions.reportAgent.
+// Bridge to Claude Code: if bridge/tasky-bridge.mjs answers, every 1.5 s fetch sessions and open or close them with
+// Actions.sessionOpen and Actions.sessionGone.
 // If it does not answer, the app stays in manual mode without showing errors and retries every 15 s.
 const Bridge = (() => {
   // Every 1.5 s while the bridge is on (it is a local call): what an agent does shows up in under 3 s.
@@ -9059,7 +9051,7 @@ const Bridge = (() => {
     }
   }
   if (typeof setInterval !== 'undefined') setInterval(flushTime, 60000);
-  // Naming a task in a prompt no longer links it automatically. It stays a proposal and the notice asks the
+  // Naming a task in a prompt does not link it automatically. It stays a proposal and the notice asks the
   // agent's owner ("Looks like S3 — confirm?"); only "take" links without asking. A satellite on the wrong task
   // is worse than none.
   const promptGuess = new Map();
@@ -9367,8 +9359,8 @@ const Team = (() => {
 
   // ---- Permissions: what the UI offers. The server checks the same thing on its own. ----
   const OWNER = ['import', 'editProjects', 'editTasks', 'invite', 'approve', 'deleteFiles', 'starting', 'restore', 'assignAny'];
-  // (take, submit, upload, comment, agents, history: Owner and Member)
-  // Members no longer upload handoffs (anything they want to add goes in as a suggestion).
+  // (take, submit, upload, comment, agents, history: team lead and member)
+  // Members never upload handoffs; anything they want to add goes in as a suggestion.
   const WRITER = ['status', 'take', 'submit', 'upload', 'comment', 'agents', 'history'];
   const roleCan = (what) => !!me && (OWNER.includes(what) ? me.role === 'owner' : WRITER.includes(what) ? me.role === 'owner' || me.role === 'member' : true);
   function can(what) {
@@ -9733,7 +9725,8 @@ const Team = (() => {
     // tasky_schema does not exist: 0022 is certainly missing. 0018 only changes functions and cannot be seen from here: if any
     // earlier one is missing, so is it (they are applied in order).
     if (out.some((n) => n < '0018')) out.push('0018');
-    out.push('0022', '0023', '0030', '0031', '0032', '0033'); // these only change functions, or came after tasky_schema
+    // These only change functions, or came after tasky_schema.
+    out.push('0022', '0023'); for (let v = 30; v <= SCHEMA_NEEDED; v++) out.push(String(v).padStart(4, '0'));
     out.sort();
     return out;
   }
@@ -11327,7 +11320,6 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
       endedKeep: 'Keep in progress',
       endedTodo: 'Back to To do',
     },
-    // A task's lifecycle, with the copy from the design.
     cycle: {
       status: { todo: 'Open', doing: 'In progress', review: 'In review', done: 'Done', 'needs-you': 'Needs the team lead', blocked: 'Blocked' },
       yours: 'yours', takenBy: (n) => 'taken by ' + n, nobody: 'nobody has taken it',
