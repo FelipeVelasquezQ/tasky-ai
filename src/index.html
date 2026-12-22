@@ -1856,6 +1856,9 @@ const Store = (() => {
     s.files = arr(raw.files); s.messages = arr(raw.messages); s.notifications = arr(raw.notifications);
     // Trash: deleted projects and tasks with their snapshot, kept 30+ days (Actions.restoreFromTrash restores them).
     s.trash = arr(raw.trash).filter((e) => typeof e.id === 'string' && (e.kind === 'project' || e.kind === 'task') && e.data && typeof e.data === 'object');
+    // Views uploaded with an older version are no longer used, but they may be the only copy: keep them as they were,
+    // in saves and backups, so going back to that version loses nothing.
+    if (arr(raw.layouts).length) s.layouts = arr(raw.layouts);
     return s;
   }
 
@@ -4190,7 +4193,8 @@ const Shell = (() => {
       if (e.key !== 'Tab') return;
       const f = focusables(root);
       if (!f.length) return;
-      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      const top = document.activeElement === f[0] || document.activeElement === root.querySelector('#panel-title');
+      if (e.shiftKey && top) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     });
     document.body.append(scrim, root);
@@ -5411,16 +5415,20 @@ const Shell = (() => {
     if (isPast()) return null;
     const L = T().list, me = Team.on() && Team.role() === 'member';
     if (Team.on()) {
-      if (!me || !Team.can('take') || !TEAM_FILTERS[0].test(p, t)) return null;
+      if (!me || !Team.can('take') || t.status === 'needs-you' || t.status === 'blocked' || !TEAM_FILTERS[0].test(p, t)) return null;
       return btn(L.take, () => { focus = { kind: 'task', id: t.id }; takeAsk = p.id + '|' + t.id; render(); const d = document.querySelector('[data-key="take-yes"]'); if (d) d.focus(); },
         { className: 'lgo', ariaLabel: L.take + ': ' + t.id + ' ' + t.title, data: { key: 'lgo|' + t.id } });
     }
     const next = Store.nextStep(t);
     if (!next) return null;
-    return btn(L.forward(T().status[next]), () => {
+    return btn(L.forward(T().status[next]), (e) => {
+      const rows = Array.from(document.querySelectorAll('.litem')), at = rows.indexOf(e.currentTarget.closest('.litem'));
       Actions.setTaskStatus(p.id, t.id, next);
       render();
-      const again = document.querySelector('[data-key="lgo|' + t.id + '"]') || document.querySelector('[data-key="lt|' + t.id + '"]');
+      // Keyboard users stay where they were: on this task, or, when a filter now hides it, on the row that took its place.
+      const keyed = (k) => Array.from(document.querySelectorAll('[data-key]')).find((n) => n.dataset.key === k);
+      const left = document.querySelectorAll('.litem .lrow');
+      const again = keyed('lgo|' + t.id) || keyed('lt|' + t.id) || left[Math.min(at, left.length - 1)] || keyed('list-show-all');
       if (again) again.focus();
     }, { className: 'lgo', ariaLabel: L.forward(T().status[next]) + ': ' + t.id + ' ' + t.title, data: { key: 'lgo|' + t.id } });
   }
@@ -10670,7 +10678,7 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
     exportHint: 'One .tasky.md per project, with today’s state.',
     personalStorage: (used, limit) => 'Saved in this browser: ' + used + ' of about ' + limit + '.',
     personalStorageNear: 'Close to what the browser allows: download a backup and delete old projects from the Trash.',
-    backupHint: 'All of Tasky in one file: projects, tasks, progress history, agents and uploaded views. Use it to move to another browser, or from index.html opened from the disk to the Tasky app window.',
+    backupHint: 'All of Tasky in one file: projects, tasks, progress history and agents. Use it to move to another browser, or from index.html opened from the disk to the Tasky app window.',
     handoffHint: 'This is the project as a .tasky.md with today’s state, exactly as Export writes it.',
     archiveHint: 'Archived projects leave the list but keep all their history.',
     stalled: (name) => 'The view “' + name + '” did not answer. Pick another: ',

@@ -32,7 +32,10 @@ test('a saved view that no longer exists opens the galaxy', () => {
   }
   assert.equal(ctx.Store.normalize(saved('list')).settings.layoutId, 'list');
   assert.equal(ctx.Store.migrate({ version: 1, settings: { layoutId: 'jardin' } }).settings.layoutId, 'universe');
-  assert.equal('layouts' in ctx.Store.normalize({ version: 2, projects: [], layouts: [{ id: 'l_1', html: '<p>' }] }), false);
+  // Views uploaded with an older version are unused but kept, so going back to that version loses nothing.
+  const kept = [{ id: 'l_1', name: 'Mine', html: '<p>' }];
+  assert.deepEqual(JSON.parse(JSON.stringify(ctx.Store.normalize({ version: 2, projects: [], layouts: kept }).layouts)), kept);
+  assert.equal('layouts' in ctx.Store.normalize({ version: 2, projects: [] }), false);
 });
 
 test('a quick action never skips a step that waits for a person', () => {
