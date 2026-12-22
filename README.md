@@ -78,22 +78,28 @@ Team mode is the same app backed by your own [Supabase](https://supabase.com) pr
 member, viewer), shared tasks, files, chat and live presence.
 
 <details>
-<summary>Set up Team mode on your own Supabase project</summary>
+<summary>Set up Team mode on your own Supabase project, in 5 steps</summary>
 
-1. Create a Supabase project. In the SQL Editor, run every file in `db/migrations/` in order, then
-   `NOTIFY pgrst, 'reload schema';`.
-2. Create the team once: `select * from private.bootstrap_team('My team', 'you@example.com');`. It returns the
-   invitation code the team lead uses to sign up.
-3. In Authentication → Hooks, enable the **Before user created** hook with `public.tasky_before_user_created`, so only
-   invited people can sign up.
-4. Copy `config/tasky-config.example.json` to `config/tasky-config.json` and fill in the project URL and its public
-   (anon or publishable) key. Never the secret key: the build refuses it.
-5. `node scripts/build-web.mjs` writes the site to `web/`. Serve it from any static host.
-6. Optional emails: deploy `supabase/functions/tasky-email` with the secrets `RESEND_API_KEY`, `TASKY_EMAIL_FROM` and
-   `TASKY_APP_URL`, and schedule it every few minutes (it sends the instant emails and each team lead's daily digest).
+1. **Database.** Create a Supabase project. Run `node scripts/setup-sql.mjs`, open the `tasky-setup.sql` it writes,
+   paste it into the SQL Editor and click Run. It is every migration in `db/migrations/`, in order, in one file.
+2. **Team.** In the SQL Editor, run `select * from private.bootstrap_team('My team', 'you@example.com');`. It returns
+   the invitation code you, the team lead, use to sign up.
+3. **Invite-only sign-up.** In Authentication → Hooks, turn on **Before user created** with
+   `public.tasky_before_user_created`.
+4. **Config.** Copy `config/tasky-config.example.json` to `config/tasky-config.json` and fill in the project URL and
+   its public (anon or publishable) key. Never the secret key: the build refuses it.
+5. **Publish.** `node scripts/build-web.mjs` writes the site to `web/`. Upload it to any static host and sign up with
+   your invitation code.
+
+Optional emails: deploy `supabase/functions/tasky-email` with the secrets `RESEND_API_KEY`, `TASKY_EMAIL_FROM` and
+`TASKY_APP_URL`, and schedule it every few minutes (it sends the instant emails and each team lead's daily digest).
+
+Already running Tasky? Apply only the files in `db/migrations/` that your project is missing, in order, then
+`NOTIFY pgrst, 'reload schema';`. The app tells the team lead which ones they are.
 
 The **Build and deploy** workflow does steps 4 and 5 in GitHub Actions from the repository variables
-`TASKY_SUPABASE_URL`, `TASKY_SUPABASE_ANON_KEY` and `TASKY_APP_URL`, and publishes `web/` to the `deploy` branch.
+`TASKY_SUPABASE_URL`, `TASKY_SUPABASE_ANON_KEY` and `TASKY_APP_URL`, and publishes `web/` to the `deploy` branch. The
+site also serves the demo at `demo/`, linked from the sign-in screen; set `"demo": false` in the config to leave it out.
 
 </details>
 

@@ -43,6 +43,7 @@ jobs:
           mkdir dist
           cp src/index.html "dist/tasky-${GITHUB_REF_NAME}.html"
           cp examples/sample.tasky.md dist/
+          node scripts/setup-sql.mjs --out=dist/tasky-setup.sql
           cd dist && sha256sum * > SHA256SUMS.txt
       - name: Create the release, or add the files to the one published from the web page
         env:
