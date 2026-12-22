@@ -18,18 +18,20 @@
 </p>
 
 <p align="center">
-  <a href="https://tasky.live">Website</a> ·
+  <a href="https://tasky.live/demo/#demo">Live demo</a> ·
   <a href="https://github.com/FelipeVelasquezQ/tasky-ai/releases/latest">Download</a> ·
   <a href="#-quick-start">Quick start</a> ·
   <a href="#architecture">Architecture</a>
 </p>
 
-![Tasky showing a project as a universe of workflows and tasks](docs/screenshot.jpg)
+![Three Claude Code sessions take tasks in the Tasky universe; one asks for a review and appears under Waiting on you](docs/demo.gif)
 
-> **Try it in one minute.** Download `tasky-v1.0.0.html` from the
-> [latest release](https://github.com/FelipeVelasquezQ/tasky-ai/releases/latest) and open it in your browser, then drop
-> in [`examples/sample.tasky.md`](examples/sample.tasky.md) (the project in the screenshot). No account, no install:
-> your data stays in your browser.
+<sub>Three Claude Code sessions, simulated through the real hooks and agent commands, take tasks and ask for review.</sub>
+
+> **Try it in one minute.** Open the [live demo](https://tasky.live/demo/#demo): no account, no install, and your data
+> stays in your browser. Offline, download `tasky-<version>.html` from the
+> [latest release](https://github.com/FelipeVelasquezQ/tasky-ai/releases/latest), open it and click
+> **Try the demo project**.
 
 ## Why it exists
 
@@ -50,8 +52,8 @@ sentence before anyone can take it, so people stay focused and new teammates can
 
 **Try it without installing anything.** Download `tasky-<version>.html` from the
 [latest release](https://github.com/FelipeVelasquezQ/tasky-ai/releases/latest) and open it in your browser. This is
-Personal mode: your projects stay in this browser, with no account. Click **Drop handoff** to load a `.tasky.md` file,
-or **Template for your agent** to get the format.
+Personal mode: your projects stay in this browser, with no account. Click **Try the demo project** to look around,
+**Drop handoff** to load a `.tasky.md` file, or **Template for your agent** to get the format.
 
 **From source.** Clone the repo and open the app:
 
