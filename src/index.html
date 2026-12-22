@@ -37,7 +37,7 @@
   button { font: inherit; color: inherit; cursor: pointer; }
   button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   [hidden] { display: none !important; }
-  .label { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .5px; color: var(--muted); }
+  .label { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .5px; color: var(--muted); }
 
   /* Three columns; they stack on narrow screens */
   #app { display: grid; grid-template-columns: 300px minmax(0, 1fr) 280px; gap: 14px; padding: 14px; min-height: 100vh; align-items: start; }
@@ -71,7 +71,7 @@
   .bar i { display: block; height: 100%; border-radius: 4px; background: var(--c, #2EC4B6); transition: width .5s ease; }
   .pempty { margin: 0; color: var(--muted); font-size: 14px; }
   /* Right column: the .k labels (Your agents, …) at the same size as the other section titles. */
-  #right .k { margin: 2px 0 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  #right .k { margin: 2px 0 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
   #right .pempty { font-size: 13px; }
   .linkish { border: 0; background: none; color: var(--muted); text-decoration: underline; padding: 6px 0; min-height: 32px; font-size: 13px; }
 
@@ -80,8 +80,13 @@
   #detail { background: var(--card) !important; color: var(--cardInk); border-radius: 16px !important; padding: 14px !important; height: 360px; overflow-y: auto; flex: none; }
   #detail h3 { margin: 0; font-size: 18px; }
   #detail p { margin: 6px 0; font-size: 14px; line-height: 1.4; }
-  #detail .k { font-size: 12px; font-weight: 700; color: #6A6386; margin: 10px 0 4px; }
+  #detail .k { font-size: 13px; font-weight: 700; color: #6A6386; margin: 10px 0 4px; }
   .dhead { display: flex; align-items: center; gap: 10px; }
+  .dguide > summary { cursor: pointer; list-style: none; }
+  .dguide > summary::-webkit-details-marker { display: none; }
+  .dguide > .btn { margin-top: 10px; }
+  /* Folded, the guide takes only its title line, and the space goes back to the projects and tools. */
+  #detail:has(> .dguide:not([open])), .team-ui #left > #detail:has(> .dguide:not([open])) { height: auto; min-height: 0; flex: none; padding-bottom: 12px !important; }
   .qmark { width: 40px; height: 40px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--accent); font-weight: 700; font-size: 20px; color: var(--cardInk); border: 2px solid var(--cardInk); }
   .bigid { min-width: 52px; height: 52px; flex: none; padding: 0 8px; border-radius: 14px; display: grid; place-items: center; background: var(--c); font-weight: 700; font-size: 20px; color: var(--cardInk); }
   .dbtns { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -94,7 +99,7 @@
   .dtask { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; border: 0; border-radius: 10px; padding: 2px 6px; background: transparent; color: var(--cardInk); text-align: left; font-size: 13px; }
   .dtask:hover { background: #F1E7D2; }
   .dtask b { min-width: 30px; }
-  .legend { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; text-align: center; font-size: 11px; font-weight: 700; }
+  .legend { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; text-align: center; font-size: 13px; font-weight: 700; }
   .legend span { display: grid; justify-items: center; gap: 4px; }
   .dname { width: 100%; min-height: 40px; padding: 4px 10px; border-radius: 10px; border: 2px solid #D9D0BC; background: #fff; color: var(--cardInk); font: 700 17px var(--font); }
   .confirm { padding: 8px; border-radius: 10px; border: 2px solid var(--red); margin-top: 8px; }
@@ -128,15 +133,15 @@
   .mhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .mhead b { font-size: 14px; } .mhead .mbig { font-weight: 700; font-size: 26px; line-height: 1; }
   .mats { display: flex; flex-wrap: wrap; gap: 6px; }
-  .mat { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #EFEAFB; color: var(--cardInk); font-weight: 700; font-size: 12px; }
+  .mat { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #EFEAFB; color: var(--cardInk); font-weight: 700; font-size: 13px; }
   .mat i { box-sizing: border-box; width: 12px; height: 12px; border: 2px solid var(--cardInk); border-radius: 2px; }
   .mat-iron i { background: #9AA3B2; } .mat-crystal i { background: #3EE0CF; rotate: 45deg; } .mat-gold i { background: #FFD23F; border-radius: 50%; }
-  .msub { margin: 0; font-size: 12px; color: #5A5578; }
+  .msub { margin: 0; font-size: 13px; color: #5A5578; }
   .mbtn { min-height: 44px; border: 3px solid var(--cardInk); border-radius: 12px; background: var(--accent); color: var(--cardInk); font: 700 14px var(--font); cursor: pointer; }
   .mbtn[aria-disabled="true"] { background: #D9D4EE; cursor: default; }
   .mbar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #D9D4EE; }
   .mbar span { display: block; height: 100%; }
-  .mlegend { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12px; }
+  .mlegend { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13px; }
   .mlegend span { display: inline-flex; align-items: center; gap: 4px; } .mlegend i { width: 9px; height: 9px; border-radius: 3px; border: 1px solid currentColor; }
   .panel-wallet .mat, .panel-budget .mat { background: var(--panel2); color: var(--ink); }
   .panel-wallet .mat i, .panel-budget .mat i { border-color: var(--ink); }
@@ -153,7 +158,7 @@
 
   .acct { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 4px 10px; border: 0; border-radius: 12px; background: var(--panel2); text-align: left; }
   .acct-name { flex: 1; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .acct-role { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 8px; background: var(--line); }
+  .acct-role { font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 8px; background: var(--line); }
   #schemabar { margin: 0 0 10px; padding: 10px 14px; border-radius: 14px; background: var(--panel2); border: 2px solid #FFD23F; font-size: 14px; font-weight: 700; }
   #update { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 10px; padding: 8px 12px; border-radius: 14px; background: var(--panel2); border: 2px solid #5B9DFF; }
   #update span { color: var(--muted); font-size: 13px; }
@@ -180,7 +185,7 @@
   .mbody .mention.me { background: #7ED957; color: var(--cardInk); padding: 0 3px; border-radius: 4px; }
   .mbody.gone { color: var(--muted); font-style: italic; }
   .macts { display: flex; gap: 10px; }
-  .macts .linkish { min-height: 24px; padding: 0; font-size: 12px; }
+  .macts .linkish { min-height: 24px; padding: 0; font-size: 13px; }
   .mcompose { background: var(--bg) !important; color: var(--ink) !important; border-color: var(--line) !important; }
   #bell { padding: 0; }
   .bell { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 2px 10px; border: 2px solid transparent; border-radius: 12px; background: var(--panel2); font-weight: 700; font-size: 13px; text-align: left; }
@@ -194,7 +199,7 @@
   .acard.theirs { opacity: .92; }
   .frow2 { display: grid; gap: 4px; padding: 6px 8px; border-radius: 10px; background: var(--bg); }
   .fname2 { font-weight: 700; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .fsel { min-height: 32px !important; font-size: 12px !important; }
+  .fsel { min-height: 32px !important; font-size: 13px !important; }
   .abtn.on { border-color: #7ED957; color: #7ED957; }
   .tlink { display: grid; gap: 4px; font-size: 13px; font-weight: 700; color: #4A4366; }
   .brief-tpl { font: 12px/1.45 ui-monospace, Consolas, monospace !important; min-height: 180px; }
@@ -204,17 +209,17 @@
   .md h3 { margin: 12px 0 4px; font-size: 15px; color: var(--accent); }
   .md h4 { margin: 8px 0 2px; font-size: 14px; }
   .md p { margin: 2px 0 !important; font-size: 13px; overflow-wrap: anywhere; }
-  .md-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 4px 0; }
+  .md-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0; }
   .md-table th, .md-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .chip.report { margin-left: 2px; }
   #universes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; }
-  #universes .ulabel { font-size: 12px; font-weight: 700; color: var(--muted); }
+  #universes .ulabel { font-size: 13px; font-weight: 700; color: var(--muted); }
   .ubtn2 { display: inline-grid; gap: 0; min-height: 36px; padding: 2px 14px; border: 2px solid var(--line); border-radius: 18px; background: var(--panel2); text-align: left; }
-  .ubtn2 b { font-size: 13px; } .ubtn2 small { font-size: 11px; color: var(--muted); }
+  .ubtn2 b { font-size: 13px; } .ubtn2 small { font-size: 13px; color: var(--muted); }
   .ubtn2[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--cardInk); }
   .ubtn2[aria-pressed="true"] small { color: var(--cardInk); }
   .urename { min-height: 28px; padding: 0 6px; text-decoration: none; }
-  .wuni { margin: -2px 0 4px; font-size: 12px; font-weight: 700; color: var(--accent); }
+  .wuni { margin: -2px 0 4px; font-size: 13px; font-weight: 700; color: var(--accent); }
   .pitem.elsewhere { opacity: .5; }
   #stage { position: relative; }
   #stage.warp { animation: warp .7s ease-out; }
@@ -223,17 +228,17 @@
   @keyframes streak { 0% { opacity: 0; transform: scale(.4); } 40% { opacity: .9; } 100% { opacity: 0; transform: scale(1.6); } }
   .alist { grid-template-columns: minmax(0, 1fr); }
   .alist > * { min-width: 0; }
-  .alive { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .alive { display: block; margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .alive.working { color: #7ED957; }
   .alive.waiting { color: var(--needs); }
   .irow.agentwait { border-left-color: #7ED957; }
   .lvlist { max-height: 70vh; overflow-y: auto; }
   .lvrow { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 4px 8px; align-items: center; padding: 6px 10px; border-radius: 12px; background: var(--bg); font-size: 13px; }
-  .lvrow .lvtask { grid-column: 3; justify-self: start; min-height: 24px; padding: 0; font-size: 12px; }
+  .lvrow .lvtask { grid-column: 3; justify-self: start; min-height: 24px; padding: 0; font-size: 13px; }
   .lvrow.waiting .lvtext { color: var(--needs); }
   .lvrow.paused .lvtext { color: var(--muted); }
   .ldot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--panel); }
-  .aowner { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .aowner { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
 
   .steps { display: grid; gap: 10px; padding-left: 0; list-style: none; }
   .steps li { display: grid; gap: 2px; }
@@ -245,7 +250,7 @@
   .pr-main { display: grid; min-width: 0; }
   .pr-name { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px; }
   .pr-name small { color: var(--muted); font-weight: 500; }
-  .pr-meta { color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pr-meta { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .dot-online { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: none; }
   .dot-online.on { background: #7ED957; box-shadow: 0 0 6px #7ED957; }
   .pr-acts { margin: -2px 0 4px 32px; }
@@ -260,9 +265,9 @@
 
   /* Task files */
   .files { display: grid; gap: 6px; margin-top: 6px; }
-  .fsub { margin: 4px 0 0; font-size: 12px; font-weight: 700; color: #6A6386; }
+  .fsub { margin: 4px 0 0; font-size: 13px; font-weight: 700; color: #6A6386; }
   .freq { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
-  .fchip { padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; background: #F1E7D2; overflow-wrap: anywhere; }
+  .fchip { padding: 2px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; background: #F1E7D2; overflow-wrap: anywhere; }
   .fchip.ok { background: #D6F5C8; }
   .fchip.pending { background: #FFE7C2; border: 1px dashed var(--needs); }
   .fchip.extra { background: #E3ECFF; border: 1px dashed #5B9DFF; }
@@ -273,15 +278,15 @@
   .fname { display: flex; gap: 6px; align-items: baseline; min-width: 0; }
   .fname b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fver { font-size: 11px; font-weight: 700; padding: 0 6px; border-radius: 8px; background: var(--cardInk); color: #fff; }
-  .fmeta { color: #6A6386; font-size: 11px; overflow-wrap: anywhere; }
+  .fmeta { color: #6A6386; font-size: 13px; overflow-wrap: anywhere; }
   .facts { display: flex; flex-wrap: wrap; gap: 4px; }
   .fnote-in { width: 100%; }
   body.team #detail { height: 440px; }
-  .dbtn.small { min-height: 30px; padding: 0 8px; font-size: 12px; }
-  .fdrop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px; border: 2px dashed #D9D0BC; border-radius: 10px; font-size: 12px; color: #4A4366; }
+  .dbtn.small { min-height: 30px; padding: 0 8px; font-size: 13px; }
+  .fdrop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px; border: 2px dashed #D9D0BC; border-radius: 10px; font-size: 13px; color: #4A4366; }
   .fdrop.over { border-color: var(--cardInk); background: #F1E7D2; }
-  .fnote { margin: 0; font-size: 12px; color: #6A6386; }
-  .fnote-in, .fkind { min-height: 32px; padding: 0 8px; border-radius: 8px; border: 2px solid #D9D0BC; background: #fff; color: var(--cardInk); font: 500 12px var(--font); }
+  .fnote { margin: 0; font-size: 13px; color: #6A6386; }
+  .fnote-in, .fkind { min-height: 32px; padding: 0 8px; border-radius: 8px; border: 2px solid #D9D0BC; background: #fff; color: var(--cardInk); font: 500 13px var(--font); }
   .fmore { color: #4A4366; justify-self: start; }
 
   /* Bar: search and filters */
@@ -296,7 +301,7 @@
   .sitem.active, .sitem:hover { background: #F1E7D2; }
   .stext { display: grid; min-width: 0; }
   .stext b, .stext small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .stext small { color: #6A6386; font-size: 12px; }
+  .stext small { color: #6A6386; font-size: 13px; }
   .skind { width: 20px; height: 20px; flex: none; border-radius: 6px; display: grid; place-items: center; background: var(--cardInk); color: #fff; font-size: 11px; font-weight: 700; }
   .snone { padding: 8px 10px; color: #6A6386; }
   .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -314,7 +319,7 @@
   #timeline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; padding: 8px 12px; border-radius: 14px; background: var(--panel2); }
   #timeline.past { border: 2px solid var(--accent); }
   #timeline .tlname { font-weight: 700; font-size: 13px; }
-  #timeline .tedge { font-size: 12px; color: var(--muted); }
+  #timeline .tedge { font-size: 13px; color: var(--muted); }
   #timeline input[type="range"] { flex: 1 1 220px; accent-color: var(--accent); }
   #timeline .tlabel { min-width: 150px; font-weight: 700; font-size: 13px; color: var(--accent); }
   #detail button:disabled, #detail textarea:disabled { opacity: .55; cursor: not-allowed; }
@@ -325,19 +330,30 @@
   .lhead .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); align-self: center; }
   .lhead small { color: var(--muted); }
   .llist { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
-  .lrow { display: grid; grid-template-columns: auto 48px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 4px 10px; border: 2px solid transparent; border-radius: 12px; background: var(--panel2); text-align: left; }
+  .litem { display: flex; align-items: stretch; gap: 6px; }
+  .lrow { flex: 1; min-width: 0; display: grid; grid-template-columns: auto 48px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 48px; padding: 4px 10px; border: 2px solid transparent; border-radius: 12px; background: var(--panel2); text-align: left; }
   .lrow:hover { border-color: var(--line); }
   .lrow.sel { border-color: var(--accent); }
-  .lrow.dim { opacity: .3; }
   .ltext { display: grid; min-width: 0; }
-  .ltext small { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .lstatus { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .ltext small { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ltitle { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+  /* The status in words, next to the title: the icon shape and the colour say it too, but text is what scans. */
+  .lpill { padding: 1px 8px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--line); color: var(--ink); white-space: nowrap; }
+  .lpill.s-doing { background: #2EC4B6; color: var(--cardInk); }
+  .lpill.s-needs-you { background: var(--needs); color: var(--cardInk); }
+  .lpill.s-review { background: #B28DFF; color: var(--cardInk); }
+  .lpill.s-blocked { background: var(--red); color: var(--cardInk); }
+  .lpill.s-done { background: #7ED957; color: var(--cardInk); }
+  /* Quiet until pointed at: a column of yellow buttons would outshout the tasks themselves. */
+  .lgo { flex: none; min-width: 44px; min-height: 48px; padding: 0 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); font-weight: 700; }
+  .lgo:hover, .lgo:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--cardInk); }
+  .lempty { display: grid; justify-items: start; gap: 8px; padding: 16px; border-radius: 12px; background: var(--panel2); }
 
   /* List view */
   .native-view { min-height: 420px; }
   .nhint { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
-  .ntag { font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
-  .nagent { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .ntag { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .nagent { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; white-space: nowrap; }
   .nagent .aicon { width: 20px; height: 20px; border-radius: 6px; }
   .toast.since .slist { margin: 0; padding-left: 18px; display: grid; gap: 2px; font-weight: 700; }
 
@@ -350,7 +366,7 @@
   .hrow:hover { background: var(--panel2); }
   .hrow.undone .htext { text-decoration: line-through; color: var(--muted); }
   .htime { color: var(--muted); font-variant-numeric: tabular-nums; }
-  .hwho { padding: 1px 7px; border-radius: 8px; font-size: 11px; font-weight: 700; background: var(--line); }
+  .hwho { padding: 1px 7px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--line); }
   .hwho.you { background: var(--accent); color: var(--cardInk); }
   .hwho.handoff { background: #5B9DFF; color: var(--cardInk); }
   .hwho.agent { background: #7ED957; color: var(--cardInk); }
@@ -369,7 +385,7 @@
   .reviewbox .k { margin: 0 !important; color: #4B2A99 !important; }
   .reviewbox.back .k { color: #8A1022 !important; }
   .rtext { margin: 0 !important; overflow-wrap: anywhere; white-space: pre-wrap; }
-  .rwarn { margin: 0 !important; padding: 6px 8px; border-radius: 8px; background: #FFE7C2; font-size: 12px; }
+  .rwarn { margin: 0 !important; padding: 6px 8px; border-radius: 8px; background: #FFE7C2; font-size: 13px; }
   .te-field { display: grid; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
   .te-field.np-arch { display: flex; align-items: center; gap: 8px; margin: 10px 0; color: inherit; font-weight: 600; }
   .te-field.np-arch input { width: 18px; height: 18px; flex: none; }
@@ -379,16 +395,16 @@
   #inbox { padding: 0; }
   .ibox-head { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 4px 10px; border: 2px solid transparent; border-radius: 12px; background: var(--panel2); font-weight: 700; font-size: 14px; text-align: left; }
   .ibox-head.has { border-color: var(--needs); }
-  .ibox-head .chev { margin-left: auto; color: var(--muted); font-size: 12px; }
+  .ibox-head .chev { margin-left: auto; color: var(--muted); font-size: 13px; }
   .ibox-count { min-width: 26px; height: 22px; padding: 0 7px; border-radius: 11px; display: inline-grid; place-items: center; background: var(--line); color: var(--ink); font-size: 13px; }
   .ibox-head.has .ibox-count { background: var(--needs); color: #fff; }
   .ibox-list { display: grid; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; max-height: 260px; overflow-y: auto; }
   .irow { display: grid; gap: 2px; width: 100%; padding: 8px 10px; border: 0; border-left: 4px solid var(--needs); border-radius: 10px; background: var(--bg); text-align: left; }
   .irow:hover { background: var(--panel2); }
   .irow .ineed { font-weight: 700; font-size: 14px; }
-  .irow .imeta { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .irow .imeta { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .irow .itags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
-  .itag { padding: 1px 7px; border-radius: 8px; font-size: 11px; font-weight: 700; background: var(--panel2); color: var(--ink); }
+  .itag { padding: 1px 7px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--panel2); color: var(--ink); }
   .itag.why { background: var(--needs); color: #fff; }
   .iempty { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
 
@@ -442,7 +458,7 @@
   .witem .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
   .witem .wname { font-weight: 700; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .witem .wnum { font-weight: 700; font-size: 13px; }
-  .witem .wmis { grid-column: 1 / -1; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .witem .wmis { grid-column: 1 / -1; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .witem .bar { grid-column: 1 / -1; }
   .witem.bump .bar i { animation: bump .9s ease; }
   .witem.bump .wnum { animation: pop .9s ease; }
@@ -456,7 +472,7 @@
   .acard.working { border-color: #7ED957; }
   .known { display: grid; gap: 6px; margin-bottom: 8px; }
   .known .linkish { justify-self: start; }
-  .knote { margin: 0; font-size: 12px; color: var(--muted); }
+  .knote { margin: 0; font-size: 13px; color: var(--muted); }
   .krow { display: flex; align-items: center; gap: 6px; }
   .toast.brief { padding: 10px 14px; font-weight: 700; cursor: pointer; }
   .toast.brief.back { box-shadow: 6px 6px 0 #7ED957, 0 10px 30px rgba(0, 0, 0, .4); }
@@ -465,14 +481,14 @@
   .aname { flex: 1; display: flex; align-items: center; gap: 8px; min-height: 40px; border: 0; background: none; padding: 0; font-weight: 700; text-align: left; overflow: hidden; }
   .aname span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .aicon { width: 28px; height: 28px; flex: none; border-radius: 8px; background: var(--ink); display: grid; place-items: center; }
-  .aswitch { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 2px solid var(--line); border-radius: 16px; background: transparent; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .aswitch { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 2px solid var(--line); border-radius: 16px; background: transparent; font-size: 13px; font-weight: 700; color: var(--muted); }
   .aswitch.working { background: #7ED957; border-color: #7ED957; color: var(--cardInk); }
   .aswitch.waiting { border-color: var(--accent); color: var(--accent); }
   .aswitch .aspin { width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; flex: none; }
   .aswitch.working .aspin { border-color: transparent; border-top-color: var(--cardInk); border-left-color: var(--cardInk); animation: spin 1s linear infinite; }
   .aswitch.waiting .aspin { border-style: dotted; }
   .aswitch:disabled { cursor: default; opacity: .9; }
-  .ajob { display: block; width: 100%; margin-top: 4px; min-height: 32px; border: 0; border-radius: 8px; background: var(--bg); padding: 4px 8px; font-size: 12px; font-weight: 700; text-align: left; }
+  .ajob { display: block; width: 100%; margin-top: 4px; min-height: 32px; border: 0; border-radius: 8px; background: var(--bg); padding: 4px 8px; font-size: 13px; font-weight: 700; text-align: left; }
   .ajob.idle { color: var(--muted); }
   .dbtn.swatch { width: 34px; min-height: 34px; padding: 0; background: var(--c); }
   .acard.editing { border-color: var(--accent); }
@@ -491,15 +507,15 @@
   .pn-actions button[aria-pressed="true"] { background: var(--accent); color: var(--cardInk); border-color: var(--accent); }
   .dbtn.swatch[aria-pressed="true"] { outline: 3px solid var(--cardInk); outline-offset: 1px; }
 
-  .bridge { padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); }
+  .bridge { padding: 3px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); }
   .bridge.on { color: #2EC4B6; border-color: #2EC4B6; }
-  .abtn.small { min-height: 28px; padding: 0 8px; font-size: 11px; }
+  .abtn.small { min-height: 28px; padding: 0 8px; font-size: 13px; }
   #agents > .aconfirm { margin-bottom: 10px; }
   .dprice { font-weight: 700; font-size: 18px; margin: 6px 0; }
   .dstatus { font-size: 13px; padding: 6px 10px; border-radius: 10px; background: #EFEAFB; color: #17142B; margin: 6px 0; }
   .dlock { padding: 8px 10px; border-radius: 10px; background: #17142B; color: #F4F1FF; font-size: 13px; }
   .ddone { padding: 8px 10px; border-radius: 10px; background: #FFF1B8; color: #17142B; border: 2px solid #17142B; display: grid; gap: 2px; margin: 6px 0; font-size: 14px; }
-  .ddone b { font-size: 12px; }
+  .ddone b { font-size: 13px; }
   /* Visual help */
   .hsec { margin: 0 0 14px; }
   .hsec h3 { margin: 0 0 8px; }
@@ -524,14 +540,14 @@
   .arena .astar { font-size: 72px; color: #FFD23F; line-height: 1; text-shadow: 0 0 18px #FFD23F; }
   .arena .ahint { font-size: 14px; opacity: .85; }
   @media (prefers-reduced-motion: reduce) { .giftbtn { animation: none; } .wresult { transition: none; } }
-  .lvbadge { margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: rgba(255, 210, 63, .2); color: #FFD23F; font-size: 10px; font-weight: 700; white-space: nowrap; }
+  .lvbadge { margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: rgba(255, 210, 63, .2); color: #FFD23F; font-size: 13px; font-weight: 700; white-space: nowrap; }
   .ntoast.levelup { border-color: #E2B100; background: #FFF1B8; }
   .ovtable td.earn { font-weight: 700; }
   .vchip.on { background: #5FD3A0 !important; color: #17142B !important; }
   /* Floating notices, chat and announcements */
   #ntoasts { position: fixed; z-index: 40; display: grid; gap: 8px; width: min(340px, calc(100vw - 24px)); top: 64px; right: 12px; pointer-events: none; }
   .ntoast { pointer-events: auto; text-align: left; display: grid; gap: 2px; padding: 10px 12px; border-radius: 14px; background: #FFFDF5; color: #17142B; border: 2px solid #17142B; box-shadow: 0 8px 24px rgba(0,0,0,.35); cursor: pointer; font: inherit; animation: nin .35s ease both; transition: opacity .6s ease, transform .6s ease; }
-  .ntoast b { font-size: 14px; } .ntoast small { font-size: 11px; opacity: .7; }
+  .ntoast b { font-size: 14px; } .ntoast small { font-size: 13px; opacity: .7; }
   .ntoast.out { opacity: 0; transform: translateY(-6px); }
   @keyframes nin { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .ntoast { animation: none; transition: none; } }
@@ -554,7 +570,7 @@
   .cmsg { padding: 8px 10px; border-radius: 12px; background: rgba(127, 120, 160, .14); max-width: 85%; justify-self: start; overflow-wrap: anywhere; }
   .cmsg.mine { justify-self: end; background: rgba(255, 210, 63, .2); }
   .cmsg .mbody { margin: 2px 0 0; }
-  .cmeta { opacity: .7; font-size: 11px; }
+  .cmeta { opacity: .7; font-size: 13px; }
   .chatform { display: flex; gap: 8px; align-items: stretch; }
   .chatform .dbtn { min-height: 44px; padding: 0 14px; }
   .chatform textarea { flex: 1; min-width: 0; }
@@ -567,7 +583,7 @@
   @media (max-width: 640px) { .chatwrap { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .chatside { display: flex; flex-wrap: wrap; align-items: center; } }
   /* A task's path in 4 steps */
   .pbar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 8px 0 10px; }
-  .pbar .ps { font-size: 12px; font-weight: 700; text-align: center; color: #6E6890; padding-bottom: 6px; position: relative; }
+  .pbar .ps { font-size: 13px; font-weight: 700; text-align: center; color: #6E6890; padding-bottom: 6px; position: relative; }
   .pbar .ps::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; border-radius: 4px; background: #E4DEF5; }
   .pbar .ps i { position: absolute; left: 0; bottom: 0; height: 6px; border-radius: 4px; width: 0; z-index: 1; transition: width .45s ease; }
   .pbar .ps.done i, .pbar .ps.now i { width: 100%; }
@@ -577,7 +593,7 @@
   .pstep > .phead { display: flex; align-items: center; gap: 8px; padding: 9px 12px; font-weight: 700; font-size: 14px; width: 100%; background: none; border: none; color: inherit; text-align: left; cursor: pointer; font-family: inherit; }
   .pstep > .phead:disabled { cursor: default; opacity: 1; }
   .pstep > .phead .pn { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: rgba(23, 20, 43, .1); flex: none; }
-  .pstep > .phead .pdone { margin-left: auto; font-size: 12px; font-weight: 700; opacity: .75; }
+  .pstep > .phead .pdone { margin-left: auto; font-size: 13px; font-weight: 700; opacity: .75; }
   .pstep > .pbody { padding: 0 12px 12px; display: grid; gap: 8px; }
   .pstep:not(.open) > .pbody { display: none; }
   .pstep:not(.open) { opacity: .78; }
@@ -596,7 +612,7 @@
   .bigbtn.soft { background: #FFFDF5; color: #17142B; }
   .bigbtn.danger { background: #FFFDF5; color: #C2283F; border-color: #C2283F; }
   .bigbtn:focus-visible { outline: 3px solid #5B9DFF; outline-offset: 2px; }
-  .smallbtn { justify-self: start; background: none; border: none; padding: 2px 0; font-size: 12px; color: #6E6890; text-decoration: underline; cursor: pointer; }
+  .smallbtn { justify-self: start; background: none; border: none; padding: 2px 0; font-size: 13px; color: #6E6890; text-decoration: underline; cursor: pointer; }
   .pconfirm { display: grid; gap: 8px; padding: 10px; border-radius: 12px; background: #FFFDF5; border: 2px solid #17142B; }
   .pconfirm .pq { font-weight: 700; font-size: 15px; }
   .ptaken { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #7A4B12; color: #FFF4E0; font-weight: 700; }
@@ -611,7 +627,7 @@
   .chk-what { flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 6px 0; font: inherit; color: inherit; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .chk-what:hover { text-decoration: underline; }
   .pmiss { margin: 0; font-size: 13px; color: #5A5670; }
-  .ptaken .who { padding: 2px 8px; border-radius: 999px; background: var(--pc, #3EE0CF); color: #17142B; font-size: 12px; }
+  .ptaken .who { padding: 2px 8px; border-radius: 999px; background: var(--pc, #3EE0CF); color: #17142B; font-size: 13px; }
   .pready { display: grid; gap: 6px; padding: 10px; border-radius: 12px; background: #FFFDF5; border: 2px dashed #9C86F0; }
   .pready.on { border-style: solid; border-color: #3FC7A1; display: flex; align-items: center; justify-content: space-between; }
   .pcheck { display: flex; gap: 6px; align-items: center; font-size: 13px; }
@@ -628,10 +644,10 @@
   @media (prefers-reduced-motion: reduce) { .pbar .ps i { transition: none; } .pstep.open.enter, .unlock, .celebrate::before { animation: none; } }
   /* Task detail, collapsible */
   .ddetail { display: grid; gap: 6px; margin: 6px 0; min-width: 0; }
-  .dprog { margin: 0 !important; font-size: 12px; font-weight: 700; color: #17142B; background: #DDF7F3; border-radius: 8px; padding: 4px 8px; justify-self: start; }
-  .dneeds { margin: 6px 0 !important; padding: 4px 8px; border-radius: 8px; background: #FFE7C2; color: #17142B; font-size: 12px; font-weight: 700; justify-self: start; display: inline-block; }
+  .dprog { margin: 0 !important; font-size: 13px; font-weight: 700; color: #17142B; background: #DDF7F3; border-radius: 8px; padding: 4px 8px; justify-self: start; }
+  .dneeds { margin: 6px 0 !important; padding: 4px 8px; border-radius: 8px; background: #FFE7C2; color: #17142B; font-size: 13px; font-weight: 700; justify-self: start; display: inline-block; }
   .dsec { border: 1.5px solid rgba(127, 120, 160, .45); border-radius: 10px; padding: 0 10px; background: rgba(127, 120, 160, .06); color: inherit; min-width: 0; }
-  .dsec > summary { cursor: pointer; font-size: 12px; font-weight: 700; padding: 7px 0; list-style-position: inside; }
+  .dsec > summary { cursor: pointer; font-size: 13px; font-weight: 700; padding: 7px 0; list-style-position: inside; }
   .dsec[open] > summary { border-bottom: 1px solid rgba(127, 120, 160, .35); margin-bottom: 6px; }
   .dsec p.dtext { white-space: pre-wrap; font-size: 13px; margin: 0 0 8px; overflow-wrap: anywhere; }
   .dsec ul, .dsec ol { margin: 0 0 8px; padding-left: 18px; font-size: 13px; display: grid; gap: 4px; }
@@ -640,9 +656,9 @@
   .dchecks li { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
   .dchecks label { display: flex; gap: 6px; align-items: flex-start; cursor: pointer; min-width: 0; }
   .dchecks input { margin-top: 2px; flex: none; width: 16px; height: 16px; accent-color: #2EC4B6; }
-  .dchecks .ochk { flex: none; font-size: 11px; font-weight: 700; color: #7A5CD6; }
+  .dchecks .ochk { flex: none; font-size: 13px; font-weight: 700; color: #7A5CD6; }
   .dchecks .ochk input { accent-color: #B28DFF; }
-  .dsec .dhint { font-size: 11px; opacity: .75; margin: 0 0 6px; }
+  .dsec .dhint { font-size: 13px; opacity: .75; margin: 0 0 6px; }
   .dsec a { color: inherit; text-decoration: underline; }
   .panel-task-full .ddetail.full { gap: 10px; }
   .panel-task-full .dsec > summary { font-size: 14px; }
@@ -656,9 +672,9 @@
   .mlink b { font-size: 16px; flex: none; }
   .mlink span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
   .mlink small { opacity: .7; flex: none; }
-  .mcap { font-size: 11px; opacity: .75; margin: 0 0 2px; }
+  .mcap { font-size: 13px; opacity: .75; margin: 0 0 2px; }
   .panel-media img, .panel-media video { max-width: 100%; max-height: calc(100vh - 160px); display: block; margin: 0 auto; border-radius: 10px; }
-  .fspace { font-size: 12px; margin: 6px 0 0; opacity: .85; }
+  .fspace { font-size: 13px; margin: 6px 0 0; opacity: .85; }
   .fspace.warn { opacity: 1; padding: 6px 8px; border-radius: 8px; background: #FFE7C2; color: #17142B; font-weight: 700; }
   .flinkrow { display: flex; gap: 6px; margin-top: 6px; min-width: 0; }
   .flinkrow input { flex: 1; min-width: 0; }
@@ -667,7 +683,7 @@
   .ovscroll { overflow-x: auto; max-width: 100%; }
   .ovtable { width: 100%; border-collapse: collapse; font-size: 13px; }
   .ovtable th, .ovtable td { padding: 6px 8px; text-align: left; border-bottom: 1px solid rgba(127, 120, 160, .35); white-space: nowrap; }
-  .ovtable thead th button { font-weight: 700; font-size: 12px; }
+  .ovtable thead th button { font-weight: 700; font-size: 13px; }
   .mpanel { display: grid; gap: 10px; }
   .mpsec { border: 1.5px solid rgba(127, 120, 160, .45); border-radius: 12px; padding: 8px 12px; }
   .mpsec h3 { margin: 0 0 6px; }
@@ -680,8 +696,8 @@
   .te-details > summary { cursor: pointer; font-weight: 700; font-size: 13px; padding: 8px 0; }
   .te-details .te-field small { color: var(--muted); font-weight: 400; }
   .adiag { margin: -2px 0 10px; display: grid; gap: 4px; min-width: 0; }
-  .adiag small { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
-  .adiag .awarn { margin: 0; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--yellow, #FFD23F); font-size: 12px; overflow-wrap: anywhere; }
+  .adiag small { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+  .adiag .awarn { margin: 0; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--yellow, #FFD23F); font-size: 13px; overflow-wrap: anywhere; }
   .aicon.big { width: 44px; height: 44px; border-radius: 12px; }
 
   /* Floating notice, bottom right */
@@ -695,7 +711,7 @@
   .ttasks { display: flex; flex-wrap: wrap; gap: 6px; max-height: 200px; overflow: auto; }
   .ttask { min-height: 36px; padding: 0 12px; border-radius: 18px; border: 2px solid var(--cardInk); background: var(--c); color: var(--cardInk); font-weight: 700; font-size: 13px; }
   .tlater { color: #6A6386; justify-self: start; }
-  .tfolder { margin: 0; font-size: 12px; color: #4A4366; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tfolder { margin: 0; font-size: 13px; color: #4A4366; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .tnote { margin: 0; font-size: 13px; color: #4A4366; }
 
   /* Side panel (dialogs) */
@@ -749,7 +765,7 @@
   .team-ui #inbox { background: var(--panel); border-radius: 16px; padding: 10px 12px; display: grid; gap: 8px; }
   .whead { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
   .whead .wcount { padding: 0 8px; border-radius: 999px; background: #FF9F1C; color: var(--cardInk); font-size: 12px; }
-  .whead .wpos { margin-left: auto; font-weight: 500; font-size: 12px; color: #C9C4E8; }
+  .whead .wpos { margin-left: auto; font-weight: 500; font-size: 13px; color: #C9C4E8; }
   /* The arrows sit inside the box, against its edges; the content uses all the remaining width */
   .wcar { position: relative; display: block; }
   .wcar .ar { position: absolute; top: 50%; transform: translateY(-50%); width: 24px; height: 44px; border: 0; padding: 0; background: transparent; opacity: .35; transition: opacity .15s; z-index: 1; color: inherit; }
@@ -786,7 +802,7 @@
     .team-ui #prompts-slot .hbtn::after { content: "▾"; }
     .team-ui #row2 #universes .ulabel { display: none; }
   }
-  .team-ui #row2 #universes .ulabel { padding: 0 8px; font-size: 12px; color: #B9B4DA; }
+  .team-ui #row2 #universes .ulabel { padding: 0 8px; font-size: 13px; color: #B9B4DA; }
   .team-ui #row2 .ubtn2 { min-height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; }
   .team-ui #row2 .ubtn2 small { display: none; }
   .team-ui #row2 .ubtn2[aria-pressed="true"] { background: var(--accent); color: var(--cardInk); }
@@ -796,22 +812,23 @@
   .picon { width: 18px; height: 18px; }
   .wchip { background: #FFD23F !important; color: #17142B !important; font-weight: 700; }
   .pmenu { position: absolute; right: 0; top: 46px; z-index: 35; width: min(460px, 70vw); max-height: min(70vh, 640px); overflow-y: auto; padding: 12px; border-radius: 16px; background: var(--bg); border: 2px solid var(--line); box-shadow: 0 14px 40px rgba(0, 0, 0, .6); display: grid; gap: 10px; scrollbar-width: thin; scrollbar-color: #4A4580 transparent; }
-  .pintro { margin: 0; font-size: 12px; color: #C9C4E8; line-height: 1.35; } .pintro b { color: var(--accent); }
+  .pintro { margin: 0; font-size: 13px; color: #C9C4E8; line-height: 1.35; } .pintro b { color: var(--accent); }
   .pitem { padding: 10px; border-radius: 12px; background: var(--panel); display: grid; gap: 6px; }
   .pitem.first { box-shadow: inset 0 0 0 2px var(--accent); }
   .phead { display: flex; align-items: center; gap: 8px; } .pname { flex: 1 1 auto; font-weight: 700; font-size: 14px; }
-  .pcopy { min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--accent); color: var(--cardInk); font-weight: 700; font-size: 12px; }
+  .pcopy { min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--accent); color: var(--cardInk); font-weight: 700; font-size: 13px; }
   .pcopy.done { background: #7ED957; }
-  .pwhen { font-size: 12px; line-height: 1.35; color: var(--accent); }
+  .pwhen { font-size: 13px; line-height: 1.35; color: var(--accent); }
   .pitem.prow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: start; }
   .prow-main { display: grid; gap: 2px; min-width: 0; }
   .prow-main .pname { white-space: normal; }
   .prow-btns { display: flex; gap: 6px; }
   .pitem.prow .ptext { grid-column: 1 / -1; max-height: 220px; }
-  .ptext { margin: 0; padding: 8px; border-radius: 10px; background: var(--bg); font: 500 12px/1.4 ui-monospace, Consolas, monospace; white-space: pre-wrap; color: var(--ink); max-height: 160px; overflow-y: auto; }
+  .ptext { margin: 0; padding: 8px; border-radius: 10px; background: var(--bg); font: 500 13px/1.4 ui-monospace, Consolas, monospace; white-space: pre-wrap; color: var(--ink); max-height: 160px; overflow-y: auto; }
   .ticons { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: var(--panel); }
   .tic { width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center; transition: box-shadow .15s; }
   .tic:hover, .tic:focus-visible { box-shadow: inset 0 0 0 2px #7A75B0; }
+  #tictip { position: fixed; z-index: 80; transform: translateX(-50%); padding: 4px 10px; border-radius: 8px; background: var(--ink); color: var(--cardInk); font: 700 13px var(--font); white-space: nowrap; pointer-events: none; }
   .tic svg { width: 20px; height: 20px; }
   .tic.primary { background: var(--accent); color: var(--cardInk); }
   .tic[aria-disabled="true"] { opacity: .35; }
@@ -836,12 +853,12 @@
   .vtext { margin: 0; font-size: 13px; line-height: 1.4; color: #3A3566; }
   .team-ui #left > #online { background: var(--panel); border-radius: 16px; padding: 10px 12px; }
   .onl { display: flex; flex-wrap: wrap; gap: 4px; }
-  .onchip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 0; border-radius: 999px; background: var(--panel2); font-size: 12px; font-weight: 700; }
+  .onchip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 0; border-radius: 999px; background: var(--panel2); font-size: 13px; font-weight: 700; }
   .onchip:hover, .onchip:focus-visible { box-shadow: inset 0 0 0 2px #5B578A; }
   .si-viewer { display: grid; gap: 8px; margin-top: 10px; padding-top: 12px; border-top: 2px solid var(--line); }
   .si-viewer input { min-height: 44px; padding: 0 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); font: 500 15px var(--font); }
   .si-vform:not([hidden]) { display: grid; gap: 8px; }
-  .si-small { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .si-small { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.4; }
   .vlink { padding: 10px; border-radius: 12px; background: var(--panel2); margin-bottom: 10px; }
   .vl-switch { display: flex !important; align-items: center; gap: 8px; } .vl-switch input { width: 22px; height: 22px; }
   .viewers-row { cursor: default; }
@@ -853,19 +870,19 @@
   .atrow { display: grid; gap: 4px; margin: 6px 0; } .athead { display: flex; justify-content: space-between; font-size: 13px; }
   .hchead { display: flex; align-items: center; justify-content: space-between; } .hchead .label { margin: 0; } .hchead .linkish { min-height: 28px; padding: 0; }
   .hloglist { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
-  .hlog { display: grid; grid-template-columns: 64px 1fr; gap: 6px; padding: 6px 8px; border-radius: 10px; background: var(--panel2); font-size: 12px; line-height: 1.35; }
+  .hlog { display: grid; grid-template-columns: 64px 1fr; gap: 6px; padding: 6px 8px; border-radius: 10px; background: var(--panel2); font-size: 13px; line-height: 1.35; }
   .hlog .htime { color: var(--muted); }
   .hloglist.full { max-height: 60vh; overflow-y: auto; }
   .team-ui #left > #readme { background: none; padding: 0; }
   .readme { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 14px; border: 3px solid var(--cardInk); border-radius: 16px; background: var(--accent); color: var(--cardInk); text-align: left; font: 700 17px var(--font); box-shadow: 0 0 0 3px rgba(255, 210, 63, .33); }
-  .readme small { display: block; font-weight: 500; font-size: 12px; } .readme .ricon { width: 28px; height: 28px; flex: none; }
+  .readme small { display: block; font-weight: 500; font-size: 13px; } .readme .ricon { width: 28px; height: 28px; flex: none; }
   .panel-guide { width: min(860px, 100vw) !important; }
   .gwrap { display: grid; gap: 16px; } .gwrap h3 { margin: 0 0 8px; font-size: 16px; }
   .gflow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .gstep { flex: 1 1 110px; display: grid; justify-items: center; gap: 2px; padding: 10px 8px; border: 3px solid var(--ink); border-radius: 14px; background: var(--panel2); text-align: center; }
   .gstep.chk { background: #4A4320; } .gstep.paid { background: #23432A; }
   .gstep .gn { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; }
-  .gstep small, .gmat small { color: var(--muted); font-size: 12px; } .garrow { font-weight: 700; color: var(--muted); }
+  .gstep small, .gmat small { color: var(--muted); font-size: 13px; } .garrow { font-weight: 700; color: var(--muted); }
   .gans { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 13px; }
   .gans span { padding: 6px 12px; border-radius: 999px; border: 2px solid var(--ink); } .gans .ok { background: #23432A; } .gans .no { background: #4A1F2A; }
   .gcols { display: flex; flex-wrap: wrap; gap: 16px; } .gcols > section { flex: 1 1 320px; display: grid; gap: 8px; align-content: start; }
@@ -893,7 +910,7 @@
   .team-ui #right > section { border-radius: 16px; padding: 12px; }
   .team-ui .witem { grid-template-columns: auto 1fr auto; padding: 6px 8px; }
   .team-ui .witem .wmis { display: none; }
-  .team-ui .witem .wlock { grid-column: 1 / -1; font-size: 11px; font-weight: 700; color: #C9C4E8; }
+  .team-ui .witem .wlock { grid-column: 1 / -1; font-size: 13px; font-weight: 700; color: #C9C4E8; }
   .team-ui .witem.locked { opacity: .65; }
   .brbtn { min-height: 36px; padding: 0 12px; border: 2px solid #7ED957; border-radius: 999px; background: transparent; color: #7ED957; font-weight: 700; font-size: 13px; }
   .brbtn .off { display: none; }
@@ -907,21 +924,34 @@
     .team-ui.right-open #right { display: flex; }
     .team-ui .rtoggle { display: inline-flex; align-items: center; }
   }
-  /* On a phone, team lead and member see the same as the viewer, in one column: their account and money,
-     what is waiting for them, the map, and the task card below it. The right column keeps its button (rtoggle). */
+  /* On a phone, team lead and member get one column in the order they need it: their account, what waits for them,
+     the project bar, then the map with the task card right under it. The tools and the money come after the card, so
+     the map is on the first screen; everything stays in the page and in the tab order. The right column keeps its
+     button (rtoggle). */
   @media (max-width: 760px) {
     body.team-ui { height: auto; min-height: 100vh; overflow-x: hidden; overflow-y: auto; }
     .team-ui #app { display: flex; flex-direction: column; height: auto; padding: 8px; gap: 8px; }
     .team-ui #left { display: contents; }
-    .team-ui #center { order: 5; height: auto; min-width: 0; }
-    .team-ui #left > #detail { order: 6; flex: none; height: auto; max-height: none; overflow: visible; }
-    .team-ui #left > #online, .team-ui #left > #tools-label, .team-ui #left > #tool-list { order: 7; }
+    /* The account row already says who and where; the map needs the room. The heading stays for screen readers. */
+    .team-ui #left > .logo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .team-ui #center { display: contents; }
+    .team-ui #center > * { order: 5; min-width: 0; }
+    .team-ui #center > #stage { order: 6; }
+    .team-ui #left > #detail { order: 7; flex: none; height: auto; max-height: none; overflow: visible; }
+    .team-ui #center > #row2 { order: 8; }
+    .team-ui #left > #money { order: 9; }
+    .team-ui #left > #online, .team-ui #left > #tools-label, .team-ui #left > #tool-list { order: 10; }
     .team-ui #head { flex-wrap: wrap; gap: 6px; }
     .team-ui #head .sbox { order: 9; flex: 1 1 100%; max-width: none; }
     .team-ui #row2 { flex-wrap: wrap; }
     .team-ui #stage { flex: none; height: 58vh; min-height: 320px; }
     .team-ui #right { left: 8px; right: 8px; width: auto; }
     .team-ui .hbtn, .team-ui .tic { min-height: 44px; }
+  }
+  /* On a phone every control is at least 44px, the smallest a finger hits reliably. */
+  @media (max-width: 760px) {
+    button, select, .chip { min-height: 44px; }
+    .tic, .team-ui #row2 .tic, .panel-close { min-width: 44px; width: auto; height: auto; }
   }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -1003,7 +1033,7 @@ updated: 2026-10-08
 <meta charset="utf-8">
 <meta name="tasky-layout" content="2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Universe</title>
+<title>Galaxy</title>
 <style>
   :root { --ink: #F4F1FF; --sel: #FFD23F; --dark: #17142B; }
   * { box-sizing: border-box; }
@@ -1016,7 +1046,7 @@ updated: 2026-10-08
   .ctl button.home { font-size: 13px; }
   .ctl button.whole { background: var(--sel); color: var(--dark); font-size: 13px; }
   .ctl button:focus-visible { outline: 3px solid var(--sel); outline-offset: 2px; }
-  .hint { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 12px; background: rgba(34, 30, 61, .75); font-size: 12px; font-weight: 500; color: #B9B2D9; pointer-events: none; }
+  .hint { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 12px; background: rgba(34, 30, 61, .75); font-size: 13px; font-weight: 500; color: #B9B2D9; pointer-events: none; }
   /* The status legend, collapsible, in the corner of the map */
   .legend { position: absolute; left: 12px; top: 12px; max-width: 220px; border-radius: 14px; background: rgba(34, 30, 61, .88); color: var(--ink); font-size: 13px; }
   .legend summary { cursor: pointer; padding: 8px 12px; font-weight: 700; list-style: none; }
@@ -1027,7 +1057,7 @@ updated: 2026-10-08
   .legend svg { width: 22px; height: 22px; flex: none; }
   .legend summary:focus-visible { outline: 3px solid var(--sel); outline-offset: 2px; border-radius: 14px; }
   /* On a narrow map (phone), the legend drops below the zoom buttons so it doesn't cover them. */
-  @media (max-width: 480px) { .legend { top: 60px; } .hint { right: 12px; font-size: 11px; } }
+  @media (max-width: 480px) { .legend { top: 60px; } .hint { right: 12px; } }
   /* Accessible list of stars and planets: the canvas has no buttons of its own. */
   .a11y { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .a11y button:focus { position: fixed; left: 12px; top: 12px; width: auto; height: auto; clip: auto; }
@@ -1035,12 +1065,12 @@ updated: 2026-10-08
 </head>
 <body>
 <div id="wrap">
-  <canvas id="cv" tabindex="0" aria-label="Universe: one galaxy per workflow, one planet per task, one ship per person. Drag to orbit, scroll to zoom, arrows to turn, plus and minus to zoom, Escape for the whole universe."></canvas>
+  <canvas id="cv" tabindex="0" aria-label="Galaxy view: one galaxy per workflow, one planet per task, one ship per person. Drag to look around, scroll to zoom, arrows to turn, plus and minus to zoom, Escape for the whole universe."></canvas>
   <div class="ctl">
     <button id="out" type="button" aria-label="Zoom out">−</button>
     <button id="in" type="button" aria-label="Zoom in">+</button>
     <button id="home" class="home" type="button" aria-label="Home: fly to your ship" hidden>Home</button>
-    <button id="whole" class="whole" type="button" aria-label="Whole universe">Whole universe</button>
+    <button id="whole" class="whole" type="button" aria-label="See every galaxy">See all</button>
   </div>
   <details class="legend" id="legend" hidden>
     <summary>Legend</summary>
@@ -1052,7 +1082,7 @@ updated: 2026-10-08
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#55526E"/></svg>Locked · "after E3"</li>
     </ul>
   </details>
-  <div class="hint" id="hint" aria-hidden="true">Drag to orbit · scroll to zoom · click a star or a planet</div>
+  <div class="hint" id="hint" aria-hidden="true">Drag to look around · scroll to zoom · click a star or a planet</div>
   <nav class="a11y" id="a11y" aria-label="Galaxies and planets"></nav>
 </div>
 <script>
@@ -1129,7 +1159,7 @@ updated: 2026-10-08
     const a = w.phase + (reduce ? 0 : t * w.speed * r[3]) + (r[1] * TAU) / r[2];
     return disc(w, Math.cos(a) * r[0], 0, Math.sin(a) * r[0]);
   }
-  // "Whole universe" distance: the smallest that keeps every galaxy (ring and label) inside the canvas.
+  // "See all" distance: the smallest that keeps every galaxy (ring and label) inside the canvas.
   let wholeCache = null;
   function wholeDist() {
     const W = cv.clientWidth || 800, H = cv.clientHeight || 560;
@@ -1659,7 +1689,7 @@ updated: 2026-10-08
       document.getElementById('home').hidden = !me;
       document.getElementById('legend').hidden = !m.legend;
       document.getElementById('hint').hidden = !!m.minimal; // the Viewer has its own legend at the bottom
-      document.getElementById('hint').textContent = me ? 'Click a planet: your ship flies there · drag to look around · scroll to zoom' : 'Drag to orbit · scroll to zoom · click a star or a planet';
+      document.getElementById('hint').textContent = me ? 'Click a planet: your ship flies there · drag to look around · scroll to zoom' : 'Drag to look around · scroll to zoom · click a star or a planet';
       if (first) { focus = null; goal.dist = wholeDist(); }
       if (!raf && !document.hidden) raf = requestAnimationFrame(loop);
     }
@@ -1733,6 +1763,10 @@ const Store = (() => {
   // only; the format always accepts it, but the Personal-mode status buttons are still the usual five.
   const ALL_STATUSES = ['todo', 'doing', 'needs-you', 'review', 'blocked', 'done'];
   const statusList = () => (typeof Team !== 'undefined' && Team.on() ? ALL_STATUSES : STATUSES);
+  // The one step a quick action may take. Needs you, Blocked and In review wait for a person (an answer, a fix or the
+  // team lead's approval), so a shortcut must never move them on; those go through the task card.
+  const NEXT_STEP = { todo: 'doing', doing: 'done' };
+  const nextStep = (t) => (t && NEXT_STEP[t.status]) || null;
   // The two views. A view saved by an older version (Orbit, Garden, Now, an uploaded one) opens the galaxy.
   const VIEWS = ['universe', 'list'];
   const viewOf = (id) => (VIEWS.includes(id) ? id : 'universe');
@@ -2064,7 +2098,7 @@ const Store = (() => {
     return rows;
   }
 
-  return { KEY, OLD_KEY, VIEWS, viewOf, PALETTE, WF_COLORS, STATUSES, AGENT_ICONS, AGENT_STATUSES, agentPath, load, save, onSaveError, syncAcrossTabs, get, subscribe, commit, replace, today, prefix, recordProgress, migrate, problem: () => problem,
+  return { KEY, OLD_KEY, VIEWS, viewOf, nextStep, PALETTE, WF_COLORS, STATUSES, AGENT_ICONS, AGENT_STATUSES, agentPath, load, save, onSaveError, syncAcrossTabs, get, subscribe, commit, replace, today, prefix, recordProgress, migrate, problem: () => problem,
     setPersistence, setWritable, onBlocked, setIdMaker, setAgentFilter, newId, isWritable: () => writable(), normalize, ALL_STATUSES, statusList,
     project, tasksOf, workflowsOf, workflow, task, colorOf, universeOf, universes, REWARDS, rewardOf, lockOf, wfLockOf, counts, history, agent, agentOn, agentAlive, current, nextId, nextColor, bundle, blank, waitingOnYou, visibleAgents,
     DETAIL_SECTIONS, cleanDetails, detailOf, hasDetail, needsDetail, checkProgress, notReady };
@@ -3648,7 +3682,7 @@ const LayoutHost = (() => {
     const n = typeof document !== 'undefined' && document.querySelector('script[type="text/plain"][data-layout="universe"]');
     if (!n) return [];
     const html = unescape(n.textContent.replace(/^\n/, ''));
-    return [{ id: 'universe', name: titleOf(html) || 'Universe', html }];
+    return [{ id: 'universe', name: titleOf(html) || 'Galaxy', html }];
   }
   // The List view is drawn in the page; Shell registers it with registerNative(id, name, render).
   const natives = [];
@@ -4025,7 +4059,7 @@ const Shell = (() => {
     return s;
   }
   // asNew: an archived project with the same name must stay untouched.
-  const loadDemo = () => { const r = Actions.importHandoff(Handoff.SAMPLE, { asNew: true }); focus = null; notify(summarize('sample.tasky.md', r)); render(); };
+  const loadDemo = () => { const r = Actions.importHandoff(Handoff.SAMPLE, { asNew: true }); focus = null; notify(r.ok ? T().demoLoaded(r.tasks, r.workflows) : summarize('', r)); render(); };
   function importTexts(items) {
     // Only the team lead imports handoffs. Everyone else is told what to do instead.
     if (typeof Team !== 'undefined' && Team.on() && Team.role() !== 'owner') { notify(T().team.noHandoff); return []; }
@@ -4515,7 +4549,7 @@ const Shell = (() => {
       if (u && u !== currentUniverse() || (u && Store.get().settings.universe !== u)) { const changed = u !== currentUniverse(); Actions.chooseUniverse(u); if (changed) jump(); }
     }
     focus = item;
-    if (LayoutHost.isNative()) Actions.chooseLayout('universe'); // from List, go to the task in Universe
+    if (LayoutHost.isNative()) Actions.chooseLayout('universe'); // from List, go to the task in the galaxy
     if (!Store.current() || Store.current().id !== projectId) Actions.selectProject(projectId);
     select(item);
     LayoutHost.focus(item.kind === 'task' ? { task: item.id } : { workflow: item.id });
@@ -4975,7 +5009,7 @@ const Shell = (() => {
   const whoName = (w, e) => {
     if (e && Team.on() && e.agentAct && w && w !== 'you') return String(w) + ' · ' + (e.actor === Team.myId() ? 'you' : e.actorName || Team.nameOf(e.actor) || 'someone');
     if (e && Team.on() && e.actor && e.actor === Team.myId() && !e.agentAct && w !== 'handoff') return 'You';
-    return w === 'you' ? 'You' : w === 'handoff' ? 'Handoff' : String(w || 'You');
+    return w === 'you' ? 'You' : w === 'handoff' ? 'Plan' : String(w || 'You');
   };
   function describe(e) {
     const S = T().status, P = T().projectStatus;
@@ -5118,6 +5152,7 @@ const Shell = (() => {
     return { id: F.id, label: T().filters[F.id], match: Store.tasksOf(p.id).filter((t) => F.test(p, t)).map((t) => t.id) };
   }
   function setFilter(id) { filterId = filterId === id ? null : id; renderBar(); LayoutHost.push(); }
+  function clearFilter() { filterId = null; render(); LayoutHost.push(); }
 
   // ---- Search: tasks, workflows and projects by id, title or mission ----
   function searchItems(q) {
@@ -5261,14 +5296,15 @@ const Shell = (() => {
     const range = el('input', { type: 'range', id: 'timeline-range', min: 0, max: ms.length, step: 1, value: isPast() ? ms.indexOf(pastAt) : ms.length, ariaLabel: T().timeline.label, data: { key: 'timeline' } });
     const out = el('span', { className: 'tlabel', id: 'timeline-label' });
     range.addEventListener('input', () => { const i = Number(range.value); setPast(i >= ms.length ? null : ms[i]); });
-    box.append(el('span', { className: 'tlname', textContent: T().timeline.name }), el('span', { className: 'tedge', textContent: whenLabel(ms[0]) }), range, el('span', { className: 'tedge', textContent: 'Today' }), out);
+    box.append(el('span', { className: 'tlname', textContent: T().timeline.name }), el('span', { className: 'tedge', textContent: whenLabel(ms[0]) }), range, el('span', { className: 'tedge', textContent: T().timeline.today }), out);
     renderPast();
   }
   function renderPast() {
     const banner = $('#past'), out = document.getElementById('timeline-label'), range = document.getElementById('timeline-range');
     banner.hidden = !isPast();
     $('#timeline').classList.toggle('past', isPast());
-    if (out) out.textContent = isPast() ? T().timeline.viewing(whenLabel(pastAt)) : T().timeline.today;
+    // At the present the right edge already says Today; the label only speaks up for a past moment.
+    if (out) out.textContent = isPast() ? T().timeline.viewing(whenLabel(pastAt)) : '';
     if (range && !isPast() && document.activeElement !== range) range.value = range.max;
     banner.textContent = '';
     if (!isPast()) return;
@@ -5276,7 +5312,7 @@ const Shell = (() => {
       btn(T().timeline.back, () => { setPast(null); const r = document.getElementById('timeline-range'); if (r) r.value = r.max; }, { className: 'btn primary', data: { key: 'past-back' } }));
   }
 
-  // ---- "Tour": the Universe camera goes galaxy by galaxy and stops at every unfinished task ----
+  // ---- "Tour": the galaxy camera goes galaxy by galaxy and stops at every unfinished task ----
   const tour = { on: false, paused: false, steps: [], i: 0, timer: null, stepMs: 4000 };
   function tourSteps() {
     const p = Store.current(), steps = [];
@@ -5340,25 +5376,53 @@ const Shell = (() => {
     if (!p) return;
     const f = activeFilter();
     box.append(el('p', { className: 'nhint', textContent: T().list.hint + (multiUni() ? ' Universe: ' + currentUniverse() + '.' : '') }));
+    let shown = 0;
     for (const w of Store.workflowsOf(p.id).filter((x) => !multiUni() || (x.universe || 'Main') === currentUniverse())) {
+      // A filter hides what does not match, so the list stays short enough to scan.
+      const tasks = Store.tasksOf(p.id).filter((x) => x.workflow === w.id && (!f || f.match.includes(x.id)));
+      if (f && !tasks.length) continue;
       const c = Store.counts(p.id, w.id), color = Store.colorOf(p.id, w.id);
       const head = el('div', { className: 'lhead' }, el('span', { className: 'dot' }), el('b', { textContent: w.name }), el('span', { className: 'wnum', textContent: c.done + '/' + c.total }), el('small', { textContent: w.mission || '' }));
       head.style.setProperty('--c', color);
       const ul = el('ul', { className: 'llist' });
-      for (const t of Store.tasksOf(p.id).filter((x) => x.workflow === w.id)) {
+      for (const t of tasks) {
+        shown++;
         const a = Store.agentOn(p.id, t.id);
         const sel = focus && focus.kind === 'task' && focus.id === t.id;
-        const b = btn('', () => select({ kind: 'task', id: t.id }), { className: 'lrow' + (sel ? ' sel' : '') + (f && !f.match.includes(t.id) ? ' dim' : ''), data: { key: 'lt|' + t.id },
-          ariaLabel: t.id + ' ' + t.title + ', ' + T().status[t.status] + (a ? ', agent ' + a.name : '') + (t.mission ? '. ' + t.mission : '') });
+        const who = Team.on() && t.assignee ? Team.nameOf(t.assignee) || '' : '';
+        const b = btn('', () => select({ kind: 'task', id: t.id }), { className: 'lrow' + (sel ? ' sel' : ''), data: { key: 'lt|' + t.id },
+          ariaLabel: t.id + ' ' + t.title + ', ' + T().status[t.status] + (who ? ', ' + who : '') + (a ? ', agent ' + a.name : '') + (t.mission ? '. ' + t.mission : '') });
         b.setAttribute('aria-pressed', String(!!sel));
         b.append(ico(t.status, color), el('b', { className: 'lid', textContent: t.id }),
-          el('span', { className: 'ltext' }, el('span', { textContent: t.title }), el('small', { textContent: t.status === 'needs-you' && t.needs ? '@ ' + t.needs : t.mission || '' })),
-          el('span', { className: 'lstatus', textContent: T().status[t.status] + (Team.on() && t.assignee ? ' · ' + (Team.nameOf(t.assignee) || '') : '') }),
-          a ? el('span', { className: 'nagent' }, el('span', { className: 'aicon' }, Agents.iconSvg(a, 14)), a.name) : el('span', { className: 'ntag', textContent: '' }));
-        ul.append(el('li', {}, b));
+          el('span', { className: 'ltext' },
+            el('span', { className: 'ltitle' }, el('span', { textContent: t.title }), el('span', { className: 'lpill s-' + t.status, textContent: T().status[t.status] })),
+            el('small', { textContent: [who, t.status === 'needs-you' && t.needs ? '@ ' + t.needs : t.mission || ''].filter(Boolean).join(' · ') })),
+          a ? el('span', { className: 'nagent' }, el('span', { className: 'aicon' }, Agents.iconSvg(a, 14)), a.name) : el('span'));
+        ul.append(el('li', { className: 'litem' }, b, rowAction(p, t)));
       }
       box.append(el('section', { className: 'lgroup', ariaLabel: w.name }, head, ul));
     }
+    if (f && !shown) box.append(el('div', { className: 'lempty', role: 'status' }, el('p', { textContent: T().list.noMatch(f.label) }), btn(T().list.showAll, clearFilter, { className: 'btn', data: { key: 'list-show-all' } })));
+  }
+  // One quick action per row, only when the rules allow it; otherwise the row has none (the card explains why).
+  // Personal: move the task one step (To do -> In progress -> Done). Team: a member can take an open task; the card
+  // asks to confirm and the server checks the same rules.
+  function rowAction(p, t) {
+    if (isPast()) return null;
+    const L = T().list, me = Team.on() && Team.role() === 'member';
+    if (Team.on()) {
+      if (!me || !Team.can('take') || !TEAM_FILTERS[0].test(p, t)) return null;
+      return btn(L.take, () => { focus = { kind: 'task', id: t.id }; takeAsk = p.id + '|' + t.id; render(); const d = document.querySelector('[data-key="take-yes"]'); if (d) d.focus(); },
+        { className: 'lgo', ariaLabel: L.take + ': ' + t.id + ' ' + t.title, data: { key: 'lgo|' + t.id } });
+    }
+    const next = Store.nextStep(t);
+    if (!next) return null;
+    return btn(L.forward(T().status[next]), () => {
+      Actions.setTaskStatus(p.id, t.id, next);
+      render();
+      const again = document.querySelector('[data-key="lgo|' + t.id + '"]') || document.querySelector('[data-key="lt|' + t.id + '"]');
+      if (again) again.focus();
+    }, { className: 'lgo', ariaLabel: L.forward(T().status[next]) + ': ' + t.id + ' ' + t.title, data: { key: 'lgo|' + t.id } });
   }
 
   // ---- "Since last time": on open, if more than an hour has passed, a short summary of the history ----
@@ -6709,10 +6773,19 @@ const Shell = (() => {
   }
   function detailDefault(box) {
     if (typeof Team !== 'undefined' && Team.on() && Team.role() === 'viewer') { box.append(el('div', { className: 'dhead' }, el('span', { className: 'qmark', textContent: '?', ariaHidden: 'true' }), el('h3', { textContent: T().touchTitle })), el('p', { textContent: T().viewerHow }), legend()); return; }
-    box.append(el('div', { className: 'dhead' }, el('span', { className: 'qmark', textContent: '?', ariaHidden: 'true' }), el('h3', { textContent: T().touchTitle })),
-      el('p', { className: 'k', textContent: 'How it works' }), el('p', { textContent: T().howItWorks }), legend());
+    // Once someone has opened a task or said "Got it", the guide folds to one line; its title opens it again.
+    const guide = el('details', { className: 'dguide', open: !howFolded() });
+    guide.addEventListener('toggle', () => { if (!guide.open) foldHow(); });
+    guide.append(el('summary', { className: 'dhead' }, el('span', { className: 'qmark', textContent: '?', ariaHidden: 'true' }), el('h3', { textContent: T().touchTitle })),
+      el('p', { className: 'k', textContent: 'How it works' }), el('p', { textContent: T().howItWorks }), legend(),
+      btn('Got it', () => { guide.open = false; }, { className: 'btn primary', data: { key: 'how-ok' } }));
+    box.append(guide);
   }
+  const HOW_KEY = 'tasky:howFolded';
+  const howFolded = () => { try { return localStorage.getItem(HOW_KEY) === '1'; } catch { return false; } };
+  const foldHow = () => { try { localStorage.setItem(HOW_KEY, '1'); } catch {} };
   function detailTask(box, p, t) {
+    foldHow();
     if (isPast()) { const ps = statusesAt(p.id, pastAt).get(t.id); t = { ...t, status: ps || t.status }; }
     const w = Store.workflow(p.id, t.workflow);
     const color = Store.colorOf(p.id, t.workflow);
@@ -7383,7 +7456,7 @@ const Shell = (() => {
     const icons = document.getElementById('tool-icons');
     if (icons) icons.textContent = '';
     if (viewerUI() && icons) {
-      for (const id of ['ship', 'help']) icons.append(el('button', { type: 'button', className: 'tic', onclick: TOOL_RUN[id], title: T().tools[id].name + ' · ' + T().tools[id].text, ariaLabel: T().tools[id].name, data: { key: 'tool|' + id } }, svg(TOOL_ICONS[id])));
+      for (const id of ['ship', 'help']) icons.append(el('button', { type: 'button', className: 'tic', onclick: TOOL_RUN[id], ariaLabel: T().tools[id].name, ariaDescription: T().tools[id].text, data: { key: 'tool|' + id } }, svg(TOOL_ICONS[id])));
       return;
     }
     if (teamUI() && icons) {
@@ -7395,8 +7468,8 @@ const Shell = (() => {
       for (const id of ids) {
         const ownerOnly = false;
         const b = el('button', { type: 'button', className: 'tic' + (id === 'drop' && !ownerOnly ? ' primary' : ''), onclick: ownerOnly ? () => notify(T().team.ownerOnly) : id === 'history' && Team.role() === 'owner' && Team.ownerLogLoaded() ? openOwnerHistory : TOOL_RUN[id],
-          title: T().tools[id].name + ' · ' + (ownerOnly ? T().team.ownerOnly : T().tools[id].text), ariaLabel: T().tools[id].name, data: { key: id === 'report' || id === 'live' ? id : 'tool|' + id } }, svg(TOOL_ICONS[id])); // "Report" and "Live" keep their old key
-        if (ownerOnly) b.setAttribute('aria-disabled', 'true');
+          ariaLabel: T().tools[id].name, ariaDescription: ownerOnly ? T().team.ownerOnly : T().tools[id].text, data: { key: id === 'report' || id === 'live' ? id : 'tool|' + id } }, svg(TOOL_ICONS[id])); // "Report" and "Live" keep their old key
+        if (ownerOnly) { b.setAttribute('aria-disabled', 'true'); b.dataset.tip = T().tools[id].name + ' · ' + T().team.ownerOnly; }
         if (id === 'check') { const n = dataProblems(Store.current()).length; if (n) { b.append(el('span', { className: 'cbadge tb', textContent: String(n), data: { key: 'check-count-badge' } })); b.setAttribute('aria-label', 'Check project data: ' + n + ' problems'); } }
         if (id === 'chat') { const n = chatUnreadAll(); if (n) { b.append(el('span', { className: 'cbadge tb', textContent: String(n), data: { key: 'chat-unread' } })); b.setAttribute('aria-label', 'Chat: ' + n + ' unread'); } }
         icons.append(b);
@@ -7563,13 +7636,32 @@ const Shell = (() => {
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel) { e.preventDefault(); closePanel(); } });
   }
 
+  // Icon-only tools show their name on hover and on keyboard focus (a title never shows on focus or touch). One label
+  // in the page, so the scrolling toolbar cannot clip it.
+  function bindToolTips() {
+    const tip = el('div', { id: 'tictip', role: 'tooltip', hidden: true });
+    document.body.append(tip);
+    const show = (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('.tic') : null;
+      if (!b || (e.type === 'focusin' && !b.matches(':focus-visible'))) { tip.hidden = true; return; }
+      const r = b.getBoundingClientRect();
+      tip.textContent = b.dataset.tip || b.getAttribute('aria-label') || '';
+      tip.style.left = Math.min(Math.max(r.left + r.width / 2, 80), innerWidth - 80) + 'px';
+      tip.style.top = r.bottom + 6 + 'px';
+      tip.hidden = !tip.textContent;
+    };
+    document.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') show(e); });
+    document.addEventListener('focusin', show);
+    for (const t of ['pointerout', 'focusout', 'scroll', 'pointerdown']) document.addEventListener(t, () => { tip.hidden = true; }, true);
+  }
+
   function start() {
     bindErrors();
     Team.prepare(); // in Team mode the Store saves to the server (no-op in Personal)
     Store.load();
     renderTools();
     if (!Team.on()) { storageNotice(); Store.onSaveError(storageNotice); Store.syncAcrossTabs(); }
-    bindDrop(); bindPaste(); bindKeys();
+    bindDrop(); bindPaste(); bindKeys(); bindToolTips();
     LayoutHost.registerNative('list', 'List', renderList);
     setInterval(() => { if (Team.on() && Team.isEntered()) LayoutHost.push(); }, Math.min(10000, Math.max(1000, (window.__taskyStaleMs || 120000) / 3)));
     setInterval(() => { if (Team.on() && Team.isEntered()) renderDuelAsk(); }, 1500); // encounters
@@ -7605,7 +7697,9 @@ const Shell = (() => {
       bindFollowStop();
       Team.start();
     }
-    else { if (!Store.get().settings.helpSeen) { Help.open(); Actions.setHelpSeen(); } trackSeen(); setTimeout(trashReminder, 1200); }
+    // Personal: the empty screen already says what to do, so the first visit lands on "Try the demo project";
+    // Help stays one click away.
+    else { if (!Store.current()) { const d = $('[data-key="empty-demo"]'); if (d) d.focus(); } trackSeen(); setTimeout(trashReminder, 1200); }
     if (typeof Bridge !== 'undefined') Bridge.start();
     watchVersion();
   }
@@ -10368,8 +10462,8 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
       lookHint: (t) => 'Sign in to take tasks and get paid. Or just look around' + (t ? ' ' + t : '') + '.',
       viewerExplain: 'Viewers get a ship and see the universe only: galaxies, planets by color and the ships moving. No task text, names, prices or agent activity, and nothing to edit.',
       signInFirst: 'Sign in first.',
-      denied: (what) => ({ import: 'Only the team lead can import handoffs.', editProjects: 'Only the team lead can change projects.', editTasks: 'Only the team lead can create, edit or delete tasks.', approve: 'Only the team lead can mark a task done. Submit it for review instead.', restore: 'Only the team lead can bring projects into the team.', invite: 'Only the team lead can invite people.', deleteFiles: 'Only the team lead can delete file versions.', starting: 'Only the team lead can add starting files.', ownAgent: 'Only the person who runs an agent can change it.', ownTask: 'Only the person who has this task can tick its boxes.', checkOwner: 'Only the team lead ticks the review list.', agents: 'A viewer cannot add agents.' }[what] || 'Your role cannot do that.'),
-      noHandoff: 'Only the team lead brings in handoffs. To add tasks or ideas, use Suggest something.',
+      denied: (what) => ({ import: 'Only the team lead can bring in plans.', editProjects: 'Only the team lead can change projects.', editTasks: 'Only the team lead can create, edit or delete tasks.', approve: 'Only the team lead can mark a task done. Submit it for review instead.', restore: 'Only the team lead can bring projects into the team.', invite: 'Only the team lead can invite people.', deleteFiles: 'Only the team lead can delete file versions.', starting: 'Only the team lead can add starting files.', ownAgent: 'Only the person who runs an agent can change it.', ownTask: 'Only the person who has this task can tick its boxes.', checkOwner: 'Only the team lead ticks the review list.', agents: 'A viewer cannot add agents.' }[what] || 'Your role cannot do that.'),
+      noHandoff: 'Only the team lead brings in plans. To add tasks or ideas, use Suggest something.',
       notSaved: (m) => (typeof Team !== 'undefined' && Team.schemaText && Team.schemaText(m)) || 'That change was not saved: ' + m + '. Tasky reloaded the latest data.',
       removed: 'You were removed from the team.',
       welcomeTitle: 'Adds the welcome galaxy (first steps for a new person) to the project you are looking at, assigned to this person.',
@@ -10393,7 +10487,7 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
       passwordChanged: 'Your password was changed.',
       storage: (used, limit, pct) => 'Files use ' + used + ' of ' + limit + ' (' + pct + '%).',
       storageNear: 'Close to the limit: delete old versions or projects from the Trash, or raise the plan.',
-      backupMine: 'Download what you see of the team as a .json file (projects, tasks, history).',
+      backupMine: 'Download what you see of the team in one file (projects, tasks, history).',
       backupHint: 'Everything in one .zip: projects, workflows, tasks, history, messages, members and roles, the Trash, and every version of every file. Keep it somewhere safe. Restoring needs an empty team.',
       backupProgress: (i, n) => 'Downloading files: ' + i + ' of ' + n + '…',
       backupDone: (f, c = {}) => 'Downloaded ' + f + ': ' + c.projects + ' projects, ' + c.tasks + ' tasks, ' + c.events + ' history entries, ' + c.messages + ' messages, ' + c.files + ' file versions, ' + c.members + ' people.',
@@ -10495,13 +10589,13 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
       clear: 'Clear',
     },
     tour: {
-      title: 'A walk through Universe: galaxy by galaxy, stopping a few seconds on every task that is not done. Any drag or key stops it.',
+      title: 'A walk through your galaxies, one by one, stopping a few seconds on every task that is not done. Any drag or key stops it.',
       nothing: 'Every task is done: there is nothing to visit.',
       finished: 'Tour finished.',
     },
     timeline: {
       name: 'Timeline',
-      label: 'Timeline: move it to see the universe as it was at a past moment',
+      label: 'Timeline: move it to see the project as it was at a past moment',
       today: 'Today',
       viewing: (when) => 'Viewing ' + when,
       readOnly: 'This is the past: you can look, not edit.',
@@ -10509,7 +10603,11 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
       noEdit: 'You are viewing the past. Go back to today to change it.',
       cardNote: (when) => 'As it was on ' + when + '. Go back to today to change it.',
     },
-    list: { hint: 'The whole project as a simple list. Click a task to open its card; change its status there.' },
+    list: {
+      hint: 'The whole project as a list. Click a task to open its card.',
+      noMatch: (label) => 'No tasks match “' + label + '”.', showAll: 'Show all tasks',
+      forward: (to) => 'Move to ' + to, take: 'Take',
+    },
     steps: {
       title: 'Welcome to the team',
       intro: 'Your work in four steps:',
@@ -10531,7 +10629,7 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
       left: (names) => (names.length === 1 ? names[0] + ' left' : names.length + ' agents left: ' + names.join(', ')),
     },
     history: {
-      hint: 'Every change, newest first. You means a click; Handoff means an imported file; otherwise, the agent. Click a line to go there.',
+      hint: 'Every change, newest first. You means a click; Plan means an imported plan; otherwise, the agent. Click a line to go there.',
       empty: 'Nothing here yet.',
       gone: 'That project no longer exists.',
       archived: (n) => n + ' is archived. Bring it back from “Archived” to see it.',
@@ -10550,6 +10648,7 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
     projectStatus: { active: 'Active', paused: 'Paused', done: 'Done' },
     agentStatus: { working: 'Working', waiting: 'Waiting' },
     touchTitle: 'Touch anything inside the map',
+    demoLoaded: (tasks, workflows) => 'Demo project loaded: ' + tasks + ' tasks in ' + workflows + ' workflows. Click any planet to start.',
     howItWorks: 'Click a task to read its mission, change its status or give it an agent. Click a star to see its workflow and its tasks. Each finished task raises its workflow on the right. Tasks that need you wait at the top left.',
     projectTitle: 'Rename, archive, delete or see the handoff of this project.',
     noMission: 'This workflow has no mission yet.',
@@ -10627,7 +10726,7 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
       intro: (o) => 'A task, a design idea, a color, anything. ' + o + ' reviews it and may turn it into a paid task.',
       placeholder: 'Say it in a few lines. The first line is the title.', textLabel: 'Your suggestion', wfLabel: 'Workflow', anyWf: 'Any workflow', filesLabel: 'Files (optional)',
       send: 'Send suggestion', sent: (o) => 'Sent to ' + o, sentNote: (o) => 'Your suggestion is on its way to ' + o + '.', empty: 'Write your suggestion first.',
-      fromTitle: (n) => 'Suggestion from ' + (n || 'someone'), gone: 'This suggestion is gone.', fromHandoff: 'from a handoff', files: 'Files', fileGone: 'That file is no longer available.',
+      fromTitle: (n) => 'Suggestion from ' + (n || 'someone'), gone: 'This suggestion is gone.', fromHandoff: 'from a plan', files: 'Files', fileGone: 'That file is no longer available.',
       accepted: (id) => 'Now a task: ' + id, declined: 'Declined with thanks', waiting: (o) => 'Waiting for ' + o + ' to decide.',
       makeTitle: 'Make it a task', taskTitle: 'Task title', price: 'Price', addTask: (r) => 'Make it a task · $' + r + ' from budget', addTaskFree: 'Make it a task (no price)',
       notNow: 'Not now', thanks: 'Declined with thanks.', made: (id) => 'Now a task: ' + id + '. They were told.',
@@ -10780,7 +10879,7 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
       check: { name: 'Check project data', text: 'What a handoff left half done: tasks in progress with nobody, without a reward, not Ready, not in English, without Steps or tests, or "after" a task that does not exist.' },
       template: { name: 'Template for your agent', text: 'The blank .tasky.md your agent fills in, with an instruction ready to paste. Click to see, copy or download it.' },
       export: { name: 'Export', text: 'Download your projects as .tasky.md files to give them back to your agent. With several projects you choose which.' },
-      backup: { name: 'Backup', text: 'Download all of Tasky in one .json file (projects, history, agents and views), or restore one.' },
+      backup: { name: 'Backup', text: 'Save all of Tasky in one file (projects, history and agents), or bring one back.' },
       help: { name: 'Help', text: 'The four steps of Tasky and everything you can touch.' },
       team: { name: 'Team', text: 'Invite people, change their role or remove them, and bring your projects from Personal mode.' },
       live: { name: 'Live', text: 'What every agent is doing right now, live, with the color of the person who runs it.' },
@@ -10814,7 +10913,7 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
         'A workflow: shows its mission and its tasks.',
         'The project name: rename, archive, delete or see its handoff.',
         'Galaxy or List: change the view at any time; your data stays the same.',
-        'In Universe a click selects a planet; change its status from this card.',
+        'In the Galaxy view a click selects a planet; change its status from its card.',
       ],
       ok: 'Got it',
     },
@@ -10848,6 +10947,8 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
       root.append(Shell.el('section', { className: 'hsec', data: { key: 'help-sec|' + sec.key } }, Shell.el('h3', { textContent: sec.title }), grid));
     }
   }
+  // The panel opens at its top: focusing "Got it", at the bottom, would scroll the start out of view.
+  function focusTop(root) { const h = root.querySelector('#panel-title'); if (h) { h.tabIndex = -1; h.focus(); } }
   function open() {
     const P = TEXT.panel;
     const root = Shell.openPanel('help', P.title);
@@ -10858,7 +10959,7 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
       const ok = Shell.btn(P.ok, () => Shell.closePanel(), { className: 'primary' });
       root.append(Shell.el('h3', { textContent: 'Something wrong?' }), Shell.el('p', { textContent: TEXT.report.hint }),
         Shell.el('div', { className: 'pn-actions' }, Shell.btn('Report a problem', () => Shell.reportProblem(), { data: { key: 'report-problem' } })), Shell.el('div', { className: 'pn-actions' }, ok));
-      ok.focus();
+      focusTop(root);
       return;
     }
     // In Team mode, the «Please read this» guide always lives here
@@ -10880,7 +10981,7 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
       Shell.el('h3', { textContent: 'Something wrong?' }), Shell.el('p', { textContent: TEXT.report.hint }),
       Shell.el('div', { className: 'pn-actions' }, Shell.btn('Report a problem', () => Shell.reportProblem(), { data: { key: 'report-problem' } })),
       Shell.el('div', { className: 'pn-actions' }, ok));
-    ok.focus();
+    focusTop(root);
   }
 
   return { TEXT, open };

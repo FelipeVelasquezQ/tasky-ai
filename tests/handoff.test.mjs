@@ -1,5 +1,6 @@
 // Checks for the Store and the .tasky.md parser, which live inside the app: the parser runs its own self-test in Node,
-// the sample shipped in examples/ must be the demo the app loads, and a saved view that no longer exists opens the galaxy.
+// the sample shipped in examples/ must be the demo the app loads, a saved view that no longer exists opens the galaxy,
+// and the List's quick action only takes steps that need nobody's answer or approval.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -32,4 +33,12 @@ test('a saved view that no longer exists opens the galaxy', () => {
   assert.equal(ctx.Store.normalize(saved('list')).settings.layoutId, 'list');
   assert.equal(ctx.Store.migrate({ version: 1, settings: { layoutId: 'jardin' } }).settings.layoutId, 'universe');
   assert.equal('layouts' in ctx.Store.normalize({ version: 2, projects: [], layouts: [{ id: 'l_1', html: '<p>' }] }), false);
+});
+
+test('a quick action never skips a step that waits for a person', () => {
+  const next = (status) => ctx.Store.nextStep({ status });
+  assert.equal(next('todo'), 'doing');
+  assert.equal(next('doing'), 'done');
+  for (const waits of ['needs-you', 'blocked', 'review', 'done', 'unknown']) assert.equal(next(waits), null, waits);
+  assert.equal(ctx.Store.nextStep(null), null);
 });
