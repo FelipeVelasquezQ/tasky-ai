@@ -4545,6 +4545,7 @@ const Shell = (() => {
     if (r.warnings.length) s += '\n  ' + r.warnings.length + (r.warnings.length === 1 ? ' warning' : ' warnings') + ':\n  · ' + r.warnings.join('\n  · ');
     return s;
   }
+  const loadDemo = () => importTexts([{ name: 'sample.tasky.md', text: Handoff.SAMPLE }]);
   function importTexts(items) {
     // Only the team lead imports handoffs. Everyone else is told what to do instead.
     if (typeof Team !== 'undefined' && Team.on() && Team.role() !== 'owner') { notify(T().team.noHandoff); return []; }
@@ -8189,7 +8190,8 @@ const Shell = (() => {
         el('strong', { textContent: M.title }), el('p', { textContent: M.text }), steps,
         btn(M.button, openBackup, { className: 'btn primary', data: { key: 'migrate-restore' } })));
     }
-    box.append(big, el('p', { textContent: T().noHandoffYet }),
+    const demo = Team.on() ? [] : [btn('Try the demo project', loadDemo, { className: 'btn primary', data: { key: 'empty-demo' } })];
+    box.append(big, ...demo, el('p', { textContent: T().noHandoffYet }),
       btn('Template for your agent', openTemplate, { className: 'btn' }),
       el('div', { className: 'paste' }, area, btn('Import text', () => { if (area.value.trim()) { importTexts([{ name: '', text: area.value }]); area.value = ''; } }, { className: 'btn primary' })));
     const more = el('div', { className: 'pn-actions empty-other' });
@@ -8292,6 +8294,11 @@ const Shell = (() => {
     Actions.onLog(offerUndo);
     setInterval(renderInbox, 60000); // keeps "waiting 5 min" up to date
     render();
+    // tasky.live links to demo/#demo so a visitor lands in a filled universe instead of an empty one.
+    if (!Team.on() && location.hash === '#demo') {
+      history.replaceState(null, '', location.pathname + location.search);
+      if (!Store.get().projects.length) loadDemo();
+    }
     if (Team.on()) {
       let onlineBefore = null;
       Team.onPresence = () => {
@@ -10474,6 +10481,7 @@ const Team = (() => {
       const toggle = btn(mode === 'create' ? 'I already have an account: Sign in' : 'New here? Create your account with your invitation', () => { mode = mode === 'create' ? 'signin' : 'create'; message = ''; draw(); }, { className: 'linkish', data: { key: 'si-toggle' } });
       card.append(brandMark(), el('h2', { textContent: mode === 'create' ? 'Create your account' : mode === 'reset' ? 'Choose a new password' : 'Sign in' }),
         el('p', { className: 'si-hint', textContent: mode === 'create' ? T().createHint : mode === 'reset' ? T().resetHint : T().signInHint }), msg, form, mode === 'reset' ? null : toggle);
+      if (mode === 'signin' && cfg.demo) card.append(el('a', { className: 'linkish', href: 'demo/#demo', textContent: 'Just looking? Try the demo, no account needed', data: { key: 'si-demo' } }));
       // With a Viewer link turned on, you can also watch without an account.
       const vtoken = hash.get('view');
       // Without a link, sign-in always offers watching as a viewer. If the team lead turned on «Viewers», you go in

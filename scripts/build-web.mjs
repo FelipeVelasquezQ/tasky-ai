@@ -3,6 +3,7 @@
 //   node scripts/build-web.mjs --config=OTHER.json --out=OTHER-FOLDER
 // web/ = src/index.html with Team mode turned on + config.js (the Supabase address and PUBLIC key) + vendor/supabase.js
 //        + icons + a service worker + security headers (_headers for Netlify-style hosts, .htaccess for Apache hosts).
+//        + demo/: the Personal-mode app, opened by the "Try the demo" link on the sign-in screen.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, rmSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -30,13 +31,17 @@ const bridgePort = Number(cfg.bridgePort) > 0 ? Number(cfg.bridgePort) : 4317;
 // Storage limit the team lead sees in Team mode (MB). The Supabase free plan has 1 GB.
 const storageLimitMB = Number(cfg.storageLimitMB) > 0 ? Number(cfg.storageLimitMB) : 1024;
 
+// The demo is the Personal-mode app at demo/, linked from the sign-in screen. Set "demo": false to leave it out.
+const demo = cfg.demo !== false;
+
 const out = resolve(arg('out') || join(ROOT, 'web'));
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'vendor'), { recursive: true });
 
 let html = readFileSync(join(ROOT, 'src/index.html'), 'utf8');
+if (demo) { mkdirSync(join(out, 'demo')); writeFileSync(join(out, 'demo/index.html'), html); }
 if (!/<meta charset="utf-8">/i.test(html)) fail('src/index.html changed shape: <meta charset="utf-8"> not found');
-const config = { supabaseUrl: url, supabaseAnonKey: key, appUrl, maxFileMB, bridgePort, storageLimitMB };
+const config = { supabaseUrl: url, supabaseAnonKey: key, appUrl, maxFileMB, bridgePort, storageLimitMB, demo };
 // The published version changes when the app or its config changes. The open app compares it with version.json and,
 // when there is a new one, offers "New version available · Reload" (it never reloads by itself).
 const build = shortHash(html + JSON.stringify(config));
