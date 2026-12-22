@@ -101,7 +101,6 @@
   .dtask b { min-width: 30px; }
   .legend { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; text-align: center; font-size: 13px; font-weight: 700; }
   .legend span { display: grid; justify-items: center; gap: 4px; }
-  .dname { width: 100%; min-height: 40px; padding: 4px 10px; border-radius: 10px; border: 2px solid #D9D0BC; background: #fff; color: var(--cardInk); font: 700 17px var(--font); }
   .confirm { padding: 8px; border-radius: 10px; border: 2px solid var(--red); margin-top: 8px; }
 
   /* Status icons (the same ones the galaxy draws) */
@@ -352,7 +351,6 @@
   /* List view */
   .native-view { min-height: 420px; }
   .nhint { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
-  .ntag { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
   .nagent { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; white-space: nowrap; }
   .nagent .aicon { width: 20px; height: 20px; border-radius: 6px; }
   .toast.since .slist { margin: 0; padding-left: 18px; display: grid; gap: 2px; font-weight: 700; }
@@ -850,7 +848,6 @@
   #vfoot .vsign { position: fixed; top: 10px; left: 12px; pointer-events: auto; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--accent); color: var(--cardInk); font: 700 15px var(--font); cursor: pointer; }
   #vfoot .vsign:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   @media (max-width: 760px) { body.viewer-ui #vbar { top: 60px; font-size: 13px; padding: 5px 12px; } }
-  .vtext { margin: 0; font-size: 13px; line-height: 1.4; color: #3A3566; }
   .team-ui #left > #online { background: var(--panel); border-radius: 16px; padding: 10px 12px; }
   .onl { display: flex; flex-wrap: wrap; gap: 4px; }
   .onchip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 0; border-radius: 999px; background: var(--panel2); font-size: 13px; font-weight: 700; }
@@ -1031,7 +1028,6 @@ updated: 2026-10-08
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="tasky-layout" content="2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Galaxy</title>
 <style>
@@ -3678,14 +3674,13 @@ const LayoutHost = (() => {
 
   // Built-in blocks store "</script" as "<\/script" so they do not close the block that contains them.
   const unescape = (s) => s.replace(/<\\\/script/gi, '</script');
-  const titleOf = (html) => { const m = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html); return m ? m[1].trim() : ''; };
 
   // The galaxy runs in a sandboxed frame, from the text/plain block below the styles.
   function galaxy() {
     const n = typeof document !== 'undefined' && document.querySelector('script[type="text/plain"][data-layout="universe"]');
     if (!n) return [];
     const html = unescape(n.textContent.replace(/^\n/, ''));
-    return [{ id: 'universe', name: titleOf(html) || 'Galaxy', html }];
+    return [{ id: 'universe', name: 'Galaxy', html }];
   }
   // The List view is drawn in the page; Shell registers it with registerNative(id, name, render).
   const natives = [];
@@ -6137,7 +6132,8 @@ const Shell = (() => {
   // ---- Announcements. Only the team lead posts, pins and deletes; they choose who sees each one. ----
   // «Check project data» (team lead only): what a handoff left half-done, with a one-click fix where
   // possible. The number of problems shows on the tool's icon. Fixes go through the server as always.
-  const SPANISH = /\b(que|para|los|las|una|con|del|por|tarea|equipo|cuando|archivo|prueba|pruebas|usuario|también|está|según)\b|[¿¡ñÑ]/gi;
+  // Letter-aware edges: \b treats accented letters as non-word characters, so \bestá\b could never match.
+  const SPANISH = /(?<!\p{L})(que|para|los|las|una|con|del|por|tarea|equipo|cuando|archivo|prueba|pruebas|usuario|también|está|según)(?!\p{L})|[¿¡ñÑ]/giu;
   const notEnglish = (t) => { const txt = [t.title, t.mission, t.doneWhen, ...Object.values(Store.detailOf(t)).flat()].filter((x) => typeof x === 'string').join(' '); const m = txt.match(SPANISH) || []; return m.length >= 2 || /[¿¡]/.test(txt); };
   function dataProblems(p) {
     if (!p || !Team.on() || Team.role() !== 'owner') return [];
@@ -8387,6 +8383,13 @@ const Bridge = (() => {
   const fetchInit = (init = {}, protocol = typeof location !== 'undefined' ? location.protocol : '') => (protocol === 'https:' && LOOPBACK_OK ? { ...init, targetAddressSpace: 'loopback' } : init);
   const localInit = (init) => fetchInit(init);
 
+  // A bridge started for another app address refuses the X-Tasky preflight, so the poll just fails. A HEAD needs no
+  // preflight and gets a readable 403 there, so the panel can say "does not accept this address" instead of "off".
+  // HEAD, not GET: an older bridge treats any GET /agents as a poll and would hand over the agents' pending actions.
+  async function refusedOrGone() {
+    try { const r = await fetch(url(), localInit({ method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(1500) })); return r.status === 403 ? 'refused' : 'unreachable'; }
+    catch { return 'unreachable'; }
+  }
   let pollSeq = 0;
   async function poll() {
     clearTimeout(timer);
@@ -8397,11 +8400,11 @@ const Bridge = (() => {
     try {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 1500);
-      const r = await fetch(url(), localInit({ cache: 'no-store', signal: ctrl.signal }));
+      const r = await fetch(url(), localInit({ cache: 'no-store', signal: ctrl.signal, headers: { 'X-Tasky': '1' } }));
       clearTimeout(t);
       if (r.ok) data = await r.json();
       else failure = r.status === 403 ? 'refused' : 'error';
-    } catch (e) { failure = e && e.name === 'AbortError' ? 'timeout' : 'unreachable'; }
+    } catch (e) { failure = e && e.name === 'AbortError' ? 'timeout' : await refusedOrGone(); }
     if (seq !== pollSeq) return;
     const was = on;
     const ok = !!(data && Array.isArray(data.agents));

@@ -48,6 +48,27 @@ after(() => { if (child && child.exitCode === null) child.kill(); });
 const WEB = 'https://example.com';
 const SESSION = { hook_event_name: 'SessionStart', session_id: 'test-session', cwd: '/tmp/project', source: 'startup' };
 
+test('a page cannot poll the agents without the X-Tasky header', async () => {
+  // An <img> or a form from any site sends a GET with no Origin: it must not mark pending actions as delivered.
+  const plain = await call('GET', '/agents');
+  assert.equal(plain.status, 403);
+  assert.doesNotMatch(plain.body, /test-session|\/tmp\/project/);
+  assert.equal((await call('GET', '/agents', { headers: { 'X-Tasky': '1' } })).status, 200, 'the app served by the bridge (same origin: no Origin)');
+});
+
+test('the app\'s probe tells a refused address without touching the agents\' actions', async () => {
+  const foreign = await call('HEAD', '/agents', { origin: WEB });
+  assert.equal(foreign.status, 403);
+  assert.equal(foreign.headers['access-control-allow-origin'], WEB, 'readable, so the app can say which address');
+  assert.equal((await call('HEAD', '/agents', { origin: app })).status, 204);
+});
+
+test('the launcher check is not readable by web pages', async () => {
+  const h = await call('GET', '/health');
+  assert.equal(h.status, 200);
+  assert.equal(h.headers['access-control-allow-origin'], undefined);
+});
+
 test('a website cannot read the agents', async () => {
   const r = await call('GET', '/agents', { origin: WEB });
   assert.equal(r.status, 403);
@@ -79,11 +100,11 @@ test('a page reached through another host name (DNS rebinding) is refused', asyn
 
 test('the hooks and the app still work', async () => {
   assert.equal((await call('POST', '/hook', { body: SESSION })).status, 200, 'a hook (no Origin)');
-  const agents = await call('GET', '/agents', { origin: app });
+  const agents = await call('GET', '/agents', { origin: app, headers: { 'X-Tasky': '1' } });
   assert.equal(agents.status, 200);
   assert.equal(agents.headers['access-control-allow-origin'], app);
   assert.match(agents.body, /test-session/);
-  assert.equal((await call('GET', '/agents', { origin: 'http://localhost:' + port, host: 'localhost:' + port })).status, 200, 'localhost works too');
+  assert.equal((await call('GET', '/agents', { origin: 'http://localhost:' + port, host: 'localhost:' + port, headers: { 'X-Tasky': '1' } })).status, 200, 'localhost works too');
   assert.equal((await call('POST', '/context', { origin: app, headers: { 'X-Tasky': '1' }, body: { folders: [{ cwd: '/tmp/project', text: 'linked to Website' }] } })).status, 200);
   const ctx = await call('GET', '/context?cwd=' + encodeURIComponent('/tmp/project') + '&session=test-session');
   assert.equal(ctx.status, 200);
@@ -117,4 +138,17 @@ test('task ids: at most eight, no duplicates, no ids inside words', () => {
   assert.deepEqual(taskIds('S1 s1 S-1'), ['S1']);
   assert.deepEqual(taskIds('version-2 abc12def'), []);
   assert.equal(taskIds(Array.from({ length: 20 }, (_, i) => 'T' + i).join(' ')).length, 8);
+});
+
+test('neither the app\'s probe nor a plain GET hands over an agent\'s pending action', async () => {
+  assert.equal((await call('POST', '/hook', { body: SESSION })).status, 200);
+  await call('GET', '/agents', { origin: app, headers: { 'X-Tasky': '1' } }); // the app is open
+  const waiting = call('POST', '/action', { body: { action: 'note', session: SESSION.session_id, cwd: '/tmp/project' } });
+  await new Promise((r) => setTimeout(r, 100));
+  await call('HEAD', '/agents', { origin: app });
+  await call('GET', '/agents');
+  const poll = JSON.parse((await call('GET', '/agents', { origin: app, headers: { 'X-Tasky': '1' } })).body);
+  assert.equal(poll.actions.length, 1, 'still pending for the real poll');
+  await call('POST', '/result', { origin: app, headers: { 'X-Tasky': '1' }, body: { id: poll.actions[0].id, ok: true, message: 'done' } });
+  assert.equal((await waiting).status, 200);
 });

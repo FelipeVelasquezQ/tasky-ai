@@ -5,7 +5,9 @@
 // Routes:
 //   POST /hook          body: the hook summary (hook_event_name, session_id, cwd; tool and file for tools;
 //                       notification; agent_type; and on SessionStart the Claude Code process). See bridge/tasky-hook.mjs.
-//   GET  /agents        { agents: [{ session, transcript, source, cwd, state, last, started, canEnd, pid, gone, activity }],
+//   HEAD /agents        → 204 for the app's origins, 403 (readable) for any other; changes nothing (the app's probe
+//                       when its poll fails, to tell "refused" from "off")
+//   GET  /agents        with the header X-Tasky: 1 → { agents: [{ session, transcript, source, cwd, state, last, started, canEnd, pid, gone, activity }],
 //                         bridge: { version, started, hooks, lastHook, lastEvent } }  (bridge: for the Agents panel diagnostics)
 //                       state: working | waiting | ended. activity: { line { kind, file?, count? }, since, waiting
 //                       (permission | answer | null), workingSince, subagents, tools { kind: n }, touched [paths], started, ended }
@@ -25,7 +27,8 @@
 //   POST /result        { id, ok, message, data } with the header X-Tasky: 1 → the app answers an action
 //   GET  /version       { build }  (hash of src/index.html: the open app says when there is a new version)
 //   GET  /health        { ok: true, port, pid, version, started, appOrigin }  (version: hash of the code, see version.mjs;
-//                       the launcher replaces a bridge of another version or for another app address)
+//                       the launcher replaces a bridge of another version or for another app address. Only for the
+//                       launcher: no CORS header, so no web page can read it)
 // Origins: the app served by this bridge and the published team app (appUrl in config/tasky-config.json, or
 // --app-origin=https://… or TASKY_APP_ORIGIN). A page from any other origin can neither read nor send anything. The
 // "null" origin does NOT count: any page can send it from a sandboxed iframe, so with it any website could talk to the
@@ -314,7 +317,9 @@ async function endSession(id) {
   return { code: 200, body: { ok: true, ended: true, terminal } };
 }
 
-// CORS: /end, /quit, /context and /result require the X-Tasky header, which makes the browser ask first (preflight).
+// CORS: /agents, /end, /quit, /context and /result require the X-Tasky header, which makes the browser ask first
+// (preflight). A plain cross-site GET (an <img>, a form) sends no Origin, so without the header any page could poll
+// /agents and mark the agents' pending actions as delivered before the app sees them.
 // Only the app gets an answer (served by this bridge, or the team app), so no other web page can end sessions or give
 // context to agents. The app opened from disk ("null" origin) does not connect: for agents it is opened at
 // http://127.0.0.1:4317/ (node bridge/start.mjs).
@@ -325,8 +330,10 @@ const TEAM_ORIGIN = teamOrigin();
 if (TEAM_ORIGIN) APP_ORIGINS.push(TEAM_ORIGIN);
 const allowedOrigin = (origin) => !origin || APP_ORIGINS.includes(origin);
 const BASE_HEADERS = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Private-Network': 'true' };
+// origin false: no CORS headers at all, for answers meant only for programs on this computer.
 function send(res, code, body, origin = '*') {
-  res.writeHead(code, { ...BASE_HEADERS, 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, X-Tasky', Vary: 'Origin' });
+  const cors = origin === false ? {} : { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, X-Tasky', Vary: 'Origin' };
+  res.writeHead(code, { ...BASE_HEADERS, ...cors });
   res.end(body == null ? '' : JSON.stringify(body));
 }
 const local = (req) => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
@@ -346,7 +353,7 @@ const server = http.createServer(async (req, res) => {
   if (!HOSTS.includes(String(req.headers.host || '').toLowerCase())) return send(res, 403, { error: 'only from this computer' }, 'null');
   if (req.method === 'OPTIONS') {
     if (!allowedOrigin(origin)) return send(res, 403, { error: 'origin not allowed' }, 'null');
-    return send(res, 204, null, ['/end', '/quit', '/context', '/action', '/actions', '/result'].includes(url.pathname) ? (origin || 'null') : '*');
+    return send(res, 204, null, ['/agents', '/end', '/quit', '/context', '/action', '/actions', '/result'].includes(url.pathname) ? (origin || 'null') : '*');
   }
   // The app itself: http://127.0.0.1:4317/ serves src/index.html (read on every request, so it is always the latest).
   if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) {
@@ -360,10 +367,13 @@ const server = http.createServer(async (req, res) => {
     try { res.writeHead(200, { 'Content-Type': 'image/x-icon', 'Cache-Control': 'max-age=86400' }); return res.end(readFileSync(ICON)); }
     catch { return send(res, 404, { error: 'not found' }); }
   }
+  // The app's probe after a failed poll: same origin answer as GET /agents, but it never touches the agents' actions.
+  if (req.method === 'HEAD' && url.pathname === '/agents') return send(res, allowedOrigin(origin) ? 204 : 403, null, origin || '*');
   if (req.method === 'GET' && url.pathname === '/agents') {
     // Another origin gets nothing, but it can read the refusal, so the app can say "the bridge does not accept this
     // address" instead of a plain "off". It reveals no sessions or folders.
     if (!allowedOrigin(origin)) return send(res, 403, { error: 'origin not allowed', version: VERSION }, origin || 'null');
+    if (req.headers['x-tasky'] !== '1') return send(res, 403, { error: 'missing X-Tasky header' }, 'null');
     // The open app polls here: that is how the bridge knows it is open, and it hands over the agents' pending actions.
     appSeen = Date.now();
     const pending = [...actions.values()].filter((a) => !a.delivered);
@@ -414,7 +424,7 @@ const server = http.createServer(async (req, res) => {
     if (ok) setRemind(input);
     return send(res, ok ? 200 : 400, { ok: true }, origin || 'null');
   }
-  if (req.method === 'GET' && url.pathname === '/health') return send(res, 200, { ok: true, port: PORT, pid: process.pid, version: VERSION, started: STARTED, appOrigin: TEAM_ORIGIN });
+  if (req.method === 'GET' && url.pathname === '/health') return send(res, 200, { ok: true, port: PORT, pid: process.pid, version: VERSION, started: STARTED, appOrigin: TEAM_ORIGIN }, false);
   if (req.method === 'GET' && url.pathname === '/needpid') { const s = sessions.get(url.searchParams.get('session') || ''); return send(res, 200, { need: !s || !s.claude }); }
   if (req.method === 'POST' && url.pathname === '/hook') {
     if (origin) return send(res, 403, { ok: false, reason: 'only from this computer' }, 'null'); // only the hooks (no Origin)
