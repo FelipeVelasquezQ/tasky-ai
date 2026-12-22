@@ -99,7 +99,7 @@
   .dname { width: 100%; min-height: 40px; padding: 4px 10px; border-radius: 10px; border: 2px solid #D9D0BC; background: #fff; color: var(--cardInk); font: 700 17px var(--font); }
   .confirm { padding: 8px; border-radius: 10px; border: 2px solid var(--red); margin-top: 8px; }
 
-  /* Status icons (the same ones the layouts draw) */
+  /* Status icons (the same ones the galaxy draws) */
   .ico { position: relative; display: inline-block; width: 20px; height: 20px; flex: none; border-radius: 50%; border: 2px dashed var(--c, #6A6386); }
   .ico.doing { border-style: solid; }
   .ico.doing::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2.5px solid transparent; border-top-color: var(--c, #6A6386); border-left-color: var(--c, #6A6386); animation: spin 1.2s linear infinite; }
@@ -226,7 +226,7 @@
   .alive { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .alive.working { color: #7ED957; }
   .alive.waiting { color: var(--needs); }
-  .irow.agentwait, .nrow.agentwait { border-left-color: #7ED957; }
+  .irow.agentwait { border-left-color: #7ED957; }
   .lvlist { max-height: 70vh; overflow-y: auto; }
   .lvrow { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 4px 8px; align-items: center; padding: 6px 10px; border-radius: 12px; background: var(--bg); font-size: 13px; }
   .lvrow .lvtask { grid-column: 3; justify-self: start; min-height: 24px; padding: 0; font-size: 12px; }
@@ -235,15 +235,6 @@
   .ldot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--panel); }
   .aowner { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
 
-  /* Yesterday and steps */
-  .nyesterday { grid-column: 1 / -1; margin-top: 14px; }
-  .nyesterday .nday { color: var(--muted); font-weight: 400; margin-left: 8px; }
-  .ypeople { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
-  .yperson { background: var(--bg); border-radius: 12px; padding: 8px 10px; }
-  .yperson h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font-size: 14px; }
-  .ylist { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 13px; }
-  .ylist .htime { color: var(--muted); font-variant-numeric: tabular-nums; }
-  .ymore { color: var(--muted); }
   .steps { display: grid; gap: 10px; padding-left: 0; list-style: none; }
   .steps li { display: grid; gap: 2px; }
 
@@ -277,7 +268,6 @@
   .fchip.extra { background: #E3ECFF; border: 1px dashed #5B9DFF; }
   .files.planned { border-top: 1px dashed #D9D0BC; padding-top: 4px; }
   .rwarn.clash { background: #FFD9DD; border: 1px solid var(--red); }
-  .nclashes { grid-column: 1 / -1; border: 2px solid var(--red); }
   .frow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; padding: 6px 8px; border-radius: 10px; background: #fff; }
   .frow.older { background: #F6F0E4; margin-left: 12px; }
   .fname { display: flex; gap: 6px; align-items: baseline; min-width: 0; }
@@ -343,21 +333,9 @@
   .ltext small { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .lstatus { font-size: 12px; font-weight: 700; color: var(--muted); }
 
-  /* Now view */
+  /* List view */
   .native-view { min-height: 420px; }
   .nhint { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
-  .ngrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; align-items: start; }
-  .nblock { background: var(--panel2); border-radius: 16px; padding: 12px; min-width: 0; }
-  .nblock h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 15px; }
-  .nblock[data-block="waiting"] h3 { color: var(--needs); }
-  .ncount { min-width: 24px; height: 22px; padding: 0 7px; border-radius: 11px; display: inline-grid; place-items: center; background: var(--line); color: var(--ink); font-size: 12px; }
-  .nlist { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-  .nrow { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 10px; border: 0; border-radius: 12px; background: var(--bg); text-align: left; }
-  .nrow:hover { background: var(--line); }
-  .ntext { flex: 1; min-width: 0; display: grid; }
-  .ntext b { overflow-wrap: anywhere; }
-  .ntext small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ntext small { color: var(--muted); font-size: 12px; }
   .ntag { font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
   .nagent { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; white-space: nowrap; }
   .nagent .aicon { width: 20px; height: 20px; border-radius: 6px; }
@@ -431,12 +409,9 @@
   #head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
   .ptitle { border: 0; background: none; padding: 0; font-size: 22px; font-weight: 700; min-height: 44px; text-align: left; }
   .count { padding: 4px 10px; border-radius: 12px; background: var(--panel2); font-size: 13px; font-weight: 700; }
-  .views { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 24px; background: var(--panel2); }
+  .views { margin-left: auto; display: flex; flex: none; gap: 4px; padding: 4px; border-radius: 24px; background: var(--panel2); }
   .views button { min-height: 36px; min-width: 44px; padding: 0 14px; border: 0; border-radius: 18px; background: transparent; font-weight: 700; }
   .views button[aria-pressed="true"] { background: var(--accent); color: var(--cardInk); }
-  .views .own { display: inline-flex; align-items: center; }
-  .views .own button:first-child { border: 2px dashed var(--line); }
-  .views .del { min-width: 32px; padding: 0 8px; font-size: 12px; color: var(--muted); }
   #notice { margin: 0 0 10px; padding: 10px 14px; border-radius: 12px; background: var(--panel2); border: 2px solid var(--accent); white-space: pre-line; font-size: 14px; }
   #notice .close { float: right; border: 0; background: none; min-width: 32px; min-height: 32px; }
   #stage { min-width: 0; }
@@ -926,19 +901,6 @@
   .brbtn.ison:hover, .brbtn.ison:focus-visible { background: #E0324F; border-color: #E0324F; color: #fff; }
   .brbtn.ison:hover .on, .brbtn.ison:focus-visible .on { display: none; }
   .brbtn.ison:hover .off, .brbtn.ison:focus-visible .off { display: inline; }
-  /* My work */
-  .mwgroup { margin: 0 0 14px; }
-  .mwgroup h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
-  .mwlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .mwrow { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 4px 10px; width: 100%; padding: 10px 12px; border: 3px solid transparent; border-radius: 14px; background: var(--panel2); text-align: left; transition: background .15s; }
-  .mwrow:hover { background: #34305C; }
-  .mwrow[aria-current="true"] { border-color: var(--accent); }
-  .mwrow .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
-  .mwrow .mwid { font-weight: 700; }
-  .mwrow .mwt b { display: block; font-size: 14px; } .mwrow .mwt small { color: #C9C4E8; }
-  .mwrow .mwp { font-weight: 700; font-size: 16px; }
-  .mwrow .mwdone { grid-column: 3 / -1; font-size: 12px; color: var(--muted); }
-  .mwrow.locked { opacity: .65; }
   @media (max-width: 1279px) {
     .team-ui #app { grid-template-columns: 292px minmax(0, 1fr); }
     .team-ui #right { display: none; position: fixed; right: 12px; top: 12px; bottom: 12px; width: 288px; height: auto; z-index: 45; padding: 10px; border-radius: 18px; background: var(--bg); box-shadow: -10px 0 30px rgba(0, 0, 0, .6); }
@@ -1033,7 +995,7 @@ updated: 2026-10-08
 | W5 | W | Deliver your first file | todo | Upload a short note to this task and submit it for review. | hello.md |
 </script>
 <!-- /welcome template -->
-<!-- built-in layouts -->
+<!-- The galaxy view: LayoutHost runs it in a sandboxed frame and talks to it with messages. -->
 <script type="text/plain" data-layout="universe">
 <!doctype html>
 <html lang="en">
@@ -1099,7 +1061,7 @@ updated: 2026-10-08
   // galaxies get two rings with more than 10 tasks; planets by status, glowing in the color of whoever holds them;
   // a lock on blocked ones; the price up close; ships that fly in arcs with a trail, with a camera that follows them;
   // agent satellites; a minimap. Canvas 2D, no libraries.
-  // Data arrives through the layouts contract (version 2) with optional Team-mode fields. With minimal (the Viewer),
+  // Data arrives as tasky:data messages (version 2) with optional Team-mode fields. With minimal (the Viewer),
   // no text at all: no ids, names, prices or marks; each galaxy shows only "done / total".
   const send = (m) => parent.postMessage(m, '*');
   const COLORS = ['#FF6B6B', '#FF9F1C', '#FFD23F', '#2EC4B6', '#5B9DFF', '#B28DFF', '#F47FC5'];
@@ -1710,441 +1672,7 @@ updated: 2026-10-08
 </body>
 </html>
 </script>
-<script type="text/plain" data-layout="orbit">
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="tasky-layout" content="2">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orbit</title>
-<style>
-  :root { --bg: #1D1A36; --ink: #F4F1FF; --sel: #FFD23F; --red: #FF4D5E; --dark: #17142B; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Fredoka, system-ui, sans-serif; overflow-x: hidden; }
-  #root { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 22px 18px; padding: 16px 6px 20px; }
-  button { font: inherit; color: inherit; cursor: pointer; margin: 0; }
-  button:focus-visible { outline: 3px solid var(--sel); outline-offset: 3px; }
-
-  /* One solar system per workflow */
-  .sys { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 100%; }
-  .space { position: relative; flex: none; }
-  .ring { position: absolute; border-radius: 50%; border: 2px solid var(--c); opacity: .38; pointer-events: none; }
-  .planet { position: absolute; transform: translate(-50%, -50%); width: 76px; height: 76px; border: 0; border-radius: 50%; padding: 0; display: grid; place-items: center; z-index: 2;
-    background: conic-gradient(var(--c) calc(var(--p) * 1%), #3A3460 0); }
-  .planet span { width: 62px; height: 62px; border-radius: 50%; display: grid; place-content: center; text-align: center; line-height: 1; color: var(--dark);
-    background: radial-gradient(circle at 35% 30%, #fff 0 10%, color-mix(in srgb, var(--c) 55%, #fff) 45%, var(--c) 100%); box-shadow: 0 0 18px color-mix(in srgb, var(--c) 60%, transparent); }
-  .planet b { font-size: 22px; font-weight: 700; }
-  .planet small { font-size: 10px; font-weight: 700; }
-  .planet.sel { outline: 3px solid var(--sel); outline-offset: 4px; }
-  .name { display: flex; align-items: center; gap: 8px; min-height: 40px; max-width: 100%; padding: 0 14px; border: 0; border-radius: 20px; background: rgba(255, 255, 255, .08); font-weight: 700; font-size: 14px; }
-  .name i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
-  .name .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .name .num { color: #B9B2D9; font-weight: 500; }
-  .name .ags { display: inline-flex; gap: 2px; }
-  .name .ags span { width: 20px; height: 20px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
-  .name .ags svg { width: 13px; height: 13px; }
-
-  /* Tasks: status is shown by icon */
-  .t { position: absolute; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; padding: 0; font-weight: 700; font-size: var(--f); color: var(--ink); background: var(--bg); border: 2.5px dashed var(--c); z-index: 3; }
-  .t .id { max-width: 100%; overflow: hidden; white-space: nowrap; padding: 0 2px; }
-  .t.doing { border-style: solid; }
-  .t.doing::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--c); border-left-color: var(--c); animation: spin 1.2s linear infinite; }
-  .t.blocked { border: 2.5px solid var(--red); }
-  .t.needs-you { border: 3px solid #FF8A00; background: rgba(255, 138, 0, .25); }
-  .t.needs-you .badge { background: #FF8A00; color: #fff; }
-  .t.done { background: var(--c); border: 2.5px solid var(--c); color: var(--dark); }
-  .t .badge { position: absolute; top: -5px; right: -5px; width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; line-height: 1; }
-  .t.blocked .badge { background: var(--red); color: #fff; }
-  .t.done .badge { background: var(--ink); color: var(--dark); }
-  .t.sel { outline: 3px solid var(--sel); outline-offset: 4px; }
-  /* In review (Team mode): double violet ring with an arrow */
-  .t.review { border: 4px double #B28DFF; background: #EEE6FF; }
-  .t.review .badge { background: #7B4DFF; color: #fff; }
-  .t .fmark { position: absolute; left: -6px; bottom: -6px; width: 11px; height: 14px; border-radius: 2px 5px 2px 2px; background: #fff; box-shadow: 0 0 0 2px #17142B; }
-  .t .umark { position: absolute; left: -7px; top: -7px; width: 14px; height: 11px; border-radius: 6px 6px 6px 1px; background: #5BC0FF; box-shadow: 0 0 0 2px #17142B; }
-  .t .pmark { position: absolute; right: -8px; bottom: -8px; min-width: 17px; height: 17px; padding: 0 3px; border-radius: 9px; border: 2px dashed #FF8A00; background: #FFE7C2; color: #17142B; font-size: 10px; font-weight: 700; display: grid; place-items: center; line-height: 1; }
-  /* Active filter in the app: whatever doesn't match is dimmed, not hidden */
-  .t.dim { opacity: .2; filter: grayscale(.6); }
-  .t .agent { position: absolute; top: -9px; left: -9px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; box-shadow: 0 0 0 2px var(--bg); }
-  .t .agent svg { width: 13px; height: 13px; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-</style>
-</head>
-<body>
-<main id="root"></main>
-<script>
-  const send = (m) => parent.postMessage(m, '*');
-  const NAME = { todo: 'To do', doing: 'In progress', 'needs-you': 'Needs you', review: 'In review', blocked: 'Blocked', done: 'Done' };
-  const BADGE = { blocked: '!', done: '✓', 'needs-you': '@', review: '↑' };
-  const S = 40, STEP = 48, FIRST = 10; // task size, step along the ring, max on the first ring
-  let D = null, lastWidth = 0;
-
-  function make(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
-  function hover(n, kind, id) {
-    n.onmouseenter = n.onfocus = () => send({ type: 'tasky:hover', kind, id });
-    n.onmouseleave = n.onblur = () => send({ type: 'tasky:hover', kind: 'none' });
-  }
-  // Validated color and path (in Team mode someone else writes them): nothing but #RRGGBB or an SVG path.
-  const agentIcon = (a) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="' + (/^#[0-9A-Fa-f]{6}$/.test(a.color) ? a.color : '#5B9DFF') + '" d="' + (/^[MmLlHhVvCcSsQqTtAaZz0-9.,\s-]+$/.test(a.path) ? a.path : '') + '"/></svg>';
-
-  function task(t, wf) {
-    const b = make('button', 't ' + t.status + (D.selected && D.selected.kind === 'task' && D.selected.id === t.id ? ' sel' : '') + (D.filter && !D.filter.match.includes(t.id) ? ' dim' : ''));
-    b.dataset.key = 'task|' + t.id;
-    b.style.setProperty('--c', wf.color);
-    b.style.setProperty('--f', (t.id.length > 3 ? 10 : 12) + 'px');
-    b.setAttribute('aria-label', t.id + ' ' + t.title + ', ' + NAME[t.status] + (t.needs ? ': ' + t.needs : '') + (t.agent ? ', agent ' + t.agent.name : '') + (t.files ? ', has files' : '') + (t.pending ? ', ' + t.pending + ' deliverables pending' : '') + (t.unread ? ', unread messages' : ''));
-    // Files: a sheet if it has files; a dotted orange circle with the count if deliverables are missing.
-    if (t.files) b.append(make('span', 'fmark', ''));
-    if (t.pending) b.append(make('span', 'pmark', String(t.pending)));
-    // Unread messages in its thread (Team mode): a light-blue bubble at the top left.
-    if (t.unread) b.append(make('span', 'umark', ''));
-    b.append(make('span', 'id', t.id));
-    if (BADGE[t.status]) b.append(make('span', 'badge', BADGE[t.status]));
-    if (t.agent) { const a = make('span', 'agent'); a.innerHTML = agentIcon(t.agent); b.append(a); }
-    b.onclick = () => send({ type: 'tasky:task', id: t.id });
-    hover(b, 'task', t.id);
-    return b;
-  }
-
-  // A system: a planet with what is left in that workflow, a ring of its tasks (two if over 10) and the name below.
-  function system(wf, tasks) {
-    const box = make('section', 'sys');
-    box.style.setProperty('--c', wf.color);
-    // Up to 10 tasks on the first ring; the rest on a second one (and, if they don't fit, on more rings further out).
-    const rings = [tasks.slice(0, FIRST)], radii = [78];
-    let rest = tasks.slice(FIRST);
-    while (rest.length) {
-      const r = radii[radii.length - 1] + STEP;
-      const cap = rings.length === 1 && rest.length <= Math.floor(2 * Math.PI * (r + 60) / STEP) ? rest.length : Math.floor(2 * Math.PI * r / STEP);
-      rings.push(rest.slice(0, cap));
-      radii.push(Math.max(r, Math.min(cap, rest.length) * STEP / (2 * Math.PI)));
-      rest = rest.slice(cap);
-    }
-    const R = radii[radii.length - 1];
-    const size = Math.ceil(2 * (R + S / 2 + 8)), c = size / 2;
-    const space = make('div', 'space');
-    space.style.width = space.style.height = size + 'px';
-    rings.forEach((list, k) => {
-      const r = radii[k];
-      const ring = make('div', 'ring');
-      ring.style.cssText = 'left:' + (c - r) + 'px;top:' + (c - r) + 'px;width:' + 2 * r + 'px;height:' + 2 * r + 'px';
-      space.append(ring);
-      list.forEach((t, i) => {
-        const a = -Math.PI / 2 + (k ? Math.PI / list.length : 0) + (2 * Math.PI * i) / list.length;
-        const b = task(t, wf);
-        b.style.left = (c + r * Math.cos(a) - S / 2) + 'px';
-        b.style.top = (c + r * Math.sin(a) - S / 2) + 'px';
-        space.append(b);
-      });
-    });
-    const left = wf.total - wf.done;
-    const planet = make('button', 'planet' + (D.selected && D.selected.kind === 'workflow' && D.selected.id === wf.id ? ' sel' : ''));
-    planet.dataset.key = 'planet|' + wf.id;
-    planet.style.left = planet.style.top = c + 'px';
-    planet.style.setProperty('--p', wf.total ? Math.round(100 * wf.done / wf.total) : 0);
-    planet.setAttribute('aria-label', 'Workflow ' + wf.name + ': ' + left + ' tasks left of ' + wf.total);
-    const inner = make('span');
-    inner.append(make('b', '', String(left)), make('small', '', 'left'));
-    planet.append(inner);
-    planet.onclick = () => send({ type: 'tasky:select', kind: 'workflow', id: wf.id });
-    hover(planet, 'workflow', wf.id);
-    space.append(planet);
-    // Agents working on tasks of this workflow: their icon next to the name.
-    const agents = [];
-    for (const t of tasks) if (t.agent && !agents.some((a) => a.id === t.agent.id)) agents.push(t.agent);
-    const name = make('button', 'name');
-    name.dataset.key = 'wf|' + wf.id;
-    name.setAttribute('aria-label', 'Workflow ' + wf.name + ', ' + wf.done + ' of ' + wf.total + ' done' + (agents.length ? ', agents: ' + agents.map((a) => a.name).join(', ') : ''));
-    name.append(make('i'), make('span', 'txt', wf.name), make('span', 'num', wf.done + '/' + wf.total));
-    if (agents.length) { const ags = make('span', 'ags'); for (const a of agents) { const s = make('span'); s.innerHTML = agentIcon(a); s.title = a.name; ags.append(s); } name.append(ags); }
-    name.onclick = () => send({ type: 'tasky:select', kind: 'workflow', id: wf.id });
-    hover(name, 'workflow', wf.id);
-    box.append(space, name);
-    box.style.width = Math.max(size, 150) + 'px';
-    return box;
-  }
-
-  function draw() {
-    const root = document.getElementById('root');
-    const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.key : null;
-    root.textContent = '';
-    lastWidth = root.clientWidth;
-    if (!D || !D.project) { send({ type: 'tasky:height', value: 120 }); return; }
-    for (const wf of D.workflows) {
-      const tasks = D.tasks.filter((t) => t.workflow === wf.id);
-      if (tasks.length) root.append(system(wf, tasks));
-    }
-    if (focused) { const n = [...root.querySelectorAll('[data-key]')].find((x) => x.dataset.key === focused); if (n) n.focus({ preventScroll: true }); }
-    send({ type: 'tasky:height', value: Math.ceil(root.getBoundingClientRect().height) });
-  }
-
-  addEventListener('message', (e) => { if (e.data && e.data.type === 'tasky:data') { D = e.data; draw(); } });
-  addEventListener('resize', () => { if (D && document.getElementById('root').clientWidth !== lastWidth) draw(); });
-  send({ type: 'tasky:ready' });
-<\/script>
-</body>
-</html>
-</script>
-<script type="text/plain" data-layout="garden">
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="tasky-layout" content="2">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Garden</title>
-<style>
-  :root { --bg: #FFF8EC; --ink: #17142B; --sel: #FFD23F; --red: #E5384B; --needs: #FF8A00; --card: #FFFFFF; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Fredoka, system-ui, sans-serif; overflow-x: hidden; }
-  #root { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 18px 14px; padding: 16px 6px 20px; }
-  button { font: inherit; color: inherit; cursor: pointer; margin: 0; }
-  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  .flower { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 100%; }
-  .head { position: relative; flex: none; }
-  .petal { position: absolute; width: 34px; margin-left: -17px; border-radius: 50% 50% 46% 46% / 64% 64% 36% 36%; background: var(--c); opacity: .3; transform-origin: 50% 100%; pointer-events: none; }
-  .petal.done { opacity: .85; }
-  .petal.doing { opacity: .55; }
-  .core { position: absolute; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--p) * 1%), #EDE4D3 0); z-index: 2; border: 0; padding: 0; }
-  .core.sel { outline: 3px solid var(--ink); outline-offset: 3px; }
-  .core span { width: 50px; height: 50px; border-radius: 50%; background: var(--sel); display: grid; place-items: center; font-weight: 700; font-size: 15px; }
-  .name { min-height: 44px; max-width: 100%; padding: 0 16px; border: 0; border-radius: 22px; background: var(--card); font-weight: 700; font-size: 15px; box-shadow: 0 2px 0 rgba(23, 20, 43, .12); display: flex; align-items: center; gap: 8px; }
-  .name i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex: none; }
-  .name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .bed { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 100%; }
-
-  /* Tasks: status is shown by icon */
-  .t { position: absolute; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; padding: 0; font-weight: 700; font-size: var(--f); color: var(--ink); background: var(--bg); border: 2.5px dashed var(--c); z-index: 3; }
-  .bed .t { position: relative; }
-  .t .id { max-width: 100%; overflow: hidden; white-space: nowrap; padding: 0 2px; }
-  .t.doing { border-style: solid; }
-  .t.doing::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--c); border-left-color: var(--c); animation: spin 1.2s linear infinite; }
-  .t.blocked { border: 2.5px solid var(--red); }
-  /* Needs you: orange ring with an "@" that pulses gently (no pulse with reduced motion) */
-  .t.needs-you { border: 3px solid var(--needs); background: #FFE7C2; animation: needs 1.6s ease-out infinite; }
-  .t.needs-you .badge { background: var(--needs); color: #fff; }
-  @keyframes needs { 0% { box-shadow: 0 0 0 0 rgba(255, 138, 0, .75); } 100% { box-shadow: 0 0 0 16px rgba(255, 138, 0, 0); } }
-  .t.done { background: var(--c); border: 2.5px solid var(--c); }
-  .t .badge { position: absolute; top: -5px; right: -5px; width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; line-height: 1; }
-  .t.blocked .badge { background: var(--red); color: #fff; }
-  .t.done .badge { background: var(--ink); color: #fff; }
-  .t.sel { outline: 3px solid var(--sel); outline-offset: 4px; }
-  /* Team mode: the ship of whoever is looking at this task or workflow */
-  .pship { position: absolute; top: -26px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 2px; padding: 1px 6px 1px 2px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 2px var(--c); font-size: 10px; white-space: nowrap; z-index: 5; pointer-events: none; }
-  .name .pship { position: static; transform: none; margin-left: 4px; }
-  .pship svg { width: 14px; height: 14px; display: block; }
-  /* In review (Team mode): double violet ring with an arrow */
-  .t.review { border: 4px double #B28DFF; background: #EEE6FF; }
-  .t.review .badge { background: #7B4DFF; color: #fff; }
-  .t .fmark { position: absolute; left: -6px; bottom: -6px; width: 11px; height: 14px; border-radius: 2px 5px 2px 2px; background: #fff; box-shadow: 0 0 0 2px #17142B; }
-  .t .umark { position: absolute; left: -7px; top: -7px; width: 14px; height: 11px; border-radius: 6px 6px 6px 1px; background: #5BC0FF; box-shadow: 0 0 0 2px #17142B; }
-  .t .pmark { position: absolute; right: -8px; bottom: -8px; min-width: 17px; height: 17px; padding: 0 3px; border-radius: 9px; border: 2px dashed #FF8A00; background: #FFE7C2; color: #17142B; font-size: 10px; font-weight: 700; display: grid; place-items: center; line-height: 1; }
-  /* Active filter in the app: whatever doesn't match is dimmed, not hidden */
-  .t.dim { opacity: .2; filter: grayscale(.6); }
-  .t .agent { position: absolute; top: -9px; left: -9px; width: 20px; height: 20px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--ink); }
-  .t .agent svg { width: 13px; height: 13px; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-</style>
-</head>
-<body>
-<main id="root"></main>
-<script>
-  const send = (m) => parent.postMessage(m, '*');
-  const NAME = { todo: 'To do', doing: 'In progress', 'needs-you': 'Needs you', review: 'In review', blocked: 'Blocked', done: 'Done' };
-  const BADGE = { blocked: '!', done: '✓', 'needs-you': '@', review: '↑' };
-  const S = 44, STEP = 50;
-  let D = null, lastWidth = 0;
-
-  function make(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
-  function hover(n, kind, id) {
-    n.onmouseenter = n.onfocus = () => send({ type: 'tasky:hover', kind, id });
-    n.onmouseleave = n.onblur = () => send({ type: 'tasky:hover', kind: 'none' });
-  }
-
-  function task(t, wf) {
-    const b = make('button', 't ' + t.status + (D.selected && D.selected.kind === 'task' && D.selected.id === t.id ? ' sel' : '') + (D.filter && !D.filter.match.includes(t.id) ? ' dim' : ''));
-    b.dataset.key = 'task|' + t.id;
-    b.style.setProperty('--c', wf.color);
-    b.style.setProperty('--f', (t.id.length > 3 ? 10 : 13) + 'px');
-    b.setAttribute('aria-label', t.id + ' ' + t.title + ', ' + NAME[t.status] + (t.needs ? ': ' + t.needs : '') + (t.agent ? ', agent ' + t.agent.name : '') + (t.files ? ', has files' : '') + (t.pending ? ', ' + t.pending + ' deliverables pending' : '') + (t.unread ? ', unread messages' : ''));
-    // Files: a sheet if it has files; a dotted orange circle with the count if deliverables are missing.
-    if (t.files) b.append(make('span', 'fmark', ''));
-    if (t.pending) b.append(make('span', 'pmark', String(t.pending)));
-    // Unread messages in its thread (Team mode): a light-blue bubble at the top left.
-    if (t.unread) b.append(make('span', 'umark', ''));
-    b.append(make('span', 'id', t.id));
-    if (BADGE[t.status]) b.append(make('span', 'badge', BADGE[t.status]));
-    if (t.agent) {
-      const a = make('span', 'agent');
-      const ac = /^#[0-9A-Fa-f]{6}$/.test(t.agent.color) ? t.agent.color : '#5B9DFF', ad = /^[MmLlHhVvCcSsQqTtAaZz0-9.,\s-]+$/.test(t.agent.path) ? t.agent.path : '';
-      a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="' + ac + '" d="' + ad + '"/></svg>';
-      b.append(a);
-    }
-    b.onclick = () => send({ type: 'tasky:task', id: t.id });
-    hover(b, 'task', t.id);
-    return b;
-  }
-
-  // One flower per workflow: each petal is a task, with its id at the tip.
-  function flower(wf, tasks, avail) {
-    const box = make('section', 'flower');
-    box.style.setProperty('--c', wf.color);
-    const n = tasks.length;
-    const want = Math.max(70, n * STEP / (2 * Math.PI));
-    const maxR = Math.max(60, avail / 2 - S / 2 - 8);
-    const R = Math.min(want, maxR);
-    const cap = Math.max(1, Math.floor(2 * Math.PI * R / STEP));
-    const size = Math.ceil(2 * (R + S / 2 + 8)), c = size / 2;
-    const head = make('div', 'head');
-    head.style.width = head.style.height = size + 'px';
-    const bed = make('div', 'bed');
-    const on = tasks.slice(0, cap);
-    on.forEach((t, i) => {
-      const a = -Math.PI / 2 + (2 * Math.PI * i) / on.length;
-      const petal = make('i', 'petal ' + t.status);
-      petal.style.cssText = 'left:' + c + 'px;top:' + (c - R) + 'px;height:' + R + 'px;transform:rotate(' + (a + Math.PI / 2) + 'rad)';
-      head.append(petal);
-      const b = task(t, wf);
-      b.style.left = (c + R * Math.cos(a) - S / 2) + 'px';
-      b.style.top = (c + R * Math.sin(a) - S / 2) + 'px';
-      head.append(b);
-    });
-    for (const t of tasks.slice(cap)) bed.append(task(t, wf));
-    // The flower's center is also a button: it shows the workflow in the card.
-    const core = make('button', 'core' + (D.selected && D.selected.kind === 'workflow' && D.selected.id === wf.id ? ' sel' : ''));
-    core.dataset.key = 'core|' + wf.id;
-    core.setAttribute('aria-label', 'Workflow ' + wf.name + ', ' + wf.done + ' of ' + wf.total + ' done');
-    core.onclick = () => send({ type: 'tasky:select', kind: 'workflow', id: wf.id });
-    hover(core, 'workflow', wf.id);
-    core.style.left = core.style.top = c + 'px';
-    core.style.setProperty('--p', wf.total ? Math.round(100 * wf.done / wf.total) : 0);
-    core.append(make('span', '', wf.done + '/' + wf.total));
-    head.append(core);
-    const name = make('button', 'name');
-    name.dataset.key = 'wf|' + wf.id;
-    name.setAttribute('aria-label', 'Workflow ' + wf.name + ', ' + wf.done + ' of ' + wf.total + ' done');
-    name.append(make('i'), make('span', '', wf.name));
-    name.onclick = () => send({ type: 'tasky:select', kind: 'workflow', id: wf.id });
-    hover(name, 'workflow', wf.id);
-    box.append(head);
-    if (bed.childElementCount) box.append(bed);
-    box.append(name);
-    box.style.width = Math.max(size, 120) + 'px';
-    return box;
-  }
-
-  // Team mode: who is looking at what. A badge with their ship and name over the task or next to the workflow name.
-  function ships() {
-    for (const p of D.people || []) {
-      const spot = p.kind === 'task' ? document.querySelector('[data-key="task|' + CSS.escape(String(p.target)) + '"]') : p.kind === 'workflow' ? document.querySelector('[data-key="wf|' + CSS.escape(String(p.target)) + '"]') : null;
-      if (!spot) continue;
-      const tag = make('span', 'pship');
-      tag.dataset.person = p.id;
-      tag.style.setProperty('--c', p.color);
-      // Validated color and path (only #RRGGBB and an SVG path of numbers and letters): no HTML from someone else.
-      const color = /^#[0-9A-Fa-f]{6}$/.test(p.color) ? p.color : '#FFD23F', d = /^[MmLlHhVvCcSsQqTtAaZz0-9.,\s-]+$/.test(p.path) ? p.path : '';
-      const icon = make('span', 'pico');
-      icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="' + color + '" fill-rule="evenodd" stroke="#17142B" d="' + d + '"/></svg>';
-      tag.append(icon, make('b', '', p.name));
-      tag.setAttribute('aria-label', p.name + ' is looking here');
-      spot.append(tag);
-    }
-  }
-
-  function draw() {
-    const root = document.getElementById('root');
-    const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.key : null;
-    root.textContent = '';
-    lastWidth = root.clientWidth;
-    if (!D || !D.project) { send({ type: 'tasky:height', value: 120 }); return; }
-    const avail = Math.max(240, root.clientWidth - 12);
-    for (const wf of D.workflows) {
-      const tasks = D.tasks.filter((t) => t.workflow === wf.id);
-      if (tasks.length) root.append(flower(wf, tasks, avail));
-    }
-    ships();
-    if (focused) { const n = [...root.querySelectorAll('[data-key]')].find((x) => x.dataset.key === focused); if (n) n.focus({ preventScroll: true }); }
-    send({ type: 'tasky:height', value: Math.ceil(root.getBoundingClientRect().height) });
-  }
-
-  addEventListener('message', (e) => { if (e.data && e.data.type === 'tasky:data') { D = e.data; draw(); } });
-  addEventListener('resize', () => { if (D && document.getElementById('root').clientWidth !== lastWidth) draw(); });
-  send({ type: 'tasky:ready' });
-<\/script>
-</body>
-</html>
-</script>
-<script type="text/plain" data-layout="minimo" data-hidden>
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="tasky-layout" content="2">
-<title>Minimal</title>
-<style>
-  body { margin: 0; padding: 16px; font: 500 15px Fredoka, system-ui, sans-serif; background: #fff; color: #17142B; }
-  section { margin-bottom: 18px; }
-  button { font: inherit; cursor: pointer; }
-  .wf { border: 0; background: none; font-weight: 700; font-size: 17px; padding: 8px 0; text-decoration: underline dotted; }
-  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-  .task { min-width: 44px; height: 44px; border-radius: 22px; border: 3px dashed var(--c); background: #fff; font-weight: 700; font-size: 12px; padding: 0 8px; }
-  .task.doing { border-style: solid; }
-  .task.blocked { border: 3px solid #E5384B; }
-  .task.needs-you { border: 3px solid #FF8A00; }
-  .task.done { background: var(--c); border: 3px solid var(--c); }
-  .task.sel { outline: 3px solid #FFD23F; outline-offset: 3px; }
-</style>
-</head>
-<body>
-<main id="root"></main>
-<script>
-  // Contract 2: the app sends tasky:data with project, workflows, tasks and selected.
-  const send = (m) => parent.postMessage(m, '*');
-  const MARK = { todo: '', doing: '… ', 'needs-you': '@ ', review: '↑ ', blocked: '! ', done: '✓ ' };
-  const NAME = { todo: 'To do', doing: 'In progress', 'needs-you': 'Needs you', review: 'In review', blocked: 'Blocked', done: 'Done' };
-  function draw(d) {
-    const root = document.getElementById('root');
-    root.textContent = '';
-    if (!d.project) return;
-    for (const wf of d.workflows) {
-      const s = document.createElement('section');
-      const name = document.createElement('button');
-      name.className = 'wf';
-      name.textContent = wf.name + ' · ' + wf.done + '/' + wf.total;
-      name.setAttribute('aria-label', 'Workflow ' + wf.name + ', ' + wf.done + ' of ' + wf.total + ' done');
-      name.onclick = () => send({ type: 'tasky:select', kind: 'workflow', id: wf.id });
-      name.onmouseenter = name.onfocus = () => send({ type: 'tasky:hover', kind: 'workflow', id: wf.id });
-      name.onmouseleave = name.onblur = () => send({ type: 'tasky:hover', kind: 'none' });
-      const row = document.createElement('div');
-      row.className = 'row';
-      for (const t of d.tasks.filter((x) => x.workflow === wf.id)) {
-        const b = document.createElement('button');
-        b.className = 'task ' + t.status + (d.selected && d.selected.kind === 'task' && d.selected.id === t.id ? ' sel' : '');
-        b.style.setProperty('--c', wf.color);
-        b.textContent = MARK[t.status] + t.id;
-        b.setAttribute('aria-label', t.id + ' ' + t.title + ', ' + NAME[t.status]);
-        b.onclick = () => send({ type: 'tasky:task', id: t.id });
-        b.onmouseenter = b.onfocus = () => send({ type: 'tasky:hover', kind: 'task', id: t.id });
-        b.onmouseleave = b.onblur = () => send({ type: 'tasky:hover', kind: 'none' });
-        row.append(b);
-      }
-      s.append(name, row);
-      root.append(s);
-    }
-    send({ type: 'tasky:height', value: root.getBoundingClientRect().height + 32 });
-    // The font may arrive after the first draw: report the height again.
-    if (document.fonts) document.fonts.ready.then(() => send({ type: 'tasky:height', value: root.getBoundingClientRect().height + 32 }));
-  }
-  addEventListener('message', (e) => { if (e.data && e.data.type === 'tasky:data') draw(e.data); });
-  send({ type: 'tasky:ready' });
-<\/script>
-</body>
-</html>
-</script>
-<!-- /built-in layouts -->
+<!-- /galaxy view -->
 <script>
 'use strict';
 /* ==================== Store ==================== */
@@ -2205,7 +1733,9 @@ const Store = (() => {
   // only; the format always accepts it, but the Personal-mode status buttons are still the usual five.
   const ALL_STATUSES = ['todo', 'doing', 'needs-you', 'review', 'blocked', 'done'];
   const statusList = () => (typeof Team !== 'undefined' && Team.on() ? ALL_STATUSES : STATUSES);
-  const LAYOUT_RENAME = { jardin: 'garden', orbita: 'orbit', canicas: 'orbit', minimo: 'orbit' };
+  // The two views. A view saved by an older version (Orbit, Garden, Now, an uploaded one) opens the galaxy.
+  const VIEWS = ['universe', 'list'];
+  const viewOf = (id) => (VIEWS.includes(id) ? id : 'universe');
   // Eight simple shapes for agents (viewBox 0 0 24 24).
   const AGENT_ICONS = {
     circle: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z',
@@ -2221,7 +1751,7 @@ const Store = (() => {
   // Agent status: Working (responding) or Waiting (session open, idle). There is no Offline state:
   // a bridge agent whose session closes goes "away" (hidden) and Tasky recognizes it when it comes back.
   const AGENT_STATUSES = ['working', 'waiting'];
-  const blank = () => ({ version: 2, settings: { layoutId: 'universe', helpSeen: false, projectId: null }, projects: [], workflows: [], tasks: [], progress: [], agents: [], layouts: [], history: [], files: [], messages: [], notifications: [], trash: [] });
+  const blank = () => ({ version: 2, settings: { layoutId: 'universe', helpSeen: false, projectId: null }, projects: [], workflows: [], tasks: [], progress: [], agents: [], history: [], files: [], messages: [], notifications: [], trash: [] });
   let state = blank();
   let problem = null; // null | 'empty' | 'migrated' | 'corrupt' | 'unavailable' | 'save'
   const subs = [];
@@ -2251,7 +1781,7 @@ const Store = (() => {
     const s = blank();
     const set = raw.settings && typeof raw.settings === 'object' ? raw.settings : {};
     s.settings.helpSeen = !!set.helpSeen;
-    s.settings.layoutId = typeof set.layoutId === 'string' ? (LAYOUT_RENAME[set.layoutId] || set.layoutId) : 'universe';
+    s.settings.layoutId = viewOf(set.layoutId);
     s.projects = arr(raw.projects).filter((p) => typeof p.id === 'string' && typeof p.name === 'string').map((p) => ({
       id: p.id, name: p.name, status: ['active', 'paused', 'done'].includes(p.status) ? p.status : 'active', doneWhen: p.doneWhen || '', notes: p.notes || '',
       color: p.color || PALETTE[0], createdAt: p.createdAt || today(), updatedAt: p.updatedAt || today(), archived: !!p.archived, source: p.source || '',
@@ -2263,7 +1793,6 @@ const Store = (() => {
       if (!s.workflows.some((w) => w.projectId === t.projectId && w.id === wf)) s.workflows.push({ projectId: t.projectId, id: wf, name: wf, mission: '' });
       s.tasks.push({ projectId: t.projectId, id: t.id, workflow: wf, title: String(t.title || t.id), mission: t.mission || '', status: STATUSES.includes(t.status) ? t.status : 'todo' });
     }
-    s.layouts = arr(raw.layouts).filter((l) => typeof l.id === 'string' && typeof l.html === 'string');
     for (const p of s.projects) recordProgress(s, p.id);
     const live = s.projects.find((p) => !p.archived);
     s.settings.projectId = live ? live.id : null;
@@ -2276,6 +1805,7 @@ const Store = (() => {
     if (!raw || typeof raw !== 'object' || raw.version !== 2) throw new Error('unknown shape');
     const s = blank();
     Object.assign(s.settings, raw.settings && typeof raw.settings === 'object' ? raw.settings : {});
+    s.settings.layoutId = viewOf(s.settings.layoutId);
     s.projects = arr(raw.projects).filter((p) => typeof p.id === 'string' && typeof p.name === 'string');
     // Universes: data saved before universes existed goes into "Main".
     s.workflows = arr(raw.workflows).filter((w) => typeof w.projectId === 'string' && typeof w.id === 'string').map((w) => ({ ...w, universe: String(w.universe || '').trim() || 'Main' }));
@@ -2288,7 +1818,6 @@ const Store = (() => {
       const { active, ...rest } = a;
       return { ...rest, status, away: a.source === 'bridge' ? !!(a.away || offline) : false };
     });
-    s.layouts = arr(raw.layouts).filter((l) => typeof l.id === 'string' && typeof l.html === 'string');
     s.history = arr(raw.history).filter((e) => typeof e.id === 'string' && Number.isFinite(e.at) && typeof e.kind === 'string').slice(-2000);
     s.files = arr(raw.files); s.messages = arr(raw.messages); s.notifications = arr(raw.notifications);
     // Trash: deleted projects and tasks with their snapshot, kept 30+ days (Actions.restoreFromTrash restores them).
@@ -2535,7 +2064,7 @@ const Store = (() => {
     return rows;
   }
 
-  return { KEY, OLD_KEY, PALETTE, WF_COLORS, STATUSES, AGENT_ICONS, AGENT_STATUSES, agentPath, load, save, onSaveError, syncAcrossTabs, get, subscribe, commit, replace, today, prefix, recordProgress, migrate, problem: () => problem,
+  return { KEY, OLD_KEY, VIEWS, viewOf, PALETTE, WF_COLORS, STATUSES, AGENT_ICONS, AGENT_STATUSES, agentPath, load, save, onSaveError, syncAcrossTabs, get, subscribe, commit, replace, today, prefix, recordProgress, migrate, problem: () => problem,
     setPersistence, setWritable, onBlocked, setIdMaker, setAgentFilter, newId, isWritable: () => writable(), normalize, ALL_STATUSES, statusList,
     project, tasksOf, workflowsOf, workflow, task, colorOf, universeOf, universes, REWARDS, rewardOf, lockOf, wfLockOf, counts, history, agent, agentOn, agentAlive, current, nextId, nextColor, bundle, blank, waitingOnYou, visibleAgents,
     DETAIL_SECTIONS, cleanDetails, detailOf, hasDetail, needsDetail, checkProgress, notReady };
@@ -2902,7 +2431,7 @@ const Handoff = (() => {
     '| D | Design | A design anyone understands at a glance. |',
     '| F | Foundation | Nothing is lost when the tab closes. |',
     '| H | Handoff | Any agent handoff goes in and comes back out intact. |',
-    '| L | Layouts | Switch how the work looks without touching the data. |',
+    '| L | Views | Switch how the work looks without touching the data. |',
     '| U | Interface | Everything explains itself. |',
     '| Q | Quality | It holds up with a real project. |', '',
     '## Tasks', '| id | workflow | title | status | mission |', '|---|---|---|---|---|',
@@ -2913,10 +2442,10 @@ const Handoff = (() => {
     '| H1 | H | .tasky.md reader | done | Turn a handoff into a project with workflows and tasks. |',
     '| H2 | H | Import and update | done | Dropping a handoff creates or updates the project. |',
     '| H3 | H | Export and template | doing | Download each project as .tasky.md and the template. |',
-    '| L1 | L | Layout host | done | Load an isolated layout and talk to it with messages. |',
-    '| L2 | L | Garden layout | done | Each workflow is a flower you can touch. |',
-    '| L3 | L | Orbit layout | todo | One ring per workflow. |',
-    '| L4 | L | Upload layouts | todo | Add, choose and delete your own layouts. |',
+    '| L1 | L | View host | done | Load the galaxy in an isolated frame and talk to it with messages. |',
+    '| L2 | L | Galaxy view | done | Each workflow is a galaxy you can touch. |',
+    '| L3 | L | List view | todo | The same work as a list, quick to scan. |',
+    '| L4 | L | Remember the view | todo | Open the view you used last time. |',
     '| U1 | U | Shell | done | Sidebars with projects, details and workflows. |',
     '| U2 | U | Project actions | done | Rename, status, archive and delete from the details card. |',
     '| U3 | U | Agents | todo | See which agent works on which task. |',
@@ -3767,34 +3296,11 @@ const Actions = (() => {
   }
 
   function chooseLayout(layoutId) {
-    if (typeof layoutId !== 'string' || !layoutId) return false;
+    if (!Store.VIEWS.includes(layoutId)) return false;
     return Store.commit((s) => { s.settings.layoutId = layoutId; return true; }, { local: true });
   }
 
   function setHelpSeen() { return Store.commit((s) => { s.settings.helpSeen = true; return true; }, { local: true }); }
-
-  // Uploaded layouts. With replaceId, replaces that layout (same id, the selection is kept).
-  function saveLayout(name, html, replaceId) {
-    const v = LayoutHost.validate(html);
-    if (!v.ok) return null;
-    return Store.commit((s) => {
-      const old = replaceId && s.layouts.find((l) => l.id === replaceId);
-      if (old) { old.name = name || v.name; old.html = html; return old.id; }
-      const id = Store.nextId('l_', s.layouts);
-      s.layouts.push({ id, name: name || v.name, html });
-      return id;
-    });
-  }
-
-  // Deleting the layout in use falls back to Universe.
-  function deleteLayout(layoutId) {
-    return Store.commit((s) => {
-      const before = s.layouts.length;
-      s.layouts = s.layouts.filter((l) => l.id !== layoutId);
-      if (s.settings.layoutId === layoutId) s.settings.layoutId = 'universe';
-      return s.layouts.length < before;
-    });
-  }
 
   // Full backup: replaces the whole state. Accepts v1 backups (they are migrated). If unusable, nothing changes.
   const isBackup = (data) => !!data && typeof data === 'object' && (data.version === 1 || data.version === 2) && Array.isArray(data.projects);
@@ -4124,7 +3630,7 @@ const Actions = (() => {
 
   return { HISTORY_MAX, onLog, canUndo, undo, logTeam, importPersonal, applyRemote, replaceRemote, addFile, deleteFile, logFile,
     setAssignee, takeTask, giveBack, rejectTask, submitForReview, agentNote, setAgentNote, recordTouched, approveTask, sendBack, createTask, updateTask, setCheck, restoreVersion, canRestoreVersion, updateWorkflow, deleteTask, addWelcome, restoreFromTrash, purgeTrash, canPurge, TRASH_DAYS, postMessage, editMessage, deleteMessage, markNotificationsRead, STATUSES, ADVANCE, PROJECT_STATUSES, advanceTask, setTaskStatus, setTaskNeeds, setPreference, selectProject, renameProject, setProjectStatus, archiveProject, deleteProject, duplicateProject, importHandoff,
-    chooseLayout, setHelpSeen, saveLayout, deleteLayout, isBackup, restoreBackup,
+    chooseLayout, setHelpSeen, isBackup, restoreBackup,
     AGENT_ICONS, AGENT_COLORS, ownAgent, setWorkflowUniverse, renameUniverse, chooseUniverse, folderKey, linkFolder, setFolderContext, setContextTemplate, cleanActivity, agentActivity, shareActivity, publishActivity, sessionSummary, createAgent, updateAgent, deleteAgent, forgetAgent, forgetIgnored, setAgentStatus, cycleAgentStatus, assignAgent, unassignAgent, reportAgent, sessionOpen, sessionGone, suggestName, agentWaiting, AGENT_WAITING };
 })();
 
@@ -4137,40 +3643,20 @@ const LayoutHost = (() => {
   const unescape = (s) => s.replace(/<\\\/script/gi, '</script');
   const titleOf = (html) => { const m = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html); return m ? m[1].trim() : ''; };
 
-  function factory() {
-    if (typeof document === 'undefined') return [];
-    return Array.from(document.querySelectorAll('script[type="text/plain"][data-layout]')).map((n) => {
-      const html = unescape(n.textContent.replace(/^\n/, ''));
-      return { id: n.dataset.layout, name: titleOf(html) || n.dataset.layout, html, factory: true, hidden: n.hasAttribute('data-hidden') };
-    });
+  // The galaxy runs in a sandboxed frame, from the text/plain block below the styles.
+  function galaxy() {
+    const n = typeof document !== 'undefined' && document.querySelector('script[type="text/plain"][data-layout="universe"]');
+    if (!n) return [];
+    const html = unescape(n.textContent.replace(/^\n/, ''));
+    return [{ id: 'universe', name: titleOf(html) || 'Universe', html }];
   }
-  // The app's own views (Now, List): they cover things the contract does not provide (all projects), so they are drawn
-  // in the page. Shell registers them with registerNative(id, name, render).
+  // The List view is drawn in the page; Shell registers it with registerNative(id, name, render).
   const natives = [];
-  function registerNative(id, name, render) { natives.push({ id, name, render, factory: true, native: true }); }
-  // Those shown in the picker: visible built-ins, the app's own views and uploads that meet contract 2.
-  function list() {
-    return factory().filter((l) => !l.hidden).concat(natives)
-      .concat(Store.get().layouts.filter((l) => validate(l.html).ok).map((l) => ({ id: l.id, name: l.name || titleOf(l.html) || l.id, html: l.html, factory: false })));
-  }
+  function registerNative(id, name, render) { natives.push({ id, name, render, native: true }); }
+  const list = () => galaxy().concat(natives);
   const find = (id) => list().find((l) => l.id === id) || null;
-  const example = () => factory().find((l) => l.id === 'minimo') || null;
 
-  // An uploaded layout needs <meta name="tasky-layout" content="2"> and a <title> with text.
-  function validate(html) {
-    if (typeof html !== 'string' || !html.trim()) return { ok: false, missing: ['content (the file is empty)'] };
-    const metas = html.match(/<meta\b[^>]*>/gi) || [];
-    const meta = metas.find((m) => /\bname\s*=\s*["']?tasky-layout["'\s/>]/i.test(m));
-    const version = meta ? ((/\bcontent\s*=\s*["']?(\d+)/i.exec(meta) || [])[1] || '') : '';
-    const name = titleOf(html).replace(/\s+/g, ' ');
-    if (version === '1') return { ok: false, old: true, missing: ['contract version 2: this layout was made for contract 1 (scores, no workflows)'] };
-    const missing = [];
-    if (version !== '2') missing.push('<meta name="tasky-layout" content="2">');
-    if (!name) missing.push('a <title> with the layout name');
-    return missing.length ? { ok: false, missing } : { ok: true, name };
-  }
-
-  // Optional Team-mode fields for the universe (layouts that do not know them ignore them):
+  // Optional Team-mode fields for the galaxy:
   // task.reward (not for a Viewer), task.locked/lockText, task.owner {name, color} if taken or in review,
   // agent.ownerName/ownerColor, workflow.locked, people[].me (your ship) and fill (the map takes up all its space).
   const inTeam = () => typeof Team !== 'undefined' && Team.on();
@@ -4192,7 +3678,7 @@ const LayoutHost = (() => {
     return { ownerName: Team.nameOf(a.owner) || '', ownerColor: shipColorOf(a.owner), ...(a.owner === Team.myId() ? { mine: true } : {}) };
   }
 
-  // Data for the layout, in the exact shape of the layout contract (version 2).
+  // Data for the galaxy frame, in the shape of the tasky:data message (version 2).
   function data() {
     const p = Store.current();
     if (!p) return { type: 'tasky:data', version: 2, project: null, workflows: [], tasks: [], selected: null, filter: null };
@@ -4235,7 +3721,7 @@ const LayoutHost = (() => {
     return out;
   }
   const pick = (c) => ({ done: c.done, total: c.total });
-  // Colors sent to layouts: #RRGGBB only. In Team mode they are written by other people (agents, ships).
+  // Colors sent to the galaxy: #RRGGBB only. In Team mode they are written by other people (agents, ships).
   const safeColor = (c, fallback) => (/^#[0-9A-Fa-f]{6}$/.test(String(c || '')) ? c : fallback);
 
   // The app passes Fredoka to every layout: the same @font-face, inserted at the start of the srcdoc's <head>.
@@ -4357,7 +3843,7 @@ const LayoutHost = (() => {
     else if (target.ship) post({ type: 'tasky:focus', ship: String(target.ship) }); // follow a ship
   }
 
-  return { mount, use, list, data, push, focus, registerNative, validate, example, current: () => current, isReady: () => ready, isNative: () => !!(current && current.native) };
+  return { mount, use, list, data, push, focus, registerNative, current: () => current, isReady: () => ready, isNative: () => !!(current && current.native) };
 })();
 
 /* ==================== Shell ==================== */
@@ -4500,7 +3986,7 @@ const Shell = (() => {
       window: innerWidth + 'x' + innerHeight, view: s.settings.layoutId,
       bridge: typeof Bridge !== 'undefined' ? { on: Bridge.isOn(), port: Number(s.settings.bridgePort) || (Team.on() && Team.config().bridgePort) || 4317 } : null,
       team: Team.on() ? { signedIn: Team.isEntered(), online: Team.isOnline(), role: Team.role(), people: Team.members().length, missingTables: [...Team.missing()] } : null,
-      counts: { projects: s.projects.length, workflows: s.workflows.length, tasks: s.tasks.length, history: s.history.length, agents: s.agents.length, files: s.files.length, messages: s.messages.length, notifications: s.notifications.length, trash: (s.trash || []).length, views: s.layouts.length },
+      counts: { projects: s.projects.length, workflows: s.workflows.length, tasks: s.tasks.length, history: s.history.length, agents: s.agents.length, files: s.files.length, messages: s.messages.length, notifications: s.notifications.length, trash: (s.trash || []).length },
       savedBytes: size, storageProblem: Store.problem(),
       errors: errorsSeen.map((e) => ({ at: e.at, message: scrub(e.message) })),
     };
@@ -4547,13 +4033,9 @@ const Shell = (() => {
     if (lines.length) { focus = null; notify(lines.join('\n')); render(); }
     return lines;
   }
-  const isLayoutFile = (name) => /\.html?$/i.test(String(name || ''));
   async function importFiles(files) {
-    const all = Array.from(files || []);
-    const layouts = all.filter((f) => isLayoutFile(f.name));
-    if (layouts.length) await uploadLayouts(layouts);
     const items = [];
-    for (const f of all.filter((x) => !isLayoutFile(x.name))) {
+    for (const f of Array.from(files || [])) {
       try { items.push({ name: f.name, text: await f.text() }); } catch { items.push({ name: f.name, text: null }); }
     }
     return importTexts(items);
@@ -4908,53 +4390,6 @@ const Shell = (() => {
     replaceInput.click();
   }
 
-  // ---- Custom layouts ----
-  let layoutPicker = null;
-  function addLayout() {
-    if (!layoutPicker) {
-      layoutPicker = el('input', { type: 'file', multiple: true, accept: '.html,.htm,text/html', hidden: true });
-      layoutPicker.addEventListener('change', () => { uploadLayouts(layoutPicker.files).then(() => { layoutPicker.value = ''; }); });
-      document.body.append(layoutPicker);
-    }
-    layoutPicker.click();
-  }
-  async function uploadLayouts(files) {
-    const lines = [];
-    for (const f of Array.from(files || [])) {
-      let html = null;
-      try { html = await f.text(); } catch {}
-      const v = LayoutHost.validate(html);
-      if (!v.ok) { lines.push(f.name + (v.old ? ': ' + T().oldLayout : ': this is not a Tasky layout. It needs ' + v.missing.join(' and ') + '.')); continue; }
-      const name = LayoutHost.list().some((l) => l.factory && l.name.toLowerCase() === v.name.toLowerCase()) ? v.name + ' (own)' : v.name;
-      const same = Store.get().layouts.find((l) => String(l.name).trim().toLowerCase() === name.toLowerCase());
-      if (same) { if (lines.length) notify(lines.join('\n')); askReplaceLayout(same, name, html); return; }
-      const id = Actions.saveLayout(name, html);
-      Actions.chooseLayout(id);
-      lines.push('View “' + name + '” added and selected.');
-    }
-    if (lines.length) notify(lines.join('\n'));
-  }
-  function askReplaceLayout(old, name, html) {
-    const root = openPanel('replaceLayout', 'Repeated view');
-    const yes = btn('Yes, replace', () => { Actions.saveLayout(name, html, old.id); Actions.chooseLayout(old.id); closePanel(); notify('View “' + name + '” replaced.'); }, { className: 'primary' });
-    const no = btn('No, keep the current one', () => { closePanel(); notify('Kept the view “' + old.name + '”.'); });
-    root.append(el('p', { textContent: 'You already have a view called “' + old.name + '”. Replace it with the one you just uploaded?' }), el('div', { className: 'pn-actions' }, yes, no));
-    yes.focus();
-  }
-  function removeLayout(id) {
-    const l = Store.get().layouts.find((x) => x.id === id);
-    if (!l) return;
-    const wasCurrent = Store.get().settings.layoutId === id;
-    Actions.deleteLayout(id);
-    const plus = document.querySelector('[data-key="view|+"]');
-    if (plus) plus.focus();
-    notify('View “' + l.name + '” deleted.' + (wasCurrent ? ' Back to Universe.' : ''));
-  }
-  function downloadExampleLayout() {
-    const l = LayoutHost.example();
-    if (l) { download('minimal-example.tasky-layout.html', l.html, 'text/html;charset=utf-8'); notify('Downloaded: minimal-example.tasky-layout.html.'); }
-  }
-
   // Short notice in the bottom right that closes itself ("<name> is back", "See you later, <name>"). A click closes it.
   function brief(text, kind = '', ms = 4500) {
     const zone = $('#toasts');
@@ -5073,14 +4508,14 @@ const Shell = (() => {
   // Go to a task or workflow in any project: switch project, open its card and fly there.
   function goTo(projectId, item) {
     if (!Store.project(projectId)) return;
-    // Things that span every universe (inbox, Now, Live, search, notices, reports): one click jumps to the right one.
+    // Things that span every universe (inbox, Live, search, notices, reports): one click jumps to the right one.
     if (multiUni() && item) {
       const wid = item.kind === 'task' ? (Store.task(projectId, item.id) || {}).workflow : item.id;
       const u = wid ? Store.universeOf(projectId, wid) : null;
       if (u && u !== currentUniverse() || (u && Store.get().settings.universe !== u)) { const changed = u !== currentUniverse(); Actions.chooseUniverse(u); if (changed) jump(); }
     }
     focus = item;
-    if (LayoutHost.isNative()) Actions.chooseLayout('universe'); // from Now or List, go to the task in Universe
+    if (LayoutHost.isNative()) Actions.chooseLayout('universe'); // from List, go to the task in Universe
     if (!Store.current() || Store.current().id !== projectId) Actions.selectProject(projectId);
     select(item);
     LayoutHost.focus(item.kind === 'task' ? { task: item.id } : { workflow: item.id });
@@ -5462,10 +4897,8 @@ const Shell = (() => {
     head.append(searchBox);
     const fName = filterId ? F[filterId] : F.all;
     const fb = btn(fName + ' ▾', () => { hmenu = hmenu === 'filter' ? null : 'filter'; render(); }, { className: 'hbtn' + (filterId ? ' on' : ''), ariaExpanded: String(hmenu === 'filter'), ariaLabel: 'Filter: ' + fName, title: F.title, data: { key: 'filter-menu' } });
-    const curView = LayoutHost.current() ? LayoutHost.current() : null;
-    const vb = btn((curView ? curView.name : 'View') + ' ▾', () => { hmenu = hmenu === 'view' ? null : 'view'; render(); }, { className: 'hbtn', ariaExpanded: String(hmenu === 'view'), ariaLabel: 'View: ' + (curView ? curView.name : ''), data: { key: 'view-menu' } });
-    head.append(fb, vb);
-    if (curView && curView.id === 'universe') head.append(btn('Tour', startTour, { className: 'hbtn', title: T().tour.title, ariaLabel: 'Start the tour', data: { key: 'tour' } }));
+    head.append(fb, viewSwitch());
+    if (Store.get().settings.layoutId === 'universe') head.append(btn('Tour', startTour, { className: 'hbtn', title: T().tour.title, ariaLabel: 'Start the tour', data: { key: 'tour' } }));
     // The visitors switch, in the team lead's bar.
     if (Team.role() === 'owner') { const on = Team.viewersOn(); head.append(btn('Viewers: ' + (on ? 'on' : 'off'), () => Team.setViewersOn(!on), { className: 'hbtn vchip' + (on ? ' on' : ''), ariaPressed: String(on), title: on ? 'Anyone can look around from the sign-in screen. Click to turn it off.' : 'Click to let anyone look around (no task text, nothing to change).', data: { key: 'viewers-chip' } })); }
     // A gold «Bonus» gift when there is a wheel spin waiting.
@@ -5473,10 +4906,6 @@ const Shell = (() => {
     // The wallet balance, always visible; opens the full wallet.
     if (Team.role() === 'member' && Team.hasMoney() && Team.money().loaded) { const w = Team.walletOf(); head.append(btn(usd(w.amount), () => openWallet(), { className: 'hbtn wchip', title: 'Your wallet', ariaLabel: 'Your wallet: ' + usd(w.amount) + '. Open', data: { key: 'wallet-chip' } })); }
     if (hmenu === 'filter') head.append(menu('filter', [{ id: null }, ...TEAM_FILTERS.filter((x) => !(Team.role() === 'viewer' && (x.id === 'open' || x.id === 'mine')) && !(x.id === 'detail' && Team.role() !== 'owner'))].map((x) => ({ name: x.id ? F[x.id] : F.all, key: 'tfilter|' + (x.id || 'all'), checked: filterId === x.id || (!filterId && !x.id), run: () => { filterId = x.id || null; LayoutHost.push(); } })), fb));
-    if (hmenu === 'view') {
-      const items = LayoutHost.list().map((l) => ({ name: l.name, key: 'view|' + l.id, checked: !!curView && curView.id === l.id, title: T().views[l.id] || T().views.own, run: () => Actions.chooseLayout(l.id) }));
-      head.append(menu('view', [...items, { sep: true }, { name: 'Upload a layout…', key: 'view|+', title: T().views.add, run: addLayout }], vb));
-    }
     if (hmenu === 'projects') head.append(menu('proj', live.map((x) => ({ name: x.name, key: 'proj|' + x.id, checked: x.id === p.id, run: () => Actions.selectProject(x.id) })), head.querySelector('[data-key="proj-menu"]')));
   }
   // ---- The second row: Universe on the left; on the right Prompts ▾ and the tools as icons ----
@@ -5539,40 +4968,6 @@ const Shell = (() => {
         open ? el('pre', { className: 'ptext', tabIndex: 0, ariaLabel: 'Text of ' + x.name + ' (read only)', textContent: x.text }) : null));
     });
     slot.append(box);
-  }
-
-  // "My work": what you have, what you can take and what is blocked, with price and "Done when".
-  function renderMyWork(box) {
-    if (!box) return;
-    box.textContent = '';
-    const p = Store.current();
-    if (!p || !Team.on()) { box.append(el('p', { className: 'pempty', textContent: T().mywork.teamOnly })); return; }
-    const M = T().mywork, me = Team.myId(), tasks = Store.tasksOf(p.id);
-    const open = TEAM_FILTERS[0].test;
-    const groups = [
-      [M.mine, tasks.filter((t) => t.assignee === me && t.status !== 'done'), 'mine'],
-      [M.next, tasks.filter((t) => open(p, t)), 'next'],
-      [M.locked, tasks.filter((t) => !!Store.lockOf(p.id, t)), 'locked'],
-    ];
-    const sel = selectedForLayout();
-    for (const [name, rows, key] of groups) {
-      const sec = el('section', { className: 'mwgroup', data: { key: 'mw-' + key } }, el('h3', { textContent: name + ' · ' + rows.length }));
-      const ul = el('ul', { className: 'mwlist' });
-      if (!rows.length) sec.append(el('p', { className: 'pempty', textContent: M.none[key] }));
-      for (const t of rows) {
-        const lock = Store.lockOf(p.id, t), reward = Store.rewardOf(t);
-        const sub = lock ? lock.text : t.assignee === me ? T().cycle.status[t.status] + ' · ' + T().cycle.yours : t.assignee ? T().cycle.status[t.status] + ' · ' + (Team.nameOf(t.assignee) || '') : T().cycle.status[t.status];
-        const b = btn('', () => select({ kind: 'task', id: t.id }), { className: 'mwrow' + (lock ? ' locked' : ''), data: { key: 'mw|' + t.id }, ariaLabel: t.id + ' ' + t.title + ', ' + sub + (reward ? ', $' + reward : '') },
-          el('span', { className: 'dot' }), el('span', { className: 'mwid', textContent: t.id }), el('span', { className: 'mwt' }, el('b', { textContent: t.title }), el('small', { textContent: sub })),
-          el('span', { className: 'mwp', textContent: reward ? '$' + reward : '' }));
-        b.style.setProperty('--c', Store.colorOf(p.id, t.workflow));
-        b.setAttribute('aria-current', String(!!sel && sel.kind === 'task' && sel.id === t.id));
-        if (t.doneWhen) b.append(el('span', { className: 'mwdone', textContent: M.doneWhen + ': ' + t.doneWhen }));
-        ul.append(el('li', {}, b));
-      }
-      sec.append(ul);
-      box.append(sec);
-    }
   }
 
   // ---- History ----
@@ -5964,102 +5359,6 @@ const Shell = (() => {
       }
       box.append(el('section', { className: 'lgroup', ariaLabel: w.name }, head, ul));
     }
-  }
-
-  // ---- "Now" view: readable at a glance, across all projects ----
-  // Waiting on you (the inbox), In progress (with its agent) and Recently done (finished in the last 7 days, according to
-  // the history). Click a row: go to that task in Universe.
-  function recentlyDone(days = 7) {
-    const since = Date.now() - days * 864e5, seen = new Set(), out = [];
-    for (const e of Store.get().history.slice().reverse()) {
-      if (e.at < since) continue;
-      // A task that arrives already done in a handoff does not count: we do not know when it was finished.
-      const hits = e.kind === 'status' && e.to === 'done' ? [{ taskId: e.taskId }] : e.kind === 'import' ? (e.changes || []).filter((c) => c.to === 'done' && c.from) : [];
-      for (const h of hits) {
-        const key = e.projectId + '|' + h.taskId;
-        const p = Store.project(e.projectId), t = p && Store.task(p.id, h.taskId);
-        if (seen.has(key) || !t || p.archived || t.status !== 'done') continue;
-        seen.add(key);
-        out.push({ project: p, task: t, at: e.at, who: e.who });
-      }
-    }
-    return out;
-  }
-  function nowRow(p, t, extra, onclick) {
-    const w = Store.workflow(p.id, t.workflow);
-    const b = btn('', onclick || (() => goTo(p.id, { kind: 'task', id: t.id })), { className: 'nrow', data: { key: 'now|' + p.id + '|' + t.id }, ariaLabel: t.id + ' ' + t.title + ', ' + p.name + ', ' + T().status[t.status] + (extra.aria ? ', ' + extra.aria : '') + '. Go to it in Universe' });
-    b.append(ico(t.status, Store.colorOf(p.id, t.workflow)),
-      el('span', { className: 'ntext' }, el('b', { textContent: extra.lead || (t.id + ' ' + t.title) }), el('small', { textContent: (extra.lead ? t.id + ' ' + t.title + ' · ' : '') + p.name + ' · ' + (w ? w.name : t.workflow) + uniTag(w ? w.universe || 'Main' : 'Main') })),
-      extra.tail || null);
-    return b;
-  }
-  function renderNow(box) {
-    if (!box) return;
-    box.textContent = '';
-    const live = Store.get().projects.filter((p) => !p.archived);
-    const block = (title, rows, empty, key) => {
-      const sec = el('section', { className: 'nblock', ariaLabel: title }, el('h3', {}, el('span', { textContent: title }), el('span', { className: 'ncount', textContent: String(rows.length) })));
-      if (!rows.length) sec.append(el('p', { className: 'pempty', textContent: empty }));
-      const ul = el('ul', { className: 'nlist' });
-      for (const r of rows) ul.append(el('li', {}, r));
-      sec.append(ul);
-      sec.dataset.block = key;
-      return sec;
-    };
-    const waiting = agentWaits().map((a) => agentWaitRow(a, 'nrow agentwait')).concat(waitOn().map((r) => nowRow(r.project, r.task, { lead: r.review ? T().inbox.reviewTitle(r.task.title) + (r.task.reviewNote ? ' · ' + r.task.reviewNote : '') : r.task.needs || T().inbox.noText, aria: 'waiting ' + (r.since ? ago(r.since) : ''), tail: el('span', { className: 'ntag', textContent: r.since ? ago(r.since) : '' }) })));
-    const doing = [];
-    for (const p of live) for (const t of Store.tasksOf(p.id).filter((x) => x.status === 'doing')) {
-      const a = Store.agentOn(p.id, t.id);
-      const person = Team.on() && t.assignee ? Team.nameOf(t.assignee) : '';
-      const chip = a ? el('span', { className: 'nagent' }, el('span', { className: 'aicon' }, Agents.iconSvg(a, 14)), a.name + (person ? ' · ' + person : '')) : el('span', { className: 'ntag', textContent: person || T().now.noAgent });
-      doing.push(nowRow(p, t, { aria: a ? 'agent ' + a.name : 'no agent', tail: chip }));
-    }
-    const done = recentlyDone().map((r) => nowRow(r.project, r.task, { aria: 'done ' + ago(r.at) + ' ago', tail: el('span', { className: 'ntag', textContent: ago(r.at) + ' · ' + whoName(r.who) }) }));
-    box.append(el('p', { className: 'nhint', textContent: T().now.hint }),
-      el('div', { className: 'ngrid' },
-        block(T().inbox.name, waiting, T().inbox.empty, 'waiting'),
-        block(T().status.doing, doing, T().now.noDoing, 'doing'),
-        block(T().now.recent, done, T().now.noDone, 'done')));
-    const clashes = live.flatMap((p) => collisions(p.id).map((c) => ({ p, ...c })));
-    if (clashes.length) {
-      const rows = clashes.map((c) => { const b = btn('', () => goTo(c.p.id, { kind: 'task', id: c.tasks[0].id }), { className: 'nrow clashrow', data: { key: 'nclash|' + c.p.id + '|' + c.file } }); b.append(el('span', { className: 'ntext' }, el('b', { textContent: c.file }), el('small', { textContent: c.tasks.map((x) => x.id + ' ' + x.title + ' (' + holder(c.p, x) + ')').join(' · ') + ' · ' + c.p.name }))); return b; });
-      const sec = block(T().files.clashesTitle, rows, '', 'collisions');
-      sec.classList.add('nclashes');
-      box.append(sec);
-    }
-    if (Team.on()) box.append(yesterdayBlock());
-  }
-
-  // ---- "Yesterday" (Team mode): per person, what they did the day before, as the history tells it ----
-  function yesterday(now = Date.now()) {
-    const end = new Date(now); end.setHours(0, 0, 0, 0);
-    const start = new Date(end); start.setDate(start.getDate() - 1);
-    const by = new Map();
-    for (const e of Store.get().history) {
-      if (!e.actor || e.at < start.getTime() || e.at >= end.getTime()) continue;
-      if (!by.has(e.actor)) by.set(e.actor, []);
-      by.get(e.actor).push(e);
-    }
-    return { day: start, people: Team.members().map((m) => ({ member: m, events: (by.get(m.user_id) || []).sort((a, b) => a.at - b.at) })) };
-  }
-  function yesterdayBlock() {
-    const Y = T().now, MAX = 8, y = yesterday();
-    const sec = el('section', { className: 'nblock nyesterday', ariaLabel: Y.yesterday }, el('h3', {}, el('span', { textContent: Y.yesterday }), el('small', { className: 'nday', textContent: y.day.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) })));
-    sec.dataset.block = 'yesterday';
-    const grid = el('div', { className: 'ypeople' });
-    for (const { member, events } of y.people) {
-      const box = el('div', { className: 'yperson', data: { key: 'yday|' + member.user_id } }, el('h4', {}, typeof Ships !== 'undefined' ? Ships.icon(member, 16) : el('span'), el('span', { textContent: member.name + (member.user_id === Team.myId() ? ' (you)' : '') })));
-      if (!events.length) box.append(el('p', { className: 'pempty', textContent: Y.yesterdayNone }));
-      else {
-        const ul = el('ul', { className: 'ylist' });
-        if (events.length > MAX) ul.append(el('li', { className: 'ymore', textContent: Y.yesterdayMore(events.length - MAX) }));
-        for (const e of events.slice(-MAX)) ul.append(el('li', {}, el('span', { className: 'htime', textContent: clock(e.at) }), el('span', { textContent: ' ' + describe(e) })));
-        box.append(ul);
-      }
-      grid.append(box);
-    }
-    sec.append(grid);
-    return sec;
   }
 
   // ---- "Since last time": on open, if more than an hour has passed, a short summary of the history ----
@@ -8150,16 +7449,18 @@ const Shell = (() => {
     head.append(btn(p.name, () => { if (Team.on() && !Team.can('editProjects')) { notify(T().team.ownerOnly); return; } openProject(p.id); }, { className: 'ptitle', ariaLabel: p.name + ': project actions', title: T().projectTitle, data: { key: 'ptitle' } }),
       el('span', { className: 'count', textContent: c.done + ' of ' + c.total + ' done' }),
       btn('Report', () => openReport(), { className: 'chip report', title: T().report2.title, data: { key: 'report' } }));
-    const views = el('div', { className: 'views', role: 'group', ariaLabel: 'View' });
-    const cur = LayoutHost.current() ? LayoutHost.current().id : Store.get().settings.layoutId;
-    for (const l of LayoutHost.list().filter((x) => x.id !== 'mywork')) {
-      const b = btn(l.name, () => Actions.chooseLayout(l.id), { title: T().views[l.id] || T().views.own, data: { key: 'view|' + l.id } });
-      b.setAttribute('aria-pressed', String(l.id === cur));
-      if (l.factory) { views.append(b); continue; }
-      views.append(el('span', { className: 'own' }, b, btn('✕', () => removeLayout(l.id), { className: 'del', ariaLabel: 'Delete the view ' + l.name, data: { key: 'view-del|' + l.id } })));
+    head.append(viewSwitch());
+  }
+  // Galaxy | List: the same work, two ways to look at it.
+  function viewSwitch() {
+    const box = el('div', { className: 'views', role: 'group', ariaLabel: 'View' });
+    const cur = Store.get().settings.layoutId;
+    for (const id of Store.VIEWS) {
+      const b = btn(T().views[id].name, () => Actions.chooseLayout(id), { title: T().views[id].title, data: { key: 'view|' + id } });
+      b.setAttribute('aria-pressed', String(id === cur));
+      box.append(b);
     }
-    views.append(btn('+', addLayout, { ariaLabel: 'Add your own view', title: T().views.add, data: { key: 'view|+' } }));
-    head.append(views);
+    return box;
   }
 
   function renderEmpty() {
@@ -8269,9 +7570,7 @@ const Shell = (() => {
     renderTools();
     if (!Team.on()) { storageNotice(); Store.onSaveError(storageNotice); Store.syncAcrossTabs(); }
     bindDrop(); bindPaste(); bindKeys();
-    LayoutHost.registerNative('now', 'Now', renderNow);
     LayoutHost.registerNative('list', 'List', renderList);
-    LayoutHost.registerNative('mywork', 'My work', renderMyWork);
     setInterval(() => { if (Team.on() && Team.isEntered()) LayoutHost.push(); }, Math.min(10000, Math.max(1000, (window.__taskyStaleMs || 120000) / 3)));
     setInterval(() => { if (Team.on() && Team.isEntered()) renderDuelAsk(); }, 1500); // encounters
     // Menus in the top row close on a click outside
@@ -8312,9 +7611,9 @@ const Shell = (() => {
   }
 
   return { start, render, notify, importTexts, importFiles, pickFile, select, peek, taskClicked, openPanel, closePanel, focusables, el, btn, svg, ico,
-    exportAll, openTemplate, openBackup, viewHandoff, openArchive, openTrash, trashReminder, openProject, openNewProject, startNewProject, replaceHandoff, addLayout, uploadLayouts, removeLayout, downloadExampleLayout,
+    exportAll, openTemplate, openBackup, viewHandoff, openArchive, openTrash, trashReminder, openProject, openNewProject, startNewProject, replaceHandoff,
     openLive, recordLive, live: () => live.slice(), agentWaits, openReport, renderMarkdown,
-    teamUI, showSchema, notifToast, openChat, openNews, levelCheck, openRanks, openWheel, openDuel, duelSeen, encounters, focusedTask: () => (focus && focus.kind === 'task' && Store.current() ? { projectId: Store.current().id, taskId: focus.id } : null), openSuggestion, openSuggest, openGuide, openOwnerHistory, openMemberPanel, openTeam, closeAgentToast, sessionEndedAsk, download, downloadBlob, copyText, copied, fileName, checkVersion, showUpdate, diagnostic, reportProblem, noteError, askAgentTask, brief, goTo, ago, openHistory, describe, openConversation, openBell, messageBody, startFollow, stopFollow, isFollowing: () => following, openActivity, showSince, recentlyDone, searchItems, setFilter, activeFilter,
+    teamUI, showSchema, notifToast, openChat, openNews, levelCheck, openRanks, openWheel, openDuel, duelSeen, encounters, focusedTask: () => (focus && focus.kind === 'task' && Store.current() ? { projectId: Store.current().id, taskId: focus.id } : null), openSuggestion, openSuggest, openGuide, openOwnerHistory, openMemberPanel, openTeam, closeAgentToast, sessionEndedAsk, download, downloadBlob, copyText, copied, fileName, checkVersion, showUpdate, diagnostic, reportProblem, noteError, askAgentTask, brief, goTo, ago, openHistory, describe, openConversation, openBell, messageBody, startFollow, stopFollow, isFollowing: () => following, openActivity, showSince, searchItems, setFilter, activeFilter,
     interacted, startTour, stopTour, tour, setPast, currentUniverse, setUniverse, universeCounts, openUniverses, statusesAt, moments, isPast, focusItem: () => focus };
 })();
 
@@ -9380,12 +8679,11 @@ const Team = (() => {
     load() {
       const s = Store.blank(), p = prefs();
       for (const k of PREF_FIELDS) if (k in p) s.settings[k] = p[k];
-      if (Array.isArray(p.layouts)) s.layouts = p.layouts;
+      s.settings.layoutId = Store.viewOf(s.settings.layoutId);
       return s;
     },
     save(s) {
       const p = {}; for (const k of PREF_FIELDS) p[k] = s.settings[k];
-      p.layouts = s.layouts;
       try { ls().setItem(PREFS_KEY, JSON.stringify(p)); } catch {}
       if (!entered) return;
       clearTimeout(cacheTimer);
@@ -10909,7 +10207,7 @@ const Team = (() => {
 })();
 
 /* ==================== Ships ==================== */
-// Team mode: each person has a ship (6 shapes and a color). The app and the layouts draw it with the same strokes.
+// Team mode: each person has a ship (6 shapes and a color). The app and the galaxy draw it with the same strokes.
 const Ships = (() => {
   const PATHS = {
     arrow: 'M12 2l6 18-6-4-6 4z',
@@ -11212,16 +10510,6 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
       cardNote: (when) => 'As it was on ' + when + '. Go back to today to change it.',
     },
     list: { hint: 'The whole project as a simple list. Click a task to open its card; change its status there.' },
-    now: {
-      hint: 'Every project at a glance. Click a row to go to that task in Universe.',
-      recent: 'Recently done',
-      noAgent: 'no agent',
-      noDoing: 'Nothing in progress right now.',
-      noDone: 'Nothing finished in the last 7 days.',
-      yesterday: 'Yesterday',
-      yesterdayNone: 'Nothing recorded.',
-      yesterdayMore: (n) => '… and ' + n + ' earlier',
-    },
     steps: {
       title: 'Welcome to the team',
       intro: 'Your work in four steps:',
@@ -11262,7 +10550,7 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
     projectStatus: { active: 'Active', paused: 'Paused', done: 'Done' },
     agentStatus: { working: 'Working', waiting: 'Waiting' },
     touchTitle: 'Touch anything inside the map',
-    howItWorks: 'Click a task to read its mission, change its status or give it an agent. Click a planet or the center of a flower to see its workflow and its tasks. Each finished task raises its workflow on the right. Tasks that need you wait at the top left.',
+    howItWorks: 'Click a task to read its mission, change its status or give it an agent. Click a star to see its workflow and its tasks. Each finished task raises its workflow on the right. Tasks that need you wait at the top left.',
     projectTitle: 'Rename, archive, delete or see the handoff of this project.',
     noMission: 'This workflow has no mission yet.',
     noProjects: 'No projects yet. Drop a handoff to start.',
@@ -11286,10 +10574,8 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
     backupHint: 'All of Tasky in one file: projects, tasks, progress history, agents and uploaded views. Use it to move to another browser, or from index.html opened from the disk to the Tasky app window.',
     handoffHint: 'This is the project as a .tasky.md with today’s state, exactly as Export writes it.',
     archiveHint: 'Archived projects leave the list but keep all their history.',
-    oldLayout: 'this view was made for the old contract (version 1) and cannot show workflows. Ask for a version 2 view; the example shows how.',
     stalled: (name) => 'The view “' + name + '” did not answer. Pick another: ',
     agentPhrase: 'When you finish, give me the project status as a .tasky.md file with this exact structure. Do not rename headings or columns; one file per project. Group tasks into workflows, each with a one-line mission. Use the statuses todo, doing, needs-you, blocked or done. Use needs-you when a task waits for something from me, and write in the needs column, in one line, what I have to do. In the files column, list for every task the code files it will touch (paths relative to the repository, comma-separated).',
-    layoutPhrase: 'Make me a view for Tasky: a single .tasky-layout.html file, no network and no libraries, that follows the attached example (meta tasky-layout content 2, a title, and the messages tasky:ready, task, select, hover and height). Each workflow should look like: ',
     storage: {
       empty: null,
       migrated: 'Your saved data was upgraded to the new format: lanes became workflows and progress is now computed from tasks.',
@@ -11422,11 +10708,6 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
       check: (o) => o + ' asked you to check something', yours: (t) => 'Your task · ' + t, inProgress: 'In progress',
       emptyOwner: 'Nothing waits for you right now.', emptyMember: 'Nothing waits for you. Pick an open planet to take a task.',
     },
-    mywork: {
-      mine: 'My tasks', next: 'Next available', locked: 'Locked', doneWhen: 'Done when',
-      none: { mine: 'You have no tasks yet. Take one from “Next available”.', next: 'Nothing open to take right now.', locked: 'Nothing is locked.' },
-      teamOnly: 'My work is part of Team mode.',
-    },
     money: {
       walletTitle: 'Your wallet', walletOf: (n) => n + "'s wallet", budgetTitle: (p) => (p || 'Project') + ' budget',
       line: (w) => 'In review $' + w.inReview + ' · Paid so far $' + w.earned + ' · ' + (w.toBonus === 1 ? 'next approval rolls a bonus' : 'bonus roll after ' + w.toBonus + ' more'),
@@ -11513,13 +10794,8 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
       archived: { name: 'Archived', text: 'Projects you archived. Click to see them and bring them back.' },
     },
     views: {
-      universe: 'Universe: one galaxy per workflow, one planet per task, in 3D. Drag to look around; click a star or a planet.',
-      orbit: 'Orbit: one solar system per workflow, with its tasks around a planet that shows how many are left.',
-      garden: 'Garden: one flower per workflow; every petal is a task.',
-      now: 'Now: every project at a glance. What waits for you, what is in progress and what got done this week.',
-      list: 'List: the whole project as a simple list, by workflow. For when you are in a hurry.',
-      own: 'A view you uploaded. Click to use it; the ✕ next to it deletes it.',
-      add: 'Upload your own .tasky-layout.html view, or drop it on the window. Start from the example.',
+      universe: { name: 'Galaxy', title: 'One galaxy per workflow, one planet per task, in 3D. Drag to look around; click a star or a planet.' },
+      list: { name: 'List', title: 'The whole project as a simple list, by workflow. Same work, quicker to scan.' },
     },
     panel: {
       title: 'Help',
@@ -11537,10 +10813,9 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
         'Waiting on you, at the top left: every task that needs you, in every project. Click one to go to it.',
         'A workflow: shows its mission and its tasks.',
         'The project name: rename, archive, delete or see its handoff.',
-        'Universe, Orbit and Garden: change the view at any time; your data stays the same.',
+        'Galaxy or List: change the view at any time; your data stays the same.',
         'In Universe a click selects a planet; change its status from this card.',
       ],
-      ownTitle: 'Your own view',
       ok: 'Got it',
     },
   };
@@ -11602,8 +10877,6 @@ lookAroundHint: 'No account? Look around: you see the universe and how far the w
     for (const st of Store.statusList()) legend.append(Shell.el('span', { className: 'pn-item' }, Shell.ico(st, '#2EC4B6'), TEXT.status[st]));
     const ok = Shell.btn(P.ok, () => Shell.closePanel(), { className: 'primary' });
     root.append(Shell.el('p', { textContent: P.intro }), steps, Shell.el('h3', { textContent: P.touchTitle }), touch, legend,
-      Shell.el('h3', { textContent: P.ownTitle }), Shell.el('p', { className: 'phrase', textContent: TEXT.layoutPhrase + '…' }),
-      Shell.el('div', { className: 'pn-actions' }, Shell.btn('Download the example view', () => Shell.downloadExampleLayout()), Shell.btn('Copy the request', async () => Shell.copied(await Shell.copyText(TEXT.layoutPhrase), 'Request'))),
       Shell.el('h3', { textContent: 'Something wrong?' }), Shell.el('p', { textContent: TEXT.report.hint }),
       Shell.el('div', { className: 'pn-actions' }, Shell.btn('Report a problem', () => Shell.reportProblem(), { data: { key: 'report-problem' } })),
       Shell.el('div', { className: 'pn-actions' }, ok));

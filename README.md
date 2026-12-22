@@ -44,7 +44,7 @@ sentence before anyone can take it, so people stay focused and new teammates can
 - 🪐 **A universe, not a board**: workflows are galaxies, tasks are planets, teammates are ships that fly to their task.
 - 🤖 **Live Claude Code agents**: each session lands on the planet it works on, through a bridge on your own computer.
 - 📄 **Plans as files**: write the plan in a `.tasky.md` handoff, drop it in, and export it back without losing anything.
-- 🧭 **Five views, one dataset**: Universe, Orbit, Garden, Now and List, plus your own custom view.
+- 🧭 **Two views, one dataset**: the Galaxy (one galaxy per workflow, one planet per task) or a List that is quick to scan.
 - 🔒 **Security in the database**: roles (team lead, member, viewer) enforced by row-level security, not by the UI.
 - ⚡ **One HTML file**: no framework, no build step, no install; it runs straight from disk.
 
@@ -143,7 +143,7 @@ flowchart LR
 
 | Path | What it is |
 |---|---|
-| `src/index.html` | The whole app in one file: data store, handoff parser, layouts and the canvas universe. |
+| `src/index.html` | The whole app in one file: data store, handoff parser, the List view and the canvas galaxy. |
 | `src/vendor/supabase.js` | The Supabase client, vendored. The only third-party code. |
 | `bridge/` | The local bridge, the Claude Code hooks, the `tasky.mjs` agent commands and the launcher. |
 | `db/migrations/` | The schema, one numbered SQL file per change, applied in order. |

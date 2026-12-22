@@ -12,7 +12,7 @@ updated: 2026-10-06
 | D | Design | A design anyone understands at a glance. |
 | F | Foundation | Nothing is lost when the tab closes. |
 | H | Handoff | Any agent handoff goes in and comes back out intact. |
-| L | Layouts | Switch how the work looks without touching the data. |
+| L | Views | Switch how the work looks without touching the data. |
 | U | Interface | Everything explains itself. |
 | Q | Quality | It holds up with a real project. |
 
@@ -26,10 +26,10 @@ updated: 2026-10-06
 | H1 | H | .tasky.md reader | done | Turn a handoff into a project with workflows and tasks. |
 | H2 | H | Import and update | done | Dropping a handoff creates or updates the project. |
 | H3 | H | Export and template | doing | Download each project as .tasky.md and the template. |
-| L1 | L | Layout host | done | Load an isolated layout and talk to it with messages. |
-| L2 | L | Garden layout | done | Each workflow is a flower you can touch. |
-| L3 | L | Orbit layout | todo | One ring per workflow. |
-| L4 | L | Upload layouts | todo | Add, choose and delete your own layouts. |
+| L1 | L | View host | done | Load the galaxy in an isolated frame and talk to it with messages. |
+| L2 | L | Galaxy view | done | Each workflow is a galaxy you can touch. |
+| L3 | L | List view | todo | The same work as a list, quick to scan. |
+| L4 | L | Remember the view | todo | Open the view you used last time. |
 | U1 | U | Shell | done | Sidebars with projects, details and workflows. |
 | U2 | U | Project actions | done | Rename, status, archive and delete from the details card. |
 | U3 | U | Agents | todo | See which agent works on which task. |
