@@ -24,9 +24,9 @@
   <a href="#architecture">Architecture</a>
 </p>
 
-![Three Claude Code sessions take tasks in the Tasky universe; one asks for a review and appears under Waiting on you](docs/demo.gif)
+![Three Claude Code sessions take tasks in the Tasky universe; one asks for a review and appears under Waiting on you](docs/demo.webp)
 
-<sub>Three Claude Code sessions, simulated through the real hooks and agent commands, take tasks and ask for review.</sub>
+<sub>Three Claude Code sessions, simulated through the real hooks and agent commands, on the demo project.</sub>
 
 > **Try it in one minute.** Open the [live demo](https://tasky.live/demo/#demo): no account, no install, and your data
 > stays in your browser. Offline, download `tasky-<version>.html` from the
@@ -101,7 +101,8 @@ Already running Tasky? Apply only the files in `db/migrations/` that your projec
 
 The **Build and deploy** workflow does steps 4 and 5 in GitHub Actions from the repository variables
 `TASKY_SUPABASE_URL`, `TASKY_SUPABASE_ANON_KEY` and `TASKY_APP_URL`, and publishes `web/` to the `deploy` branch. The
-site also serves the demo at `demo/`, linked from the sign-in screen; set `"demo": false` in the config to leave it out.
+site also serves the demo at `demo/`, linked from the sign-in screen. To leave it out, set `"demo": false` in the config,
+or the repository variable `TASKY_DEMO` to `false` for the workflow.
 
 </details>
 
