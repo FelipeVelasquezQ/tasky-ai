@@ -48,6 +48,20 @@ after(() => { if (child && child.exitCode === null) child.kill(); });
 const WEB = 'https://example.com';
 const SESSION = { hook_event_name: 'SessionStart', session_id: 'test-session', cwd: '/tmp/project', source: 'startup' };
 
+test('a page cannot poll the agents without the X-Tasky header', async () => {
+  // An <img> or a form from any site sends a GET with no Origin: it must not mark pending actions as delivered.
+  const plain = await call('GET', '/agents');
+  assert.equal(plain.status, 403);
+  assert.doesNotMatch(plain.body, /test-session|\/tmp\/project/);
+  assert.equal((await call('GET', '/agents', { headers: { 'X-Tasky': '1' } })).status, 200, 'the app served by the bridge (same origin: no Origin)');
+});
+
+test('the launcher check is not readable by web pages', async () => {
+  const h = await call('GET', '/health');
+  assert.equal(h.status, 200);
+  assert.equal(h.headers['access-control-allow-origin'], undefined);
+});
+
 test('a website cannot read the agents', async () => {
   const r = await call('GET', '/agents', { origin: WEB });
   assert.equal(r.status, 403);
@@ -79,11 +93,11 @@ test('a page reached through another host name (DNS rebinding) is refused', asyn
 
 test('the hooks and the app still work', async () => {
   assert.equal((await call('POST', '/hook', { body: SESSION })).status, 200, 'a hook (no Origin)');
-  const agents = await call('GET', '/agents', { origin: app });
+  const agents = await call('GET', '/agents', { origin: app, headers: { 'X-Tasky': '1' } });
   assert.equal(agents.status, 200);
   assert.equal(agents.headers['access-control-allow-origin'], app);
   assert.match(agents.body, /test-session/);
-  assert.equal((await call('GET', '/agents', { origin: 'http://localhost:' + port, host: 'localhost:' + port })).status, 200, 'localhost works too');
+  assert.equal((await call('GET', '/agents', { origin: 'http://localhost:' + port, host: 'localhost:' + port, headers: { 'X-Tasky': '1' } })).status, 200, 'localhost works too');
   assert.equal((await call('POST', '/context', { origin: app, headers: { 'X-Tasky': '1' }, body: { folders: [{ cwd: '/tmp/project', text: 'linked to Website' }] } })).status, 200);
   const ctx = await call('GET', '/context?cwd=' + encodeURIComponent('/tmp/project') + '&session=test-session');
   assert.equal(ctx.status, 200);

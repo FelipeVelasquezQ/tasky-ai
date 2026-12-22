@@ -8387,6 +8387,13 @@ const Bridge = (() => {
   const fetchInit = (init = {}, protocol = typeof location !== 'undefined' ? location.protocol : '') => (protocol === 'https:' && LOOPBACK_OK ? { ...init, targetAddressSpace: 'loopback' } : init);
   const localInit = (init) => fetchInit(init);
 
+  // A bridge started for another app address refuses the X-Tasky preflight, so the poll just fails. A plain GET still
+  // gets its readable 403 (the origin check comes first), so the panel can say "does not accept this address" instead
+  // of "off". Without the header the bridge does nothing for that request.
+  async function refusedOrGone() {
+    try { const r = await fetch(url(), localInit({ cache: 'no-store', signal: AbortSignal.timeout(1500) })); return r.status === 403 ? 'refused' : 'unreachable'; }
+    catch { return 'unreachable'; }
+  }
   let pollSeq = 0;
   async function poll() {
     clearTimeout(timer);
@@ -8397,11 +8404,11 @@ const Bridge = (() => {
     try {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 1500);
-      const r = await fetch(url(), localInit({ cache: 'no-store', signal: ctrl.signal }));
+      const r = await fetch(url(), localInit({ cache: 'no-store', signal: ctrl.signal, headers: { 'X-Tasky': '1' } }));
       clearTimeout(t);
       if (r.ok) data = await r.json();
       else failure = r.status === 403 ? 'refused' : 'error';
-    } catch (e) { failure = e && e.name === 'AbortError' ? 'timeout' : 'unreachable'; }
+    } catch (e) { failure = e && e.name === 'AbortError' ? 'timeout' : await refusedOrGone(); }
     if (seq !== pollSeq) return;
     const was = on;
     const ok = !!(data && Array.isArray(data.agents));
