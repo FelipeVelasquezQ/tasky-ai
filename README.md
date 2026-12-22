@@ -24,7 +24,7 @@
   <a href="#architecture">Architecture</a>
 </p>
 
-![Tasky in 37 seconds: a team universe with ships and AI agents, the Orbit and Garden views, a task card, agents joining live, Waiting on you, then the team lead, member and viewer roles and a report](docs/demo.webp)
+![Tasky in 37 seconds: a team universe with ships and AI agents, the Galaxy and List views, a task card, agents joining live, Waiting on you, then the team lead, member and viewer roles and a report](docs/demo.webp)
 
 <sub>Team mode with a made-up team and synthetic data. Viewers see only shapes and progress, never task text.</sub>
 
