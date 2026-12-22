@@ -24,9 +24,9 @@
   <a href="#architecture">Architecture</a>
 </p>
 
-![Tasky in 36 seconds: workflows are galaxies, tasks are planets, AI agents are satellites; an agent asks for review under Waiting on you and its galaxy fills up](docs/demo.webp)
+![Tasky in 37 seconds: a team universe with ships and AI agents, the Galaxy and List views, a task card, agents joining live, Waiting on you, then the team lead, member and viewer roles and a report](docs/demo.webp)
 
-<sub>Three Claude Code sessions, simulated through the real hooks and agent commands, on the demo project.</sub>
+<sub>Team mode with a made-up team and synthetic data. Viewers see only shapes and progress, never task text.</sub>
 
 > **Try it in one minute.** Open the [live demo](https://tasky.live/demo/#demo): no account, no install, and your data
 > stays in your browser. Offline, download `tasky-<version>.html` from the
@@ -44,7 +44,7 @@ sentence before anyone can take it, so people stay focused and new teammates can
 - 🪐 **A universe, not a board**: workflows are galaxies, tasks are planets, teammates are ships that fly to their task.
 - 🤖 **Live Claude Code agents**: each session lands on the planet it works on, through a bridge on your own computer.
 - 📄 **Plans as files**: write the plan in a `.tasky.md` handoff, drop it in, and export it back without losing anything.
-- 🧭 **Five views, one dataset**: Universe, Orbit, Garden, Now and List, plus your own custom view.
+- 🧭 **Two views, one dataset**: the Galaxy (one galaxy per workflow, one planet per task) or a List that is quick to scan, with a one-click next step wherever the rules allow one.
 - 🔒 **Security in the database**: roles (team lead, member, viewer) enforced by row-level security, not by the UI.
 - ⚡ **One HTML file**: no framework, no build step, no install; it runs straight from disk.
 
@@ -143,7 +143,7 @@ flowchart LR
 
 | Path | What it is |
 |---|---|
-| `src/index.html` | The whole app in one file: data store, handoff parser, layouts and the canvas universe. |
+| `src/index.html` | The whole app in one file: data store, handoff parser, the List view and the canvas galaxy. |
 | `src/vendor/supabase.js` | The Supabase client, vendored. The only third-party code. |
 | `bridge/` | The local bridge, the Claude Code hooks, the `tasky.mjs` agent commands and the launcher. |
 | `db/migrations/` | The schema, one numbered SQL file per change, applied in order. |
